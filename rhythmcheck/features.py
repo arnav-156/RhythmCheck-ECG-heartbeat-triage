@@ -18,7 +18,11 @@ RR_NAMES = ["rr_pre", "rr_post", "rr_local", "rr_long", "pre_local", "post_local
 MORPH_NAMES = [f"w{i}" for i in range(WIN // DS)] + [
     "qrs_ptp", "qrs_max", "qrs_min", "qrs_energy", "qrs_width", "t_max", "t_min", "p_energy"]
 REC_NAMES = ["tmpl_corr", "tmpl_dist", "tmpl_qrs_corr", "ptp_ratio", "width_ratio"]
-FEATURE_NAMES = RR_NAMES + MORPH_NAMES + REC_NAMES
+# Local rhythm irregularity: separates an isolated premature beat (regular surroundings) from
+# atrial fibrillation (everything irregular, beats labelled N). Appended last so existing
+# feature indices do not move.
+EXTRA_NAMES = ["rr_irreg"]
+FEATURE_NAMES = RR_NAMES + MORPH_NAMES + REC_NAMES + EXTRA_NAMES
 
 
 def windows(sig, r):
@@ -41,6 +45,17 @@ def rr_features(r):
     f = np.stack([pre, post, local, long, pre / local, post / local, post / pre, pre / long,
                   local / long], 1)
     return np.clip(f, 0, 10).astype(np.float32)
+
+
+def rr_irregularity(pre):
+    """Median |successive RR difference| over +-10 beats, relative to the local median RR."""
+    n = len(pre)
+    if n < 3:
+        return np.zeros(n, np.float32)
+    d = np.abs(np.diff(pre, prepend=pre[0]))
+    k = min(21, n)
+    return np.clip(median_filter(d, size=k, mode="nearest") /
+                   median_filter(pre, size=k, mode="nearest"), 0, 5)
 
 
 def _qrs_width(qrs):
@@ -86,5 +101,6 @@ def extract(sig, r):
         corr(w, tmpl), np.sqrt(((w - tmpl) ** 2).mean(1)), corr(q, tq),
         (q.max(1) - q.min(1)) / (tq.max() - tq.min() + 1e-6),
         width / (np.median(width) + 1e-6)])
-    feats = np.column_stack([rr_features(r), morph, rec]).astype(np.float32)
+    rr = rr_features(r)
+    feats = np.column_stack([rr, morph, rec, rr_irregularity(rr[:, 0])]).astype(np.float32)
     return w, np.nan_to_num(feats)

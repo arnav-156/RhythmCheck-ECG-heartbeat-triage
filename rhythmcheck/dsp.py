@@ -88,4 +88,10 @@ def detect_beats(sig):
         if keep and i - keep[-1] < int(0.36 * FS) and e[i] < 0.5 * e[keep[-1]]:
             continue
         keep.append(i)
-    return np.asarray(keep, dtype=np.int64)
+    keep = np.asarray(keep, dtype=np.int64)
+    # Signal-peak-level check (as Pan-Tompkins' SPKI): drop candidates far weaker than the
+    # running median QRS envelope -- P/T waves picked by search-back inside genuine pauses.
+    if len(keep) >= 3:
+        lvl = ss.medfilt(e[keep], min(9, len(keep) if len(keep) % 2 else len(keep) - 1))
+        keep = keep[e[keep] >= 0.2 * lvl]
+    return keep
