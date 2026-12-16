@@ -12,13 +12,23 @@ shows a calibrated confidence for each beat, raises a **needs human review** fla
 noise, flat lead, impulse spikes and irregular (AF-like) rhythm.
 
 ## Status in one paragraph
-On a **fresh benchmark reserved before development** (INCART, 75 records from 32 patients at another
-hospital), the deployed model reaches **S recall 95.2 %** and **V recall 89.3 %**, and its review flag
-catches **98.5 %** of abnormal beats at a 23 % review load. Both original targets are met there. On the brief's
-**MIT-BIH DS2 test set** the S target is **still missed (S recall 23.4 % vs 75.9 %)**: one patient
-(record 232, 75 % of DS2's S beats) is almost entirely missed. The other 21 DS2 patients reach 86 %
-S recall. Round 2 also made calibration and fusion-beat recall *worse*. Details and evidence are below.
-Scientifically the project is **incomplete on the standard benchmark**.
+**Round 3 (deployed model).** Two new benchmarks were reserved before any round-3 experiment. Each was
+run once after the model was frozen.
+- **European ST-T database** (79 subjects, chest and MLIII leads the model never saw):
+  - S recall **80.0 %**, V recall **93.0 %**;
+  - the review flag catches **98.8 %** of abnormal beats at a 7 % review load;
+  - calibration error falls from 0.056 (round 2) to 0.016;
+  - all three original targets are met on point estimates, but S precision is only 8.7 %.
+- **Long-Term AF database** (84 recordings of about 24 h):
+  - round 3 is no better than round 2;
+  - V recall is **72.2 %**, which misses the 77.7 % target;
+  - 30 % of beats inside atrial fibrillation are falsely called S;
+  - one calibration metric (decided-class ECE) gets worse.
+- **Round 2** results on INCART (S recall 95.2 %) and on the brief's MIT-BIH DS2 test set (S recall 23.4 %, target missed) stand. Those sets are used up and were not re-scored.
+- Sustained supraventricular rhythms and AF remain unsolved.
+
+Scientifically the project is **incomplete**. Details are in
+[experiments/INDEPENDENT_TEST_REPORT_R3.md](experiments/INDEPENDENT_TEST_REPORT_R3.md).
 
 ## The problem — and the trap
 Doctors and wearables produce far more ECG than people can read. A triage tool should send the
@@ -51,9 +61,12 @@ patients sit in both training and test, and the model looks near-perfect. We mea
 | MIT-BIH DS2 | 22 | standard benchmark. Inspected in round 1, so it is a *previously inspected holdout*. Not used for any round-2 decision; this is its 3rd look |
 
 ## Approach
+This section describes the round-2 design. Round 3 adds the changes listed under [Round 3](#round-3-deployed-model): context features, decoupled calibration and τ = 0.94.
+
 ```
 ECG (any fs) → resample 360 Hz → 0.5–40 Hz band-pass → QRS detector (Pan-Tompkins-style)
-  → per-beat features (+ RR-only AF probability) → LightGBM + 1-D CNN → temperature → review flag
+  → per-beat features (+ RR-only AF probability, round-3 context) → LightGBM + 1-D CNN
+  → decision (balanced argmax) + shown probabilities (vector scaling) → review flag
 ```
 - **Beat detector.** 5–20 Hz band, smoothed |derivative| envelope, adaptive threshold, search-back,
   T-wave/duplicate rejection and a signal-peak-level check. DS2: Se 99.91 %, +P 99.02 %.
@@ -90,7 +103,37 @@ round-2 result: mean macro-F1 over the DS1 and svdb strata, with constraints V r
 S precision ≥ 0.20 and ECE ≤ 0.05; ties ≤ 0.01 are broken by S recall on high-S-prevalence
 patients. Report: [experiments/EXPERIMENT_REPORT_R2.md](experiments/EXPERIMENT_REPORT_R2.md).
 
-## Results on held-out patients
+## Round 3 (deployed model)
+**Development changes**, all selected by a rule frozen before experiments
+([ROUND3_PROTOCOL](project_memory/ROUND3_PROTOCOL.md), [report](experiments/EXPERIMENT_REPORT_R3.md)):
+- **Decision and display decoupled.**
+  - The class decision is the argmax of the class-balanced LightGBM + CNN ensemble.
+  - The shown probabilities come from vector scaling fit on development patients. Development decided-class ECE: 0.034 → 0.006.
+  - τ = 0.94 is chosen on development out-of-fold predictions.
+- **9 neighbour-beat context features** (RR and template correlation of beats i±1/i±2, before/after
+  RR medians, short-RR run length) in the LightGBM. The CNN is the round-2 CNN, unchanged.
+  - The gain is marginal: score +0.005, the rule's minimum.
+- **Rejected** (negative results are kept in the report):
+  - P-wave morphology features (raise false S in AF);
+  - P-derived context;
+  - a hierarchical N/abnormal → S/V/F classifier;
+  - a bidirectional GRU over beat sequences;
+  - four calibration variants.
+
+**Locked benchmarks.** Each was run once, on reference beats. Values in %; CIs resample subjects.
+
+| | European ST-T: round 3 | round 2 | Long-Term AF: round 3 | round 2 |
+|---|---|---|---|---|
+| S recall [95 % CI] | **80.0** [70.9–92.1] | 76.7 | 88.9 [83.6–93.3] | 88.9 |
+| S precision | 8.7 | 6.5 | 7.5 (63.6 outside AF) | 7.5 |
+| V recall [95 % CI] | 93.0 [85.3–97.4] | 95.0 | 72.2 [64.1–81.1] | 73.0 |
+| macro-F1 (N,S,V) | 61.7 | 59.7 | 49.4 | 48.8 |
+| review flag: caught / sent | 98.8 / 7.1 | 97.9 / 7.6 | 98.8 / 37.1 | 98.3 / 36.2 |
+| decided-class calibration error | **0.016** | 0.056 | 0.083 | 0.064 |
+
+Scripts: `python -m scripts.final_eval_r3 edb|ltafdb`. Raw results: `results/final_r3_*.json`.
+
+## Round 2 results on held-out patients (round-2 model)
 Every number below was computed **once**, after the model was frozen (commit `67d26fd`), by
 `python -m scripts.final_eval_r2 incart|ds2`. Values are in %. Baselines B1r/B2r are fit on the same 100
 development patients. Round 1 = the previous model (DS1-trained), kept in `models/round1`.
@@ -188,7 +231,19 @@ The runtime needs only `requirements.txt` (no torch); models and demo files are 
 **Hugging Face Spaces** also works (a Streamlit Space pointing at `app.py`).
 
 ## What failed
-Most important first. Evidence: `verification/ADVERSARIAL_REVIEW.md`, `experiments/EXPERIMENT_REPORT_R2.md`.
+**Round 3:**
+1. **Sustained / non-premature S is still not recovered.** High-S development recall stays at 0.30–0.35 for
+   every feature family and architecture tried, including P-wave features, context features and a GRU.
+2. **AF false S is unchanged** on the Long-Term AF benchmark (30 % of non-S beats in AF). P-wave features
+   made it worse in development, because f-waves look like abnormal P waves.
+3. **V recall on 24-h AF Holter recordings is 72 %**, below target, with 27 of 81 records under 50 %.
+4. **Decided-class calibration regressed on the AF benchmark** (0.064 → 0.083), while Brier and log
+   loss improved strongly. Not retuned.
+5. **F recall is about 19 %** on the European ST-T DB. Development data cannot measure cross-patient F
+   recall, because 85 % of F beats come from one patient.
+6. The development gain of the selected model is at the rule's margin (+0.005).
+
+**Round 2** (most important first). Evidence: `verification/ADVERSARIAL_REVIEW.md`, `experiments/EXPERIMENT_REPORT_R2.md`.
 
 1. **S recall on DS2 is still 23.4 % (target 75.9 %).** Record 232 is almost entirely missed (2.7 %).
    - In development, the closest patients (svdb 865: sustained SVT runs of up to 665 beats; 861: S beats
@@ -229,9 +284,9 @@ See the **Limitations / model card** tab in the app ([MODEL_CARD.md](MODEL_CARD.
 | `app.py` | Streamlit web app (analyze, results, model card) |
 | `rhythmcheck/` | library: `data`, `dsp` (filter, detector, signal quality), `features` (incl. rhythm context), `model`, `pipeline`, `io`, `metrics` |
 | `scripts/` | download, caches, round-2 experiments/ensembles/final training/evaluation, AF model, noise test, trap demo; round-1 scripts kept |
-| `models/` | deployed round-2 model (LightGBM text, CNN numpy weights, AF model, temperature, τ); `models/round1/` previous model |
+| `models/` | deployed round-3 model (LightGBM text, CNN numpy weights, AF model, vector calibrator, τ); `models/round2/`, `models/round1/` previous models |
 | `demo/` | 60 s excerpts of DS2 records with reference labels |
-| `results/` | dev-CV table (`cv_r2.json`), final evaluations (`final_r2_*.json`), figures; round 1 files kept |
+| `results/` | dev-CV tables (`cv_r2.json`, `cv_r3.json`), final evaluations (`final_r2_*.json`, `final_r3_*.json`), figures; round 1 files kept |
 | `research/`, `planning/`, `experiments/`, `verification/`, `project_memory/` | research reports, protocol and decision log, task ledger, experiment and verification records, persistent memory |
 | `tests/` | unit, end-to-end, app and protocol tests (`pytest`) |
 
@@ -240,6 +295,7 @@ See the **Limitations / model card** tab in the app ([MODEL_CARD.md](MODEL_CARD.
   - MIT-BIH Arrhythmia, Supraventricular Arrhythmia, AF and Noise Stress Test DBs: ODC Attribution
     License v1.0.
   - INCART: Open Data Commons Attribution v1.0 (PhysioNet).
+  - European ST-T and Long-Term AF DBs (round-3 benchmarks): ODC Attribution License v1.0.
 - The repo contains 60-s demo excerpts of 6 MIT-BIH records, which the ODC-By licence permits with
   attribution, and trained model weights.
 
@@ -252,12 +308,13 @@ Built with **Claude Code (Claude Opus 5.5)** as an AI pair-programmer. The assis
 - drafted this README and the model card.
 
 Protocol decisions are recorded in `planning/DECISION_LOG.md` with their timing: the DS1/DS2 split,
-reserving INCART before round 2, freezing the selection rules, and not tuning on test sets. All
+reserving INCART before round 2 and the European ST-T / Long-Term AF DBs before round 3, freezing the selection rules, and not tuning on test sets. All
 numbers come from scripts in this repository.
 
 ## Credits
 - Moody GB, Mark RG: MIT-BIH databases (PhysioNet).
 - Greenwald SD: MIT-BIH Supraventricular Arrhythmia DB.
 - St Petersburg Institute of Cardiological Technics: INCART DB.
+- Taddei A et al.: European ST-T Database. Petrutiu S, Sahakian AV, Swiryn S: Long-Term AF Database.
 - Goldberger et al., PhysioBank/PhysioNet, Circulation 2000.
 - Inter-patient split: de Chazal P, O'Dwyer M, Reilly RB, IEEE TBME 51(7), 2004.

@@ -40,21 +40,29 @@ A beat is flagged for review if:
   - INCART: 32 patients, St Petersburg, lead II, 257 Hz.
   - MIT-BIH DS2: 22 patients.
 
-## Performance on unseen patients — round 3 (locked benchmark, run once)
-European ST-T DB: 79 subjects, chest and MLIII leads (never MLII). Reference beats; CIs resample subjects.
+## Performance on unseen patients — round 3 (two locked benchmarks, each run once)
+Reference beats. CIs resample subjects (edb) or records (ltafdb).
 
-| | round 3 | round 2 |
+| | European ST-T DB (79 subjects, chest/MLIII leads) — round 3 / round 2 | Long-Term AF DB (84 × ~24 h, AF in 83) — round 3 / round 2 |
 |---|---|---|
-| S recall / precision | **80.0 %** [70.9, 92.1] / 8.7 % | 76.7 % / 6.5 % |
-| V recall / precision | 93.0 % [85.3, 97.4] / 56.7 % | 95.0 % / 53.4 % |
-| F recall | 18.9 % | 19.8 % |
-| macro-F1 (N,S,V) | 61.7 % | 59.7 % |
-| Review flag: abnormal beats caught / beats sent to review | 98.8 % / 7.1 % | 97.9 % / 7.6 % |
-| Calibration error (decided class) | **0.016** | 0.056 |
+| S recall | **80.0 %** [70.9, 92.1] / 76.7 % | 88.9 % [83.6, 93.3] / 88.9 % |
+| S precision | 8.7 % / 6.5 % | 7.5 % / 7.5 % (outside AF: 63.6 %) |
+| V recall | 93.0 % [85.3, 97.4] / 95.0 % | **72.2 %** [64.1, 81.1] / 73.0 % |
+| V precision | 56.7 % / 53.4 % | 34.9 % / 32.7 % |
+| F recall | 18.9 % / 19.8 % | no F beats |
+| macro-F1 (N,S,V) | 61.7 % / 59.7 % | 49.4 % / 48.8 % |
+| non-S beats in AF called S | (1 AF record) | **30.3 %** / 30.3 % |
+| Review flag: caught / sent to review | 98.8 % / 7.1 % | 98.8 % / 37.1 % |
+| Calibration error, decided class | **0.016** / 0.056 | 0.083 / 0.064 (worse) |
+| Brier score | 0.007 / 0.051 | 0.093 / 0.351 |
 
-- S precision is low because S beats are only 0.14 % of beats.
-- With the app's own beat detector on these leads, S/V precision falls further (S 4.4 %, V 28.9 %).
-- The Long-Term AF benchmark result is in `experiments/INDEPENDENT_TEST_REPORT_R3.md`.
+- **Round 3 is a modest improvement on new patients and leads, and no improvement in AF.**
+  - V recall on 24-h AF Holter recordings misses the 77.7 % target.
+  - About 30 % of beats inside AF are falsely called S.
+- With the app's own beat detector, precision falls further:
+  - ST-T DB: S 4.4 %, V 28.9 %;
+  - AF DB: the detector adds 9 % false beats.
+- Details: `experiments/INDEPENDENT_TEST_REPORT_R3.md`.
 
 ## Performance on unseen patients — round 2 model (INCART / DS2, used up by round 2)
 | | INCART (fresh, 75 records) | MIT-BIH DS2 (22 patients) |
@@ -76,10 +84,10 @@ CIs are too narrow: its 75 records come from 32 patients.
   - Sustained ectopic rhythms (long SVT runs, ectopic atrial rhythm) look like normal rhythm to
     this model.
 - **False S alarms in atrial fibrillation remain common.** On DS2, 21 % of non-S beats in AF are
-  called S. The app shows an irregular-rhythm warning, and an optional toggle can withhold S calls
+  called S; on the round-3 Long-Term AF benchmark, 30 %. The app shows an irregular-rhythm warning, and an optional toggle can withhold S calls
   there, which also loses about 1 in 9 real S beats.
-- **Calibration is worse than round 1** (DS2 ECE 0.020 → 0.076). The model is somewhat
-  over-confident on new hospitals.
+- **Calibration (round 3):** much better on the European ST-T DB (0.016). In long AF recordings the
+  shown confidence of the decided class is off by 0.083 on average.
 - **Beat detection:** sensitivity 99.9 % on both benchmarks; positive predictivity 99.0 % on DS2 and
   98.0 % on INCART.
 

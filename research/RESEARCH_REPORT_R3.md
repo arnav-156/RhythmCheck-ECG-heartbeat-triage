@@ -90,5 +90,15 @@ context, and a GRU over 24 scalars per beat. Likely missing ingredients:
 - or multi-lead input.
 
 
-## 6. Locked-benchmark results
-Filled in after the single final run.
+## 6. Locked-benchmark results (single run; full report `experiments/INDEPENDENT_TEST_REPORT_R3.md`)
+- **L1 European ST-T** (79 subjects, unseen leads), round 3 vs round 2:
+  - S recall 0.800 vs 0.767 (paired +0.031, CI [0.000, 0.059]);
+  - V recall 0.930 vs 0.950 (paired −0.019, CI [−0.054, 0.001]);
+  - decided-class ECE 0.016 vs 0.056.
+  - **The D5 prediction held**: calibration improved on new patients and new leads.
+- **L2 Long-Term AF** (84 × 24 h), round 3 vs round 2:
+  - S recall 0.889 vs 0.889; V recall 0.722 vs 0.730 (paired −0.008, CI [−0.014, −0.001]);
+  - AF false-S 0.303 in both;
+  - decided-class ECE 0.083 vs 0.064 (worse), while Brier 0.093 vs 0.351.
+  - **The A2b development gain did not transfer to AF**, and D5 calibration did not hold under the AF prior shift.
+- **Implication for a next round:** AF-aware S suppression needs atrial-activity analysis tested on AF data with beat labels. The development AF stratum (a few DS1 patients) underestimated AF false-S (0.20 vs 0.30). Any new attempt needs another untouched benchmark.

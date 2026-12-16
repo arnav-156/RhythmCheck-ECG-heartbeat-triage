@@ -84,5 +84,66 @@ This benchmark therefore tests new patients **and** new lead placements at once.
 4. **F does not generalise:** 0.19 recall for every model. This matches the development finding that F cannot be learned across patients from these data.
 5. **The detector** adds false beats on these leads. End-to-end numbers are what an app user would see.
 
-## L2 — Long-Term AF database (ltafdb)
-Running: 84 records of about 24 h each, 8.99 M reference beats. Results will be added here unedited when the single run finishes.
+## L2 — Long-Term AF database (ltafdb): 84 records (treated as subjects), about 24 h each, 128 Hz
+**Raw outputs:**
+- `results/final_r3_ltafdb.json`;
+- `results/final_r3_ltafdb_paired.json`;
+- `results/figures/r3_ltafdb_reliability.png`.
+
+**The run:** 2 workers, 2.5 h. Lead: channel 0 (`ECG`) for all 84 records.
+
+**Class counts:**
+- N 8,710,873; S 152,332; V 132,679; F 0; Q 89.
+- 5.23 M beats (58 %) are inside AF.
+- The labels are semi-automatic.
+
+| Model | S recall [CI] | S ppv [CI] | V recall [CI] | V ppv | macro-F1 [CI] | AF false-S | outside AF: S rec / ppv, V rec | decision ECE | top-label ECE | Brier | log loss | capture / review |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **round 3** | 0.889 [0.836, 0.933] | 0.075 [0.042, 0.117] | 0.722 [0.641, 0.811] | **0.349** | **0.494** [0.439, 0.549] | 0.303 | 0.889 / 0.636, 0.732 | 0.083 | **0.031** | **0.093** | **0.170** | **0.988** / 37.1 % |
+| round 2 | 0.889 [0.839, 0.930] | 0.075 | **0.730** [0.651, 0.817] | 0.327 | 0.488 [0.432, 0.543] | 0.303 | 0.889 / 0.645, 0.744 | **0.064** | 0.064 | 0.351 | 0.675 | 0.983 / 36.2 % |
+| round 1 | 0.816 | 0.070 | 0.690 | 0.285 | 0.460 | 0.292 | 0.816 / 0.497, 0.756 | 0.086 | 0.086 | 0.382 | 0.681 | 0.945 / 28.6 % |
+| B2r | 0.861 | 0.071 | 0.427 | 0.249 | 0.422 | 0.290 | 0.861 / 0.413, 0.455 | 0.061 | 0.061 | 0.477 | 1.197 | 0.947 / 37.7 % |
+| B0 (all N) | 0 | — | 0 | — | 0.328 | 0 | — | — | — | — | — | — |
+
+**Paired round 3 − round 2 (record bootstrap):**
+- S recall 0.000 [−0.006, +0.005].
+- V recall **−0.008 [−0.014, −0.001]**: small but credible, worse.
+
+**Errors:**
+- False S 1.66 M (round 2: 1.66 M), almost all inside AF.
+- False V 179 k (round 2: 199 k).
+- V→S 29.8 k (round 2: 28.9 k).
+
+**Spread:**
+- 52 records have ≥ 5 S beats: median S recall 0.92, 3 below 50 %.
+- 81 records have ≥ 5 V beats: median V recall 0.75, **27 below 50 %**.
+
+**End-to-end (app detector):**
+- Detector sensitivity 0.997, **ppv 0.912**: 9 % extra detections on these 24-h Holter recordings.
+- S 0.879 / 0.073, V 0.709 / 0.300.
+
+### Round-1 targets on L2
+
+| Target | round 3 | Met? |
+|---|---|---|
+| S recall ≥ 75.9 % | 88.9 % (CI 83.6–93.3) | yes |
+| Review capture ≥ 90 % | 98.8 %, but at 37 % review | yes, with a heavy review load |
+| V recall ≥ 77.7 % | 72.2 % (CI 64.1–81.1); outside AF 73.2 % | **no** |
+
+### What L2 shows
+1. **The AF problem is not solved.**
+   - 30 % of non-S beats inside AF are called S: 1.66 M false alarms. Development data gave 0.198, so the development AF stratum (DS1 AF beats, a few patients) underestimated this.
+   - The round-3 context features made no difference here (0.303 vs 0.303).
+   - Outside AF, S precision is 0.64.
+2. **V recall misses the target** on long ambulatory recordings, with wide spread across records: 27 of 81 below 50 %. Round 3 is slightly worse than round 2 here.
+3. **The calibration result is mixed.**
+   - Brier (0.351 → 0.093), log loss (0.675 → 0.170) and top-label ECE (0.064 → 0.031) improve strongly.
+   - The preregistered decision ECE gets **worse** (0.064 → 0.083) and fails the development C4 bound of 0.03.
+   - Likely cause: in AF the balanced model decides S, while vector scaling, fit on development priors, gives that S decision a shown confidence that does not match its accuracy in AF. This is reported, not fixed: the benchmark is consumed.
+4. F cannot be assessed (no F beats).
+
+## Overall verdict of the locked runs
+- **L1 (new patients + new leads):** round 3 ≥ round 2 on S and macro-F1, with clearly better calibration. V recall is slightly lower, not significantly. All three round-1 targets are met on point estimates.
+- **L2 (AF, 24-h Holter):** round 3 ≈ round 2. The V target is missed, AF false-S stays at 30 %, and decision calibration regresses while the other calibration metrics improve.
+- **No retuning follows.** Any further round needs another untouched benchmark.
+
