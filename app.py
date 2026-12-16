@@ -191,7 +191,7 @@ def _bench(r, title, note):
     st.caption(note)
     names = [("B0_all_normal", "B0 · always 'normal'"), ("B1r_lr_rr", "B1 · RR-interval logistic regression"),
              ("B2r_lr_rr_morph", "B2 · linear model, RR + morphology"), ("round1", "RhythmCheck round 1"),
-             ("round2", "RhythmCheck round 2 (deployed)")]
+             ("round2", "RhythmCheck round 2 (deployed until round 3)")]
     rows = [_row(n, r["models"][k]) for k, n in names]
     e = r["end_to_end"]
     rows.append({"model": "round 2, own beat detector", "S recall": f"{100*e['S_se']:.1f}",
@@ -214,6 +214,36 @@ def _bench(r, title, note):
     st.image(str(fig / f"r2_{r['benchmark']}_pr.png"), caption="Precision-recall for S and V beats")
 
 
+def _bench_r3(r, title, note):
+    st.subheader(title)
+    st.caption(note)
+    names = [("B0_all_normal", "B0 · always 'normal'"), ("B2r", "B2 · linear model, RR + morphology"),
+             ("round1", "RhythmCheck round 1"), ("round2", "RhythmCheck round 2"),
+             ("round3", "RhythmCheck round 3 (deployed)")]
+    rows = []
+    for k, n in names:
+        row = _row(n, r["models"][k])
+        row["calibration error"] = f"{r['models'][k]['decision_ece']:.3f}" if "decision_ece" in r["models"][k] else "—"
+        rows.append(row)
+    e = r["end_to_end_round3"]
+    rows.append({"model": "round 3, own beat detector", "S recall": f"{100*e['S_se']:.1f}",
+                 "S precision": f"{100*e['S_ppv']:.1f}", "V recall": f"{100*e['V_se']:.1f}",
+                 "V precision": f"{100*e['V_ppv']:.1f}", "macro-F1 (N,S,V)": f"{100*e['macro_f1_NSV']:.1f}",
+                 "accuracy": "—", "calibration error": "—"})
+    st.table(pd.DataFrame(rows).set_index("model"))
+    m = r["models"]["round3"]
+    ci, t = m["ci95_subjects"], m["triage"]
+    st.markdown(
+        f"95 % CI (resampling subjects): S recall {100*ci['S_se'][0]:.0f}–{100*ci['S_se'][1]:.0f} %, "
+        f"V recall {100*ci['V_se'][0]:.0f}–{100*ci['V_se'][1]:.0f} %. "
+        f"**Review flag** (τ = {t['tau']}): catches **{t['capture_SVF']:.1%}** of abnormal beats "
+        f"(S {t['capture_S']:.1%}, V {t['capture_V']:.1%}) and sends **{t['review_fraction']:.0%}** of beats to review. "
+        f"Beat detector: sensitivity {100*r['detector']['se']:.2f} %, positive predictivity {100*r['detector']['ppv']:.2f} %.")
+    fig = ROOT / "results" / "figures" / f"r3_{r['benchmark']}_reliability.png"
+    if fig.exists():
+        st.image(str(fig), caption="Calibration: shown confidence of the decided class vs accuracy", width=420)
+
+
 def page_results():
     st.title("How well does it work?")
     res = ROOT / "results"
@@ -225,6 +255,22 @@ def page_results():
         "*development* patients (MIT-BIH DS1 + the MIT-BIH Supraventricular Arrhythmia DB). "
         "The frozen model was then tested once on patients it never saw. Overall accuracy is shown "
         "last on purpose: calling every beat *normal* already scores 87–89 %.")
+    st.header("Round 3 (deployed model)")
+    st.markdown(
+        "Two new benchmarks were reserved before any round-3 experiment and run once after the model was "
+        "frozen. INCART and DS2 below were already used up by round 2, so the round-3 model was **not** "
+        "re-scored on them.")
+    if (res / "final_r3_edb.json").exists():
+        _bench_r3(json.loads((res / "final_r3_edb.json").read_text()),
+                  "European ST-T database: 90 records, 79 subjects",
+                  "Cardiologist beat labels, 250 Hz. No record has the MLII lead the model was trained on "
+                  "(V5, MLIII, V4, V2, V1, V3, D3), so this tests new patients and new leads together. "
+                  "S beats are only 0.14 % of beats, so S precision is low for every model.")
+    if (res / "final_r3_ltafdb.json").exists():
+        _bench_r3(json.loads((res / "final_r3_ltafdb.json").read_text()),
+                  "Long-Term AF database: 84 records of about 24 h",
+                  "Atrial fibrillation in 83 of 84 records; semi-automatic labels (higher label noise), 128 Hz.")
+    st.header("Round 2 benchmarks (round-2 model)")
     _bench(json.loads((res / "final_r2_incart.json").read_text()),
            "Fresh benchmark: INCART, 75 records (32 patients)",
            "Reserved before round-2 development and evaluated exactly once. Different hospital, "

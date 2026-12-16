@@ -1,4 +1,4 @@
-# Limitations & Model Card (round 2 model)
+# Limitations & Model Card (round 3 model)
 
 > **RhythmCheck is a research demo, not a diagnostic tool.** It is not a medical device, has no
 > regulatory clearance and is not clinically validated. Do not use it to diagnose, treat, or rule out
@@ -19,14 +19,17 @@ flat lead, impulse spikes and irregular (AF-like) rhythm.
 
 A beat is flagged for review if:
 - the model predicts anything other than N, **or**
-- its confidence is below τ = 0.68. τ was chosen on development patients so that ≥ 90 % of abnormal
-  beats are flagged, and the user can change it.
+- the shown confidence of the decided class is below τ = 0.94. τ was chosen on development patients
+  so that ≥ 90 % of abnormal beats are flagged in every CV seed, and the user can change it.
 
 ## Model
-- **Classifier.** Average of a LightGBM model and a small 1-D CNN, then temperature scaling (T = 0.795).
+- **Classifier (round 3).**
+  - The class decision is the average of a LightGBM model and a small 1-D CNN (the round-2 CNN, unchanged).
+  - The LightGBM adds 9 neighbour-beat RR/template context features.
+  - Displayed probabilities come from vector scaling fit on development patients. This fixes calibration without changing the decisions.
 - **Inputs.** Per-beat waveform and RR, rhythm-context and record-normalised features, plus p(AF)
   from an RR-only rhythm model.
-- **Round 1 model.** Kept in `models/round1` for comparison.
+- **Earlier models.** Round 1 and round 2 are kept in `models/round1` and `models/round2` for comparison.
 
 ## Training data
 - **Development (training and model selection):** 100 patients.
@@ -37,7 +40,23 @@ A beat is flagged for review if:
   - INCART: 32 patients, St Petersburg, lead II, 257 Hz.
   - MIT-BIH DS2: 22 patients.
 
-## Performance on unseen patients
+## Performance on unseen patients — round 3 (locked benchmark, run once)
+European ST-T DB: 79 subjects, chest and MLIII leads (never MLII). Reference beats; CIs resample subjects.
+
+| | round 3 | round 2 |
+|---|---|---|
+| S recall / precision | **80.0 %** [70.9, 92.1] / 8.7 % | 76.7 % / 6.5 % |
+| V recall / precision | 93.0 % [85.3, 97.4] / 56.7 % | 95.0 % / 53.4 % |
+| F recall | 18.9 % | 19.8 % |
+| macro-F1 (N,S,V) | 61.7 % | 59.7 % |
+| Review flag: abnormal beats caught / beats sent to review | 98.8 % / 7.1 % | 97.9 % / 7.6 % |
+| Calibration error (decided class) | **0.016** | 0.056 |
+
+- S precision is low because S beats are only 0.14 % of beats.
+- With the app's own beat detector on these leads, S/V precision falls further (S 4.4 %, V 28.9 %).
+- The Long-Term AF benchmark result is in `experiments/INDEPENDENT_TEST_REPORT_R3.md`.
+
+## Performance on unseen patients — round 2 model (INCART / DS2, used up by round 2)
 | | INCART (fresh, 75 records) | MIT-BIH DS2 (22 patients) |
 |---|---|---|
 | S recall / precision | **95.2 % / 27.7 %** | **23.4 % / 14.3 %** |
