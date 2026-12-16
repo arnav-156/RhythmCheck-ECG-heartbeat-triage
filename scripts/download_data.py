@@ -14,6 +14,8 @@ MITDB = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 111, 112, 113, 114, 1
          118, 119, 121, 122, 123, 124, 200, 201, 202, 203, 205, 207, 208, 209, 210, 212, 213,
          214, 215, 217, 219, 220, 221, 222, 223, 228, 230, 231, 232, 233, 234]
 NSTDB = ["bw", "ma", "em"]
+EXTRA = {"svdb": ("hea", "dat", "atr"), "incartdb": ("hea", "dat", "atr"),
+         "afdb": ("hea", "atr", "qrs")}  # afdb: rhythm labels + beat times only, no signals needed
 
 
 def fetch(db: str, name: str, dest: Path, retries: int = 6) -> None:
@@ -37,21 +39,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data")
     ap.add_argument("--external", action="store_true",
-                    help="also fetch the MIT-BIH Supraventricular Arrhythmia DB (external test, ~55 MB)")
+                    help="also fetch the MIT-BIH Supraventricular Arrhythmia DB (development pool, ~55 MB)")
+    ap.add_argument("--extra", nargs="*", default=[], choices=sorted(EXTRA),
+                    help="extra databases: incartdb (reserved benchmark, ~800 MB), afdb (RR/rhythm only, ~10 MB)")
     args = ap.parse_args()
     jobs = []
-    if args.external:
-        names = urllib.request.urlopen(BASE.format(db="svdb", name="RECORDS"), timeout=120).read().decode().split()
-        out = Path(args.out) / "svdb"
+    for db in (["svdb"] if args.external else []) + args.extra:
+        names = urllib.request.urlopen(BASE.format(db=db, name="RECORDS"), timeout=120).read().decode().split()
+        out = Path(args.out) / db
         out.mkdir(parents=True, exist_ok=True)
-        jobs += [("svdb", f"{rec}.{ext}", out / f"{rec}.{ext}") for rec in names for ext in ("hea", "dat", "atr")]
+        jobs += [(db, f"{rec}.{ext}", out / f"{rec}.{ext}") for rec in names for ext in EXTRA[db]]
     for db, records, exts in [("mitdb", [str(r) for r in MITDB], ("hea", "dat", "atr")),
                               ("nstdb", NSTDB, ("hea", "dat"))]:
         out = Path(args.out) / db
         out.mkdir(parents=True, exist_ok=True)
         jobs += [(db, f"{rec}.{ext}", out / f"{rec}.{ext}") for rec in records for ext in exts]
+    def safe(j):
+        try:
+            fetch(*j)
+        except RuntimeError as e:  # e.g. an afdb record without a .qrs file
+            print(e)
     with ThreadPoolExecutor(8) as ex:  # PhysioNet is slow per connection; parallelise
-        list(ex.map(lambda j: fetch(*j), jobs))
+        list(ex.map(safe, jobs))
     print(f"done: {len(jobs)} files in {args.out}/")
 
 

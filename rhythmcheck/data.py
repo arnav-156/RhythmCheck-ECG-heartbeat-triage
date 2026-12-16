@@ -31,3 +31,23 @@ def load_record(rec, root="data/mitdb"):
     samples = np.asarray(ann.sample)[keep]
     labels = np.array([AAMI[ann.symbol[i]] for i in keep], dtype=np.int64)
     return sig, r.fs, samples, labels
+
+
+def load_annotated(path, leads=("MLII", "II")):
+    """Any WFDB record with beat annotations -> (signal, fs, lead, samples, AAMI labels, rhythm).
+
+    Lead: first of `leads` present, else channel 0. rhythm[i] is the rhythm annotation in force at
+    beat i ('' if the record has none); used only for training targets and stratified analysis.
+    """
+    r = wfdb.rdrecord(str(path))
+    ch = next((r.sig_name.index(l) for l in leads if l in r.sig_name), 0)
+    ann = wfdb.rdann(str(path), "atr")
+    keep, rhythm, cur = [], [], ""
+    for i, (s, note) in enumerate(zip(ann.symbol, ann.aux_note)):
+        if s == "+" and note:
+            cur = note.strip("\x00 ").lstrip("(")
+        elif s in AAMI:
+            keep.append(i); rhythm.append(cur)
+    samples = np.asarray(ann.sample)[keep]
+    labels = np.array([AAMI[ann.symbol[i]] for i in keep], dtype=np.int64)
+    return r.p_signal[:, ch].astype(np.float32), r.fs, r.sig_name[ch], samples, labels, np.array(rhythm)
