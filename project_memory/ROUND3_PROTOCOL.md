@@ -86,3 +86,15 @@ numbers are always labelled as such.
 - Results: `results/cv_r3.json`; OOF arrays in `results/oof_r3/` (git-ignored).
 - Commands: `experiments/EXPERIMENT_REPORT_R3.md`.
 - Training needs torch (CPU). The clean training environment is described in `requirements-train.txt`.
+
+## Amendments (dev-only, logged before running)
+- **2026-12-16, D5** (after D1–D4): vector scaling calibrates well (ECE 0.004) but its argmax undoes class
+  balancing (S recall 0.64 → 0.38). Hypothesis: **decouple decision and displayed probability**.
+  - The class decision stays the balanced model's argmax.
+  - The displayed per-class probabilities come from cross-fitted vector scaling.
+  - Calibration for the decision is measured as ECE of (p_cal[pred], pred == y).
+  - The review rule is pred ≠ N or p_cal[pred] < τ, with τ re-chosen on dev OOF as the smallest
+    value with capture ≥ 0.90.
+
+  Accept if decision-ECE ≤ 0.03 overall and ≤ 0.05 per source (C4), the class metrics are unchanged by
+  construction, and dev review workload at capture 0.90 is not higher than B's by more than 0.03.

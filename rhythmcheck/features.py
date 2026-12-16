@@ -145,3 +145,97 @@ def extract(sig, r):
     feats = np.column_stack([rr, morph, rec, rr_irregularity(rr[:, 0]),
                              rhythm_features(rr[:, 0])]).astype(np.float32)
     return w, np.nan_to_num(feats)
+
+
+# Round 3 (Track A1/B1): label-free P-region features. The P region is -250 .. -60 ms before R in the
+# beat window; it is compared with the record's own dominant (median) P region. An ectopic atrial
+# beat keeps a normal QRS but has a different P (shape, polarity, timing); in atrial fibrillation
+# the P region holds no consistent wave (Ladavich & Ghoraani 2015: P-wave absence statistics).
+P_NAMES = ["p_corr", "p_dist", "p_amp_ratio", "p_proj", "p_lat", "p_kurt", "p_skew", "p_energy_ratio",
+           "p_tmpl_strength"]
+P_END = PRE - int(0.06 * FS)
+
+
+def p_wave_features(w):
+    """w: beat windows of ONE record (output of extract). Returns [n, len(P_NAMES)]."""
+    n = len(w)
+    if n == 0:
+        return np.zeros((0, len(P_NAMES)), np.float32)
+    p = w[:, :P_END].astype(np.float64)
+    ramp = np.linspace(0, 1, p.shape[1])
+    p = p - (p[:, :1] + (p[:, -1:] - p[:, :1]) * ramp)  # remove the straight line between the ends
+    tm = np.median(p, axis=0)
+    tn = np.linalg.norm(tm) + 1e-8
+    pc = p - p.mean(1, keepdims=True)
+    tc = tm - tm.mean()
+    corr = (pc @ tc) / (np.linalg.norm(pc, axis=1) * np.linalg.norm(tc) + 1e-8)
+    dist = np.linalg.norm(p - tm, axis=1) / tn
+    amp = np.abs(p).max(1)
+    pk = int(np.abs(tm).argmax())
+    proj = (p @ tm) / tn ** 2  # 1 = like the dominant P, <0 = inverted
+    lat = (np.abs(p).argmax(1) - pk) / FS
+    sd = p.std(1) + 1e-8
+    z = (p - p.mean(1, keepdims=True)) / sd[:, None]
+    energy = (p ** 2).mean(1)
+    strength = np.full(n, tn / (np.median(np.linalg.norm(p, axis=1)) + 1e-8))  # how consistent P is in this record
+    f = np.column_stack([corr, dist, amp / (np.median(amp) + 1e-8), proj, lat, (z ** 4).mean(1), (z ** 3).mean(1),
+                         energy / (np.median(energy) + 1e-8), strength])
+    return np.nan_to_num(f).astype(np.float32)
+
+
+# Round 3 (Track A2): rhythm-state context. A sustained ectopic run is not premature beat-to-beat,
+# but its onset and offset are changes of state: RR and P shape differ between the beats before and
+# after. Neighbour values plus "before vs after" medians plus run lengths of short-RR / odd-P beats.
+CTX_NAMES = ["pl_m2", "pl_m1", "pl_p1", "pl_p2", "tc_m1", "tc_p1", "pc_m1", "pc_p1", "rr_prev_next",
+             "rr_prev_long", "pc_prev25", "pc_next25", "run_short", "run_oddp"]
+
+
+def _run_lengths(mask):
+    """Length of the run of True values each element belongs to (0 where False)."""
+    out = np.zeros(len(mask), np.float32)
+    i = 0
+    while i < len(mask):
+        if mask[i]:
+            j = i
+            while j < len(mask) and mask[j]:
+                j += 1
+            out[i:j] = j - i
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def context_features(rr_pre, pre_local, tmpl_corr, p_corr, k=25):
+    """Per-record arrays (beat order) -> [n, len(CTX_NAMES)]."""
+    n = len(rr_pre)
+    if n == 0:
+        return np.zeros((0, len(CTX_NAMES)), np.float32)
+
+    def sh(a, s):  # value of beat i+s (edge-padded)
+        idx = np.clip(np.arange(n) + s, 0, n - 1)
+        return a[idx]
+    pad = lambda a: np.pad(a, k, mode="edge")
+    rp, pp = pad(rr_pre.astype(np.float64)), pad(p_corr.astype(np.float64))
+    win = np.lib.stride_tricks.sliding_window_view
+    prev_rr = np.median(win(rp, k)[:n], 1)             # beats i-k .. i-1
+    next_rr = np.median(win(rp, k)[k + 1: k + 1 + n], 1)  # beats i+1 .. i+k
+    long_rr = np.quantile(rr_pre, 0.75) + 1e-6  # upper quantile: robust when ectopic beats are the majority
+    prev_p = np.median(win(pp, k)[:n], 1)
+    next_p = np.median(win(pp, k)[k + 1: k + 1 + n], 1)
+    f = np.column_stack([sh(pre_local, -2), sh(pre_local, -1), sh(pre_local, 1), sh(pre_local, 2),
+                         sh(tmpl_corr, -1), sh(tmpl_corr, 1), sh(p_corr, -1), sh(p_corr, 1),
+                         prev_rr / (next_rr + 1e-6), prev_rr / long_rr, prev_p, next_p,
+                         np.minimum(_run_lengths(rr_pre < 0.85 * long_rr), 200), np.minimum(_run_lengths(p_corr < 0.5), 200)])
+    return np.nan_to_num(f).astype(np.float32)
+
+
+# Round 3 (A2b, accepted): context block without P-derived columns, computable from extract() output
+CTXRR_NAMES = [n for n in CTX_NAMES if not n.startswith(("pc_", "run_oddp"))]
+
+
+def ctxrr_features(feat):
+    """extract() features of one segment in beat order -> [n, len(CTXRR_NAMES)]. The dropped p_corr
+    columns are the only ones that read p_corr, so zeros for it change nothing here."""
+    c = context_features(feat[:, 0], feat[:, 4], feat[:, FEATURE_NAMES.index("tmpl_corr")], np.zeros(len(feat)))
+    return c[:, [CTX_NAMES.index(n) for n in CTXRR_NAMES]]
