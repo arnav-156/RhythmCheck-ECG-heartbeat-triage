@@ -66,6 +66,9 @@ class Predictor:
         return p
 
 
+NOISE_LIMIT = 0.025  # dsp.noise_index threshold, from DS1 only
+
+
 @dataclass
 class Analysis:
     signal: np.ndarray               # preprocessed 360 Hz signal
@@ -77,9 +80,13 @@ def analyze(sig, fs, predictor: Predictor) -> Analysis:
     s = dsp.preprocess(sig, fs)
     r = dsp.detect_beats(s)
     warnings = []
+    flat = dsp.flat_fraction(sig, fs)
+    if flat > 0:
+        warnings.append(f"{flat:.0%} of the recording is flat (lead-off or signal dropout); beats "
+                        "there are missing.")
     if len(r) < 5:
-        return Analysis(s, pd.DataFrame(), ["Fewer than 5 heartbeats detected. The signal may be "
-                                            "too noisy, too short, or not an ECG."])
+        return Analysis(s, pd.DataFrame(), warnings + [
+            "Fewer than 5 heartbeats detected. The signal may be too noisy, too short, or not an ECG."])
     wave, feat = features.extract(s, r)
     p = predictor.predict_proba(wave, feat)
     pred = p.argmax(1)
@@ -96,6 +103,12 @@ def analyze(sig, fs, predictor: Predictor) -> Analysis:
     if not 30 <= hr <= 220:
         warnings.append(f"Median heart rate {hr:.0f} bpm is implausible: beat detection is "
                         "probably wrong (noise, wrong sampling rate or non-ECG data).")
+    # High-frequency noise between beats; 0.025 = 99.9th percentile of 10 s windows of DS1.
+    ni = dsp.noise_index(s, r)
+    noisy = float(np.mean(ni > NOISE_LIMIT))
+    if noisy > 0.2:
+        warnings.append(f"High noise (muscle artefact or interference) in {noisy:.0%} of the "
+                        "recording. Expect missed or invented beats and unreliable classes there.")
     # Atypical beats that the model still calls normal are unexplained by arrhythmia -> likely
     # noise/artefact. (Ectopic beats are *expected* to differ from the typical beat.)
     low = ((feat[:, features.FEATURE_NAMES.index("tmpl_corr")] < 0.5) & (pred == 0)).mean()

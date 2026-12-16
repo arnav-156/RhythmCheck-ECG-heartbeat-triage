@@ -36,8 +36,15 @@ def fetch(db: str, name: str, dest: Path, retries: int = 6) -> None:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data")
+    ap.add_argument("--external", action="store_true",
+                    help="also fetch the MIT-BIH Supraventricular Arrhythmia DB (external test, ~55 MB)")
     args = ap.parse_args()
     jobs = []
+    if args.external:
+        names = urllib.request.urlopen(BASE.format(db="svdb", name="RECORDS"), timeout=120).read().decode().split()
+        out = Path(args.out) / "svdb"
+        out.mkdir(parents=True, exist_ok=True)
+        jobs += [("svdb", f"{rec}.{ext}", out / f"{rec}.{ext}") for rec in names for ext in ("hea", "dat", "atr")]
     for db, records, exts in [("mitdb", [str(r) for r in MITDB], ("hea", "dat", "atr")),
                               ("nstdb", NSTDB, ("hea", "dat"))]:
         out = Path(args.out) / db

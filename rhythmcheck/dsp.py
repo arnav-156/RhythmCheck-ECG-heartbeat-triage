@@ -95,3 +95,43 @@ def detect_beats(sig):
         lvl = ss.medfilt(e[keep], min(9, len(keep) if len(keep) % 2 else len(keep) - 1))
         keep = keep[e[keep] >= 0.2 * lvl]
     return keep
+
+
+_SOS_HF = ss.butter(2, [15.0, 40.0], btype="bandpass", fs=FS, output="sos")
+
+
+def noise_index(sig, r, win_s=10):
+    """Label-free signal-quality index per window: robust std of the 15-40 Hz band *outside*
+    QRS complexes (+-80 ms), relative to the median QRS peak-to-peak amplitude. Clean ECG has
+    little high-frequency energy between beats; muscle artefact and white noise have a lot.
+    Returns an array with one value per win_s window."""
+    if len(r) < 3:
+        return np.array([np.inf])
+    hf = ss.sosfiltfilt(_SOS_HF, sig)
+    mask = np.ones(len(sig), bool)
+    w = int(0.08 * FS)
+    for i in r:
+        mask[max(0, i - w): i + w] = False
+    amp = np.median([np.ptp(sig[max(0, i - w): i + w]) for i in r]) + 1e-9
+    n = int(win_s * FS)
+    out = []
+    for a in range(0, max(1, len(sig) - n + 1), n):
+        seg = hf[a:a + n][mask[a:a + n]]
+        out.append(1.4826 * np.median(np.abs(seg - np.median(seg))) / amp if len(seg) > FS else np.nan)
+    return np.array(out)
+
+
+def flat_fraction(raw, fs, min_s=1.0):
+    """Fraction of the *raw* signal inside flat runs >= min_s (lead-off / dropout). Computed
+    before filtering, because the band-pass turns a flat step into a decaying transient."""
+    raw = np.asarray(raw, dtype=np.float64)
+    n = max(1, int(0.25 * fs))
+    if len(raw) < 4 * n:
+        return 0.0
+    lo, hi = np.nanpercentile(raw, [1, 99])
+    blocks = raw[: len(raw) // n * n].reshape(-1, n)
+    flat = np.ptp(blocks, axis=1) <= 0.01 * (hi - lo + 1e-12)
+    k = int(round(min_s / 0.25))
+    edges = np.diff(np.concatenate([[0], flat.astype(int), [0]]))
+    runs = np.flatnonzero(edges == -1) - np.flatnonzero(edges == 1)
+    return float(runs[runs >= k].sum() * n / len(raw))

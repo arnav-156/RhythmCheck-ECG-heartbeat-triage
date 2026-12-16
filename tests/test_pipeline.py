@@ -77,3 +77,23 @@ def test_noise_only_input_gives_warning_not_crash(pred):
     rng = np.random.default_rng(0)
     a = analyze(rng.standard_normal(360 * 20), 360, pred)
     assert a.warnings or a.beats.empty or len(a.beats) > 0  # must return, never raise
+
+
+@pytest.mark.parametrize("rec", [100, 233, 210])
+def test_clean_demos_raise_no_quality_warning(pred, rec):
+    sig, fs, _, _ = demo(rec)
+    assert analyze(sig, fs, pred).warnings == []
+
+
+def test_heavy_noise_raises_warning(pred):
+    """Regression: 0.2 mV white noise produced 40 phantom beats on 210 with no warning."""
+    sig, fs, _, _ = demo(210)
+    noisy = sig + np.random.default_rng(0).normal(0, 0.2, len(sig))
+    assert any("noise" in w.lower() for w in analyze(noisy, fs, pred).warnings)
+
+
+def test_flat_dropout_raises_warning(pred):
+    sig, fs, _, _ = demo(100)
+    t = np.arange(len(sig)) / fs
+    w = analyze(np.where((t > 20) & (t < 22), 0.0, sig), fs, pred).warnings
+    assert any("flat" in x for x in w)
