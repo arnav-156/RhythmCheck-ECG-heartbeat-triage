@@ -1,0 +1,8 @@
+# Training / research environment (CPU). Serving needs only requirements.txt.
+# Reproducibility (verified 2026-12-16): CNN training is bit-exact within one torch version
+# (fold refit max |dp| = 0.0 on torch 2.10.0). torch 2.16 gives statistically equivalent but not
+# identical models (96.7 % fold-level argmax agreement, macro-F1 0.603 vs 0.601). For exact
+# reproduction of the shipped CNN use torch==2.10.0. LightGBM results are exact across 4.6 -> 4.7.
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.4

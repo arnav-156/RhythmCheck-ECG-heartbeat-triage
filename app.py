@@ -153,7 +153,7 @@ def page_analyze():
     else:
         default = 0.0
     t0 = st.slider("Start (s)", 0.0, max(0.0, dur - span), min(default, max(0.0, dur - span)), 0.5)
-    st.plotly_chart(plot(signal, beats, t0, span), use_container_width=True,
+    st.plotly_chart(plot(signal, beats, t0, span), width="stretch",
                     config={"displayModeBar": False, "scrollZoom": False})
     st.caption("Markers: class of each beat; ✕ and shaded band = needs review. Hover for confidence.")
 
@@ -162,7 +162,7 @@ def page_analyze():
     show["time_s"] = show.time_s.round(2)
     show["rr_s"] = show.rr_s.round(3)
     only = st.toggle("Show only beats needing review", value=True)
-    st.dataframe(show[show.needs_review] if only else show, hide_index=True, use_container_width=True, height=260)
+    st.dataframe(show[show.needs_review] if only else show, hide_index=True, width="stretch", height=260)
     st.download_button("Download beat table (CSV)", beats.to_csv(index=False), "rhythmcheck_beats.csv")
 
     if ref is not None:
@@ -176,7 +176,7 @@ def page_analyze():
                         f"**{len(beats) - len(di)}** · class agreement on found beats: **{agree:.0%}**")
             tab = pd.crosstab(pd.Series([rl[i] for i in ri], name="reference"),
                               pd.Series([beats['class'].iloc[j] for j in di], name="predicted"))
-            st.dataframe(tab, use_container_width=True)
+            st.dataframe(tab, width="stretch")
 
 
 def _row(name, m):
