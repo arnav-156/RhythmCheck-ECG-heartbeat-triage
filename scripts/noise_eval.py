@@ -55,13 +55,18 @@ def main():
                         "review_fraction": float(flag.mean())}
             print(key, {k: round(v, 3) for k, v in out[key].items()}, flush=True)
     Path("results/noise_eval.json").write_text(json.dumps(out, indent=1))
+    plot(out)
+
+
+def plot(out):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(1, 2, figsize=(8, 3.4), sharey=True)
     for ax, kind, title in [(axes[0], "bw", "baseline wander"), (axes[1], "ma", "muscle artefact")]:
         xs = [s for s in SNRS if s is not None]
-        for m, lab in [("det_se", "beat detection Se"), ("V_se", "V recall"), ("S_se", "S recall"),
+        for m, lab in [("det_se", "beat detection Se"), ("det_ppv", "beat detection +P"),
+                       ("V_se", "V recall"), ("V_ppv", "V precision"), ("S_se", "S recall"),
                        ("review_capture_abnormal", "abnormal beats flagged")]:
             ys = [out[f"{kind}_{x}dB"][m] for x in xs]
             ax.plot(["clean"] + [f"{x} dB" for x in xs], [out["clean"][m]] + ys, "o-", label=lab)
@@ -74,4 +79,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    plot(json.loads(Path("results/noise_eval.json").read_text())) if "--plot-only" in sys.argv else main()

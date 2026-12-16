@@ -25,7 +25,31 @@ MIT-BIH Arrhythmia Database (PhysioNet), lead MLII, 360 Hz. Trained on the 22 DS
 the inter-patient split (de Chazal et al. 2004). Evaluated once on 22 different patients (DS2).
 47 subjects recorded 1975–1979 at Beth Israel Hospital, Boston; ambulatory Holter recordings.
 
-## MODEL_RESULTS_PLACEHOLDER
+## Performance on unseen patients (DS2, 22 patients, 49,712 beats)
+| Class | Recall (Se) | Precision (+P) | Test beats |
+|---|---|---|---|
+| N | 88.8 % | 96.3 % | 44259 |
+| S | 20.8 % | 10.3 % | 1837 |
+| V | 93.7 % | 82.7 % | 3221 |
+| F | 44.3 % | 11.5 % | 388 |
+| Q | 14.3 % | 2.9 % | 7 |
+
+- **V (ventricular) beats are found reliably**: recall 93.7 % (95 % CI over patients
+  86–97 %).
+- **S (supraventricular) beats are mostly missed**: recall 20.8 %, CI
+  9–87 %. One patient (record 232, 75 % of
+  all test S beats) has S beats as the dominant rhythm, which our features cannot handle; in
+  the other patients S recall is 69 %.
+- **Review flag** (default τ = 0.3) catches 72.0 % of
+  abnormal beats (V 99.6 %, S 28.0 %) and sends
+  17.9 % of beats to review.
+- **Calibration**: expected calibration error 0.020 on unseen patients (top-label);
+  confidence is reliable *on average*, but can be confidently wrong for an individual patient
+  (e.g. record 232).
+- **Beat detection**: sensitivity 99.9 %, positive predictivity
+  99.0 % on DS2.
+
+NOISE_AND_EXTERNAL_PLACEHOLDER
 
 ## When it is likely to be wrong
 - **Supraventricular (S) beats are the weakest class.** They look like normal beats; the model

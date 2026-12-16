@@ -19,7 +19,13 @@ few beats that matter to a human. Data: [MIT-BIH Arrhythmia Database](https://ph
 patients sit in training and test and the model looks near-perfect. We measured it with the
 *same* model and features (`scripts/trap_demo.py`):
 
-TRAP_TABLE_PLACEHOLDER
+| Split (same LightGBM, same features) | patients in both train & test | accuracy | S recall | V recall | F recall |
+|---|---|---|---|---|---|
+| Random beat split (**wrong**) | 44 | 0.993 | 0.95 | 0.99 | 0.88 |
+| Inter-patient DS1 → DS2 (**right**) | 0 | 0.936 | 0.11 | 0.96 | 0.13 |
+
+Same code, same features: S recall drops from 0.95 to 0.11 when the patients are new.
+Accuracy barely moves (0.99 → 0.94) — which is why accuracy is the wrong headline number.
 
 **How we avoid it.** Inter-patient split of de Chazal et al. (2004): train on 22 patients (DS1),
 test on 22 *other* patients (DS2); paced records 102/104/107/217 excluded. Every model choice
@@ -33,10 +39,68 @@ accuracy on DS2.
 ECG (any fs) → resample 360 Hz → 0.5–40 Hz band-pass → QRS detector (Pan-Tompkins-style)
   → per-beat features → classifier → temperature scaling → review flag → waveform highlight
 ```
-APPROACH_PLACEHOLDER
+**Beat detection.** Pan-Tompkins-style detector: 5–20 Hz band, smoothed |derivative| envelope
+(not squared — squaring let large PVCs hide neighbouring normal beats), adaptive threshold,
+search-back, T-wave/duplicate rejection, signal-peak-level check. DS2: Se 99.91 %, +P 99.02 %.
+
+**Per-beat features (all label-free, computed only from the uploaded segment).**
+RR intervals (previous, next, local and long-term medians and their ratios), beat-shape
+scalars (QRS width/amplitude, P and T energy), a 42-point downsampled beat, local RR
+irregularity, and **record-normalised features**: each beat compared with the segment's own
+median beat (correlation, distance, amplitude and width ratios). This is a free, unsupervised
+form of patient adaptation and was the single biggest gain in cross-validation.
+
+**Classifier.** Average of two models:
+1. **Hybrid 1-D CNN** (33k parameters): 4 conv blocks over a 0.7 s beat window + an MLP branch
+   for RR / record-normalised features. Trained with class-weighted cross-entropy and
+   augmentation (scaling, offset, shift, noise). Served with a numpy forward pass (no torch).
+2. **LightGBM** on scale-free features (RR *ratios*, shape scalars, record-normalised features),
+   strongly regularised (7 leaves, ≥ 400 samples per leaf, extra-trees).
+
+**Class imbalance.** N is ~90 % of beats. We use inverse-frequency ("balanced") class weights in
+both models; DS1-CV compared none / square-root / balanced weighting: S recall 0.22 / 0.24 / 0.32
+(LightGBM). Weighting inflates minority probabilities, so calibration is checked separately.
+
+**Calibration.** Temperature scaling fit on out-of-fold predictions of held-out DS1 patients
+(T = 0.99: the ensemble was already calibrated). Reported as top-label ECE + reliability diagram.
+
+**Triage rule.** A beat needs human review if the predicted class is not N **or** the
+calibrated confidence is below τ. τ = smallest value giving ≥ 90 % abnormal-beat capture on
+DS1 out-of-fold predictions (τ = 0.30; adjustable in the app).
+
+**Model selection.** 23 configurations compared with patient-grouped 5-fold CV on DS1 (3 seeds;
+2 for CNNs) under a selection rule frozen before the CNN results came in. Details:
+[experiments/ARCHITECTURE_SELECTION_REPORT.md](experiments/ARCHITECTURE_SELECTION_REPORT.md).
 
 ## Results on held-out patients (DS2, 22 unseen patients, 49,712 beats)
-RESULTS_PLACEHOLDER
+Trained on DS1 only; every number below was computed once, after model selection.
+Recall = sensitivity (Se), precision = positive predictivity (+P), in %.
+
+| Model | S recall | S precision | V recall | V precision | F recall | macro-F1 (N,S,V) | accuracy |
+|---|---|---|---|---|---|---|---|
+| B0: always 'normal' | 0.0 | – | 0.0 | – | 0.0 | 31.4 | 89.0 |
+| B1: logistic regression, RR intervals | 8.5 | 6.7 | 84.6 | 55.8 | 69.6 | 52.6 | 71.4 |
+| B2: linear, RR + morphology (de Chazal-style) | 17.4 | 12.8 | 85.5 | 55.1 | 54.4 | 56.2 | 77.1 |
+| **RhythmCheck ensemble** | 20.8 | 10.3 | 93.7 | 82.7 | 44.3 | 64.7 | 86.2 |
+| RhythmCheck + own beat detector | 20.0 | 9.8 | 94.6 | 84.6 | 40.6 | 64.9 | 86.2 |
+
+- 95 % CI by resampling **patients** (beats within a patient are not independent):
+  ensemble S recall 9–87 %, V recall
+  86–97 %, macro-F1
+  60–69 %. The huge S interval is
+  record 232 (75 % of test S beats).
+- Published honest-protocol reference: de Chazal 2004 S 75.9 / 38.5, V 77.7 / 81.9.
+  **We beat it on V and are far below it on S.**
+- **Calibration:** ECE 0.020 on unseen patients (temperature T = 0.99).
+- **Triage:** review flag catches 72 % of abnormal beats (V 99.6 %,
+  S 28 %) while sending 18 % of beats to review.
+- **Beat detector:** Se 99.91 %, +P 99.02 % (150 ms window).
+
+<img src="results/figures/confusion_model.png" width="360"> <img src="results/figures/reliability.png" width="320">
+
+Confusion matrix: most S errors are S→N (record 232); most N errors are N→S in AF patients.
+
+EXTERNAL_NOISE_README_PLACEHOLDER
 
 ## How to run (3 commands)
 ```bash
@@ -54,7 +118,35 @@ python -m pytest -q
 ```
 
 ## What failed
-WHAT_FAILED_PLACEHOLDER
+Honest list, most important first. Evidence in `verification/ADVERSARIAL_REVIEW.md`.
+
+1. **S (supraventricular) recall on new patients is 20.8 % — the main goal was not met**
+   (target ≥ 75.9 %, the de Chazal 2004 level). 75 % of the test S beats come from one patient
+   (record 232) whose S beats *are* the dominant rhythm; the model found 68 of 1,382. Our S
+   detection relies on "premature compared with this patient's own rhythm", which inverts when
+   ectopic beats are the rhythm. Training patients never have more than 13 % S beats, so
+   cross-validation could not warn us. In the other 21 test patients S recall is 69 %. We did
+   **not** retune on the test set to fix this.
+2. **False S alarms in atrial fibrillation.** S precision is 10 %; 70 % of false S alarms come
+   from five AF/flutter patients. An "RR irregularity" feature built for this helped only within
+   noise. A beat-by-beat classifier lacks rhythm context.
+3. **Triage target missed**: the review flag catches 72 % of abnormal beats on test patients
+   (target 90 %): 99.6 % of V beats but 28 % of S beats. Raising the threshold barely helps
+   because the missed S beats are predicted *normal with high confidence*.
+4. **Temperature scaling did not transfer across patients for linear models**: fit on some
+   patients, it made calibration *worse* on others (ECE 0.077 → 0.120). For the final ensemble
+   it was a no-op (T = 0.99).
+5. **First QRS detector missed 14 % of beats in record 228** (squared energy: big PVCs raised the
+   threshold above normal beats). Fixed; a later fix for false beats inside long pauses was
+   prompted by a test-set observation and is labelled as such.
+6. **A train/serve bug**: the final-training script ignored the "strong regularisation" flag, so
+   the deployed model would have differed from the validated one. Caught in code review.
+7. **No warning under heavy noise** in the first app version (40 phantom beats, silent). Fixed
+   with a signal-quality index; isolated impulse spikes are still not detected.
+8. **The ensemble barely beats LightGBM alone** in cross-validation (inside our tie band); its
+   clearest benefit is on V beats.
+9. **Fusion (F) and Q beats are not learnable here** (F recall 44 %, precision 12 %; 7 Q test
+   beats).
 
 ## Limitations
 See the **Limitations / model card** tab in the app ([MODEL_CARD.md](MODEL_CARD.md)).
@@ -72,7 +164,16 @@ See the **Limitations / model card** tab in the app ([MODEL_CARD.md](MODEL_CARD.
 | `tests/` | unit + end-to-end tests (`pytest`) |
 
 ## AI-use disclosure
-AI_PLACEHOLDER
+Built with **Claude Code (Claude Opus 5.5)** as an AI pair-programmer. Specifically, the assistant:
+- searched the literature and drafted `research/` and `planning/` documents;
+- wrote the first drafts of all code (`rhythmcheck/`, `scripts/`, `app.py`, tests);
+- ran the experiments and proposed fixes for problems it found (detector misses, the
+  train/serve flag bug, missing noise warnings);
+- drafted this README and the model card.
+Decisions that matter for honesty — the DS1/DS2 protocol, freezing the selection rule before
+seeing CNN results, not retuning on the test set after the S-recall failure — are recorded in
+`planning/DECISION_LOG.md`. All numbers in this README come from scripts in this repository and
+can be regenerated.
 
 ## Credits
 MIT-BIH Arrhythmia Database and MIT-BIH Noise Stress Test Database: Moody GB, Mark RG (PhysioNet,
