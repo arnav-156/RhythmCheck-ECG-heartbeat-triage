@@ -29,16 +29,27 @@ class Predictor:
     feature_set: str = "all"
     T: float = 1.0                   # temperature (fit on held-out DS1 patients)
     tau: float = 0.9                 # confidence below which a beat needs human review
+    cnn_side: str = "cnn_side"       # CNN side inputs: "cnn_side" (round 1) or a FEATURE_SETS name
+    use_af: bool = False             # append p_af from the RR-only rhythm model (af_lgbm.txt)
     lgbm: object = None
     cnn: object = None
+    af: object = None
     meta: dict = field(default_factory=dict)
 
+    def inputs(self, feat):
+        """Beat features (+ p_af, computed from the segment's own RR sequence) in model.X_NAMES order."""
+        if not self.use_af:
+            return feat
+        p_af = self.af.predict(features.af_inputs(feat[:, 0])) if len(feat) else np.zeros(0)
+        return np.column_stack([feat, p_af]).astype(np.float32)
+
     def predict_proba(self, wave, feat):
-        ps = []
+        X, ps = self.inputs(feat), []
         if self.lgbm is not None:
-            ps.append(M.proba(self.lgbm, feat[:, M.FEATURE_SETS[self.feature_set]]))
+            ps.append(M.proba(self.lgbm, X[:, M.FEATURE_SETS[self.feature_set]]))
         if self.cnn is not None:
-            ps.append(self.cnn.predict_proba(wave, feat[:, M.CNN_SIDE]))
+            cols = M.CNN_SIDE if self.cnn_side == "cnn_side" else M.FEATURE_SETS[self.cnn_side]
+            ps.append(self.cnn.predict_proba(wave, X[:, cols]))
         return M.apply_temperature(np.mean(ps, 0), self.T)
 
     def save(self, d="models"):
@@ -52,7 +63,7 @@ class Predictor:
             np.savez(d / "cnn.npz", **arrays)
         (d / "predictor.json").write_text(json.dumps(
             {"kind": self.kind, "feature_set": self.feature_set, "T": self.T, "tau": self.tau,
-             "meta": self.meta}, indent=1))
+             "cnn_side": self.cnn_side, "use_af": self.use_af, "meta": self.meta}, indent=1))
 
     @classmethod
     def load(cls, d="models"):
@@ -63,6 +74,9 @@ class Predictor:
             p.lgbm = BoosterModel(d / "lgbm.txt")
         if (d / "cnn.npz").exists() and p.kind in ("cnn", "ensemble"):
             p.cnn = M.NumpyCNN(dict(np.load(d / "cnn.npz")))
+        if p.use_af:
+            import lightgbm as lgb
+            p.af = lgb.Booster(model_file=str(d / "af_lgbm.txt"))
         return p
 
 
@@ -84,6 +98,10 @@ def analyze(sig, fs, predictor: Predictor) -> Analysis:
     if flat > 0:
         warnings.append(f"{flat:.0%} of the recording is flat (lead-off or signal dropout); beats "
                         "there are missing.")
+    spikes = dsp.impulse_rate(sig, fs)
+    if spikes >= 3:
+        warnings.append(f"{spikes:.0f} impulse spikes per minute (electrode pops or digital glitches); "
+                        "some detected beats may be artefacts.")
     if len(r) < 5:
         return Analysis(s, pd.DataFrame(), warnings + [
             "Fewer than 5 heartbeats detected. The signal may be too noisy, too short, or not an ECG."])
