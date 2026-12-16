@@ -49,7 +49,12 @@ the inter-patient split (de Chazal et al. 2004). Evaluated once on 22 different 
 - **Beat detection**: sensitivity 99.9 %, positive predictivity
   99.0 % on DS2.
 
-NOISE_AND_EXTERNAL_PLACEHOLDER
+## External database and noise
+- On a different database (MIT-BIH Supraventricular Arrhythmia DB, 78 patients, 128 Hz) the
+  same model reaches S recall 66.0 % (precision 39.8 %) and V recall
+  83.4 % (precision 77.2 %).
+- Baseline wander does not matter; strong muscle artefact (≤ 6 dB SNR) causes invented beats
+  and false V alarms. Isolated spikes are not detected as noise.
 
 ## When it is likely to be wrong
 - **Supraventricular (S) beats are the weakest class.** They look like normal beats; the model

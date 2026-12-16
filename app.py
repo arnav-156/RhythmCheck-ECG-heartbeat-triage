@@ -116,7 +116,7 @@ def page_analyze():
 
     pred = get_predictor()
     with st.expander("Triage setting", expanded=False):
-        tau = st.slider("Send a beat to review when model confidence is below", 0.50, 0.99,
+        tau = st.slider("Send a beat to review when model confidence is below", 0.20, 0.99,
                         float(pred.tau), 0.01,
                         help="Default chosen on training patients so that ≥ 90 % of abnormal beats "
                              "are flagged. Higher = safer but more beats to review.")
@@ -197,7 +197,7 @@ def page_results():
                      "V recall": f(m["V"]["se"]), "V precision": f(m["V"]["ppv"]),
                      "F recall": f(m["F"]["se"]), "macro-F1 (N,S,V)": f(m["macro_f1_NSV"]),
                      "accuracy": f(m["accuracy"])})
-    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    st.table(pd.DataFrame(rows).set_index("model"))  # static table: renders inside hidden tabs
     m = r["model"]
     st.caption(f"95 % CI by resampling patients: S recall {100*m['ci95']['S_se'][0]:.0f}–{100*m['ci95']['S_se'][1]:.0f} %, "
                f"V recall {100*m['ci95']['V_se'][0]:.0f}–{100*m['ci95']['V_se'][1]:.0f} %. "
@@ -210,10 +210,17 @@ def page_results():
     t = r["triage"]
     st.image(str(fig / "triage_curve.png"))
     st.markdown(f"**Triage.** With the default threshold (τ = {t['tau']}), the review flag catches "
-                f"**{t['capture_abnormal']:.0%}** of abnormal beats (S {t['capture_S']:.0%}, V {t['capture_V']:.0%}) "
+                f"**{t['capture_abnormal']:.1%}** of abnormal beats (S {t['capture_S']:.1%}, V {t['capture_V']:.1%}) "
                 f"while sending **{t['review_fraction']:.0%}** of all beats to review. "
                 f"Beat detector on DS2: sensitivity {100*r['detector_DS2']['se']:.2f} %, "
                 f"positive predictivity {100*r['detector_DS2']['ppv']:.2f} %.")
+    ext = ROOT / "results" / "external_svdb.json"
+    if ext.exists():
+        e = json.loads(ext.read_text())["model"]
+        st.markdown(f"**External database** (MIT-BIH Supraventricular Arrhythmia DB, 78 other patients, "
+                    f"no retuning): S recall {100*e['S_se']:.0f} % (precision {100*e['S_ppv']:.0f} %), "
+                    f"V recall {100*e['V_se']:.0f} % (precision {100*e['V_ppv']:.0f} %).")
+    st.image(str(fig / "noise.png"), caption="Robustness to real baseline wander and muscle artefact")
     md = ROOT / "results" / "RESULTS.md"
     if md.exists():
         with st.expander("Full results notes (imbalance handling, ablations, noise)"):

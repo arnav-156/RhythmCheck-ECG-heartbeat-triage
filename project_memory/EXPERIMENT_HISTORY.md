@@ -23,7 +23,31 @@ Configs: `scripts/experiments.py::CONFIGS`. Reproduce: `python -m scripts.experi
 DS2 (reported, not tuned): v1 0.9907/0.9982 → v2 0.9991/0.9871 → v3 0.9991/0.9902.
 
 ## E1–E6 results (DS1 grouped CV, mean over seeds) — see results/cv_results.json for ± std
-CV_TABLE_PLACEHOLDER
+| Config | S Se | S +P | V Se | V +P | F Se | macro-F1 | ECE raw | ECE temp |
+|---|---|---|---|---|---|---|---|---|
+| B0_majority | 0.000 | – | 0.000 | – | 0.000 | 0.316 | 0.101 | 0.001 |
+| B1_lr_rr | 0.338 | 0.091 | 0.448 | 0.575 | 0.285 | 0.499 | 0.229 | 0.239 |
+| B2_lr_rr_morph | 0.463 | 0.116 | 0.473 | 0.378 | 0.145 | 0.493 | 0.086 | 0.201 |
+| A_lr_all | 0.560 | 0.120 | 0.539 | 0.591 | 0.228 | 0.557 | 0.077 | 0.120 |
+| B_lgbm_rr_morph | 0.211 | 0.177 | 0.819 | 0.511 | 0.002 | 0.588 | 0.070 | 0.017 |
+| B_lgbm_all | 0.316 | 0.250 | 0.908 | 0.787 | 0.067 | 0.697 | 0.038 | 0.006 |
+| B_lgbm_all_w0 | 0.218 | 0.279 | 0.885 | 0.791 | 0.008 | 0.684 | 0.036 | 0.008 |
+| B_lgbm_all_w05 | 0.243 | 0.250 | 0.903 | 0.779 | 0.043 | 0.684 | 0.039 | 0.009 |
+| B_lgbm_invariant_reg | 0.555 | 0.230 | 0.861 | 0.757 | 0.395 | 0.694 | 0.017 | 0.010 |
+| A_lr_invariant | 0.376 | 0.148 | 0.740 | 0.749 | 0.764 | 0.633 | 0.029 | 0.076 |
+| B_lgbm_invariant | 0.397 | 0.289 | 0.907 | 0.807 | 0.094 | 0.720 | 0.039 | 0.010 |
+| B_lgbm_ratios_rec | 0.362 | 0.253 | 0.877 | 0.782 | 0.013 | 0.695 | 0.048 | 0.012 |
+| B_lgbm_all_reg | 0.499 | 0.234 | 0.900 | 0.711 | 0.231 | 0.690 | 0.009 | 0.008 |
+| B_lgbm_all_irreg_reg | 0.525 | 0.234 | 0.896 | 0.712 | 0.184 | 0.691 | 0.011 | 0.010 |
+| E_lr_all+lgbm_all | 0.415 | 0.233 | 0.823 | 0.724 | 0.096 | 0.675 | 0.033 | 0.044 |
+| E_lr_all+lgbm_inv_reg | 0.602 | 0.245 | 0.747 | 0.693 | 0.265 | 0.671 | 0.029 | 0.029 |
+| E_lgbm_all+lgbm_inv_reg | 0.412 | 0.276 | 0.910 | 0.787 | 0.134 | 0.714 | 0.007 | 0.006 |
+| B_lgbm_invariant_irreg_reg | 0.582 | 0.240 | 0.861 | 0.725 | 0.344 | 0.692 | 0.019 | 0.013 |
+| A_lr_all_irreg | 0.549 | 0.129 | 0.570 | 0.599 | 0.214 | 0.568 | 0.075 | 0.119 |
+| C_cnn | 0.680 | 0.189 | 0.808 | 0.775 | 0.653 | 0.668 | 0.049 | 0.031 |
+| E_cnn+lgbm_inv_irreg_reg | 0.635 | 0.229 | 0.838 | 0.775 | 0.505 | 0.696 | 0.019 | 0.020 |
+| E_cnn+lgbm_all | 0.439 | 0.236 | 0.888 | 0.797 | 0.161 | 0.704 | 0.028 | 0.035 |
+| C_cnn_norec | 0.553 | 0.129 | 0.703 | 0.636 | 0.610 | 0.580 | 0.100 | 0.087 |
 
 ## Hypothesis outcomes
 - H-D (record-normalised features help): **accepted**. LR S 0.46→0.56, V 0.47→0.54; LGBM V 0.82→0.91.
@@ -33,3 +57,12 @@ CV_TABLE_PLACEHOLDER
 - H-S5 (rr_irreg): small positive, within seed noise (+0.03 S, σ≈0.06) → **kept, weak evidence**.
 - E7 calibration: temperature reduces ECE for LGBM (0.038→0.006) but **worsens** it for
   class-weighted LR (0.077→0.120): T learned on some patients transfers poorly to others.
+- CNN ablation (no record-normalised side input): BMR 0.744 → 0.628 → **strongest evidence for H-D**.
+
+## E8–E10 + external (final model, evaluated once)
+| Set | S Se / +P | V Se / +P | macro-F1 | ECE | triage capture / review |
+|---|---|---|---|---|---|
+| DS2 reference beats | 0.208 / 0.103 | 0.937 / 0.827 | 0.647 | 0.020 | 0.720 / 0.179 |
+| DS2 own detector (E8) | 0.200 / 0.098 | 0.946 / 0.846 | 0.649 | 0.022 | – |
+| svdb external (78 pts) | 0.660 / 0.398 | 0.834 / 0.772 | 0.747 | 0.008 | 0.875 / 0.188 |
+Noise (E9): bw harmless to 0 dB; ma at 0 dB → detector +P 0.84, V +P 0.57 (results/noise_eval.json).

@@ -3,7 +3,7 @@
 > ⚠️ **Research demo, not a diagnostic tool.** Not clinically validated. Do not use for diagnosis
 > or treatment decisions.
 
-**Live demo:** LIVE_URL_PLACEHOLDER
+**Live demo:** _not deployed yet — see [Deploy](#deploy-free)._ Free hosts sleep when idle; the first visit after a pause can take ~30–60 s to wake.
 
 Upload a single-lead ECG (CSV or WFDB) or pick a demo record. RhythmCheck detects every
 heartbeat, classifies it into the five AAMI classes (**N** normal, **S** supraventricular ectopic,
@@ -100,7 +100,43 @@ Recall = sensitivity (Se), precision = positive predictivity (+P), in %.
 
 Confusion matrix: most S errors are S→N (record 232); most N errors are N→S in AF patients.
 
-EXTERNAL_NOISE_README_PLACEHOLDER
+### External test: a different database (no retuning)
+MIT-BIH Supraventricular Arrhythmia Database (svdb): 78 other patients, 128 Hz, unspecified lead,
+184,582 beats of which 12,198 S — rich in exactly the class that failed on DS2.
+Frozen model, same code (`python -m scripts.external_eval`).
+
+| Model | S recall | S precision | V recall | V precision | macro-F1 (N,S,V) | ECE |
+|---|---|---|---|---|---|---|
+| B1 RR logistic regression | 25.4 | 35.3 | 69.9 | 39.4 | 55.2 | 0.278 |
+| B2 linear RR + morphology | 31.2 | 24.0 | 80.0 | 31.0 | 51.6 | 0.071 |
+| **RhythmCheck ensemble** | 66.0 | 39.8 | 83.4 | 77.2 | 74.7 | 0.008 |
+
+Review flag on svdb: catches 87.5 % of abnormal beats (S 79 %) at a
+19 % review load. Detector Se 99.90 %, +P 99.39 %.
+So the DS2 S failure is concentrated in one atypical patient, not a total collapse — but S recall
+(66 %) is still below the 75.9 % target.
+
+### Robustness to real noise (stretch goal)
+Real baseline-wander and muscle-artefact recordings (MIT-BIH Noise Stress Test DB) added to the
+first 10 min of every DS2 record (`python -m scripts.noise_eval`).
+
+| Condition | detector Se | detector +P | V recall | V precision | S recall | review load |
+|---|---|---|---|---|---|---|
+| clean | 99.9 | 99.4 | 93.1 | 92.6 | 18.3 | 14.9 |
+| bw 24dB | 99.9 | 99.4 | 93.2 | 92.5 | 18.3 | 14.9 |
+| bw 12dB | 99.9 | 99.4 | 93.1 | 92.8 | 17.9 | 14.9 |
+| bw 6dB | 99.9 | 99.4 | 92.9 | 91.4 | 17.3 | 15.0 |
+| bw 0dB | 99.9 | 99.4 | 92.6 | 90.8 | 17.9 | 15.3 |
+| ma 24dB | 99.9 | 99.4 | 93.0 | 92.0 | 18.1 | 14.7 |
+| ma 12dB | 99.9 | 99.0 | 92.3 | 92.0 | 18.1 | 15.1 |
+| ma 6dB | 99.8 | 96.2 | 90.0 | 85.5 | 18.5 | 17.3 |
+| ma 0dB | 99.8 | 83.9 | 81.1 | 57.0 | 16.4 | 26.9 |
+
+Baseline wander is harmless even at 0 dB (the 0.5 Hz high-pass removes it). Muscle artefact
+starts to hurt at 6 dB; at 0 dB the detector invents beats (+P 84 %) and V precision halves.
+The app shows a noise warning when the signal-quality index exceeds the clean-data range.
+
+<img src="results/figures/noise.png" width="640">
 
 ## How to run (3 commands)
 ```bash
@@ -108,14 +144,23 @@ pip install -r requirements.txt
 python scripts/download_data.py      # MIT-BIH + noise records from PhysioNet (~110 MB, only needed to retrain)
 streamlit run app.py                 # the trained model and demo records are in the repo
 ```
-Full reproduction (≈ 1.5 h on a 12-thread CPU, no GPU needed):
+Full reproduction (≈ 2 h on a 12-thread CPU, no GPU needed; training needs `pip install torch`):
 ```bash
 python -m scripts.build_dataset                       # beats + features cache
-python -m scripts.experiments B0_majority B1_lr_rr B2_lr_rr_morph ...   # DS1 grouped CV (see CONFIGS)
-python -m scripts.train_final --kind lgbm --lgbm-config FINAL_CONFIG
+python -m scripts.experiments B0_majority B1_lr_rr B2_lr_rr_morph B_lgbm_invariant_irreg_reg   # DS1 grouped CV, 3 seeds
+python -m scripts.experiments C_cnn --seeds 2                       # all configs: scripts/experiments.py CONFIGS
+python -m scripts.ensemble_oof "E_cnn+lgbm_inv_irreg_reg=C_cnn+B_lgbm_invariant_irreg_reg"
+python -m scripts.train_final --kind ensemble --lgbm-config B_lgbm_invariant_irreg_reg --cnn-config C_cnn
 python -m scripts.evaluate && python -m scripts.noise_eval && python -m scripts.trap_demo
+python scripts/download_data.py --external && python -m scripts.external_eval   # svdb external test
 python -m pytest -q
 ```
+
+## Deploy (free)
+**Streamlit Community Cloud:** sign in at share.streamlit.io with GitHub → *Create app* → this
+repo, branch `main`, file `app.py`, Python 3.12 → *Deploy*. Runtime needs only
+`requirements.txt` (no torch: the CNN runs in numpy); model and demo files are in the repo.
+**Hugging Face Spaces** also works (Streamlit/Docker Space pointing at `app.py`).
 
 ## What failed
 Honest list, most important first. Evidence in `verification/ADVERSARIAL_REVIEW.md`.

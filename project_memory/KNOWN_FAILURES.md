@@ -13,3 +13,10 @@
    runner now re-reads before writing; run experiments sequentially.
 6. **Python `sep=None` CSV sniffing failed on single-column numeric files** — replaced with an
    explicit delimiter check.
+7. **DS2 S recall 0.208 (target 0.759) — open.** Record 232: S beats are the dominant rhythm,
+   record-relative features invert; DS1 has no such record. Not tuned on DS2. svdb external S
+   recall 0.66. See verification/ADVERSARIAL_REVIEW.md F1.
+8. **False S alarms in AF (S +P 0.10) — open.** 70 % from 5 AF/flutter records.
+9. **No noise warning on heavy noise (v1 app) — fixed** with noise index + flat-run detector.
+10. **Results table collapsed inside a hidden Streamlit tab** (st.dataframe width 0) — use st.table.
+11. **Impulse spikes** add phantom beats with no warning — open, low.
