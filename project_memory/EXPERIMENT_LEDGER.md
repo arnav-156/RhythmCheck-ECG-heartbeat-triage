@@ -1,3 +1,14 @@
+# Experiment Ledger
+
+Round 2: full table in `experiments/EXPERIMENT_REPORT_R2.md`; raw numbers in `results/cv_r2.json`.
+Final held-out runs: `results/final_r2_incart.json`, `results/final_r2_ds2.json`, `results/noise_eval.json`.
+Environment (round 2): as round 1. A clean venv with numpy 2.5.5 / LightGBM 4.7.0 reproduced
+LightGBM results exactly.
+
+Exact commands: README "Full reproduction".
+
+---
+## Round 1 record (historical, kept verbatim)
 # Experiment History
 
 Environment: Windows 11, Python 3.13.5, numpy 2.3.4, scikit-learn 1.7.2, lightgbm 4.6.0,

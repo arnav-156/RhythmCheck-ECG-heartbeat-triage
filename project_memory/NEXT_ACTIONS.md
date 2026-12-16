@@ -1,11 +1,10 @@
 # Next Actions (priority order)
-1. **Author:** push commits to GitHub, deploy on Streamlit Community Cloud, put URL in README,
-   measure hosted cold start on a phone.
-2. **S-dominant rhythms (F1):** add absolute (not record-relative) P-wave features (P presence,
-   PR interval, P morphology vs. template) and add SVDB/INCART patients to *training*; evaluate
-   with leave-database-out. Expected to address record 232.
-3. **Rhythm context (F2):** sequence model over beat embeddings (BiLSTM/transformer over ±20
-   beats) to separate AF from isolated APCs; compare against current ensemble on DS1-CV + svdb.
-4. Per-class calibration (classwise ECE) and per-patient confidence analysis.
-5. Impulse-artefact detection in the signal-quality index.
-6. UI test for WFDB upload (streamlit.testing AppTest).
+1. **Author:** deploy (BLOCKERS.md), add the URL to the README, check cold start on a phone, edit the AI disclosure.
+2. **Reserve a new benchmark first** (e.g. European ST-T DB or LTAFDB subset) before any round-3 work.
+3. **Calibration regression:** fit the temperature per source or on DS1-like data only; evaluate
+   class-wise ECE. Must be decided on dev data only.
+4. **Sustained / non-premature S rhythms:** P-wave delineation (presence, PR interval, P morphology vs
+   the dominant P) or rhythm-onset modelling (sequence model over ±50 beats). Dev target: svdb 865/822.
+5. **Aberrant S beats called V** (svdb 861): QRS-width-independent atrial cues.
+6. **AF vs frequent ectopy:** atrial-activity features (f-wave energy in TQ segments) on top of RR.
+7. **F-class regression** (DS2 44 → 17 %): include F recall in the selection constraints.

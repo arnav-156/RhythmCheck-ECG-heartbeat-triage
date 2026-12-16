@@ -20,7 +20,7 @@ of de Chazal et al. (2004) [E].
 ## 2. Methodology
 Web search of primary sources (IEEE TBME, PMC, arXiv), recollection of the standard inter-patient
 literature, and inspection of the dataset itself (beat counts per record computed locally once
-downloaded, see `project_memory/RESEARCH_KNOWLEDGE.md`).
+downloaded, see `project_memory/RESEARCH_FINDINGS.md`).
 
 ## 3. State of the art (inter-patient, MLII, AAMI classes)
 | Work | Method | SVEB Se / +P | VEB Se / +P | Label |

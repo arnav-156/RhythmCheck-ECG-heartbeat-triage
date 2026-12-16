@@ -1,197 +1,224 @@
 # RhythmCheck — ECG heartbeat triage (research demo)
 
-> ⚠️ **Research demo, not a diagnostic tool.** Not clinically validated. Do not use for diagnosis
-> or treatment decisions.
+> ⚠️ **Research demo, not a diagnostic tool.** Not clinically validated, not a medical device, no
+> regulatory clearance. Do not use for diagnosis or treatment decisions.
 
 **Live demo:** _not deployed yet — see [Deploy](#deploy-free)._ Free hosts sleep when idle; the first visit after a pause can take ~30–60 s to wake.
 
 Upload a single-lead ECG (CSV or WFDB) or pick a demo record. RhythmCheck detects every
 heartbeat, classifies it into the five AAMI classes (**N** normal, **S** supraventricular ectopic,
 **V** ventricular ectopic, **F** fusion, **Q** other), highlights abnormal beats on the waveform,
-shows a calibrated confidence for each beat and raises a **needs human review** flag.
+shows a calibrated confidence for each beat, raises a **needs human review** flag, and warns about
+noise, flat lead, impulse spikes and irregular (AF-like) rhythm.
+
+## Status in one paragraph
+On a **fresh benchmark reserved before development** (INCART, 75 records from 32 patients at another
+hospital), the deployed model reaches **S recall 95.2 %** and **V recall 89.3 %**, and its review flag
+catches **98.5 %** of abnormal beats at a 23 % review load. Both original targets are met there. On the brief's
+**MIT-BIH DS2 test set** the S target is **still missed (S recall 23.4 % vs 75.9 %)**: one patient
+(record 232, 75 % of DS2's S beats) is almost entirely missed. The other 21 DS2 patients reach 86 %
+S recall. Round 2 also made calibration and fusion-beat recall *worse*. Details and evidence are below.
+Scientifically the project is **incomplete on the standard benchmark**.
 
 ## The problem — and the trap
-Doctors and wearables produce far more ECG than people can read; a triage tool should send the
+Doctors and wearables produce far more ECG than people can read. A triage tool should send the
 few beats that matter to a human. Data: [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/)
 (48 half-hour Holter records, 47 patients, cardiologist beat labels).
 
-**The trap.** Beats of the same patient look alike. If beats are split randomly, the same
-patients sit in training and test and the model looks near-perfect. We measured it with the
+**The trap.** Beats from the same patient look alike. If beats are split randomly, the same
+patients sit in both training and test, and the model looks near-perfect. We measured this with the
 *same* model and features (`scripts/trap_demo.py`):
 
-| Split (same LightGBM, same features) | patients in both train & test | accuracy | S recall | V recall | F recall |
-|---|---|---|---|---|---|
-| Random beat split (**wrong**) | 44 | 0.993 | 0.95 | 0.99 | 0.88 |
-| Inter-patient DS1 → DS2 (**right**) | 0 | 0.936 | 0.11 | 0.96 | 0.13 |
+| Split (same LightGBM, same features) | patients in both train & test | accuracy | S recall | V recall |
+|---|---|---|---|---|
+| Random beat split (**wrong**) | 44 | 0.993 | 0.95 | 0.99 |
+| Inter-patient DS1 → DS2 (**right**) | 0 | 0.936 | 0.11 | 0.96 |
 
-Same code, same features: S recall drops from 0.95 to 0.11 when the patients are new.
-Accuracy barely moves (0.99 → 0.94) — which is why accuracy is the wrong headline number.
+**How we avoid it.**
+- Every split is by patient.
+- All choices (features, model, class weights, temperature, review threshold, detector settings)
+  are made with patient-grouped cross-validation on development patients only.
+- Paced records (102/104/107/217) are excluded.
+- We report minority-class recall, not accuracy: calling every beat "normal" already scores 87–89 %.
 
-**How we avoid it.** Inter-patient split of de Chazal et al. (2004): train on 22 patients (DS1),
-test on 22 *other* patients (DS2); paced records 102/104/107/217 excluded. Every model choice
-(features, classifier, class weights, temperature, review threshold, detector settings) was made
-with **patient-grouped 5-fold cross-validation inside DS1**. DS2 was used for reporting. We report
-minority-class recall (S, V), not accuracy: predicting "normal" for every beat already gets 89 %
-accuracy on DS2.
+### Data roles (round 2, logged in `planning/DECISION_LOG.md` before any round-2 experiment)
+| Data | Patients | Role |
+|---|---|---|
+| MIT-BIH DS1 | 22 | development (train + grouped CV) |
+| MIT-BIH Supraventricular Arrhythmia DB (svdb) | 78 | development (was round-1's external test; moved, logged) |
+| MIT-BIH AF DB (afdb), RR + rhythm labels only | 25 | training data for the RR-only AF rhythm model |
+| **INCART** 12-lead DB, lead II | 75 records / 32 patients | **fresh final benchmark** — reserved, first and only look after freezing |
+| MIT-BIH DS2 | 22 | standard benchmark. Inspected in round 1, so it is a *previously inspected holdout*. Not used for any round-2 decision; this is its 3rd look |
 
 ## Approach
 ```
 ECG (any fs) → resample 360 Hz → 0.5–40 Hz band-pass → QRS detector (Pan-Tompkins-style)
-  → per-beat features → classifier → temperature scaling → review flag → waveform highlight
+  → per-beat features (+ RR-only AF probability) → LightGBM + 1-D CNN → temperature → review flag
 ```
-**Beat detection.** Pan-Tompkins-style detector: 5–20 Hz band, smoothed |derivative| envelope
-(not squared — squaring let large PVCs hide neighbouring normal beats), adaptive threshold,
-search-back, T-wave/duplicate rejection, signal-peak-level check. DS2: Se 99.91 %, +P 99.02 %.
+- **Beat detector.** 5–20 Hz band, smoothed |derivative| envelope, adaptive threshold, search-back,
+  T-wave/duplicate rejection and a signal-peak-level check. DS2: Se 99.91 %, +P 99.02 %.
+- **Per-beat features.** All are label-free and computed only from the uploaded segment:
+  - RR intervals and ratios.
+  - Beat-shape scalars and a 42-point downsampled beat.
+  - Record-normalised features (each beat compared with the segment's own median beat).
+  - **Round-2 rhythm context:** each beat's RR compared with the *upper* quantiles (q75/q90) of the
+    surrounding ±32 beats, the share of short beats nearby, RR spread and wide-window irregularity.
+    Comparing with the median fails when premature beats are the majority.
+- **AF rhythm model.** A LightGBM trained on afdb (an independent database) using only scale-free
+  RR irregularity. It gives every beat a p(AF).
+  - Version 1 also used absolute RR and learnt "fast = AF": p(AF) ≈ 1 inside a regular
+    supraventricular tachycardia. That would have suppressed real S beats, so it was replaced.
+  - Version 2 AUC: afdb grouped CV 0.972, DS1 rhythm labels 0.960.
+- **Classifier.** Average of:
+  1. **LightGBM** (15 leaves, 400 trees) on all features + rhythm context + p(AF).
+  2. **Hybrid 1-D CNN** (33 k parameters) over a 0.7 s beat window, plus RR/rhythm/p(AF) side inputs.
+     It is served with a numpy forward pass, so no torch is needed at runtime.
 
-**Per-beat features (all label-free, computed only from the uploaded segment).**
-RR intervals (previous, next, local and long-term medians and their ratios), beat-shape
-scalars (QRS width/amplitude, P and T energy), a 42-point downsampled beat, local RR
-irregularity, and **record-normalised features**: each beat compared with the segment's own
-median beat (correlation, distance, amplitude and width ratios). This is a free, unsupervised
-form of patient adaptation and was the single biggest gain in cross-validation.
+  Both are trained on all 100 development patients.
+- **Class imbalance.** Inverse-frequency ("balanced") class weights. The CNN keeps 30 % of N training
+  beats and all others.
+- **Calibration.** Temperature scaling fit on development out-of-fold predictions (T = 0.795).
+- **Triage rule.** A beat needs review if its predicted class ≠ N **or** confidence < τ. τ = 0.68 is the
+  smallest value with ≥ 90 % abnormal-beat (S+V+F) capture on development OOF. It is adjustable in the app.
+- **Optional AF gate (app toggle, off by default).** Withholds S calls where p(AF) > 0.9; the beats
+  stay flagged. On development patients it cut false S in AF from 19 % to 6 % of beats but lost
+  ~11 % of real S beats, so it is not the default.
 
-**Classifier.** Average of two models:
-1. **Hybrid 1-D CNN** (33k parameters): 4 conv blocks over a 0.7 s beat window + an MLP branch
-   for RR / record-normalised features. Trained with class-weighted cross-entropy and
-   augmentation (scaling, offset, shift, noise). Served with a numpy forward pass (no torch).
-2. **LightGBM** on scale-free features (RR *ratios*, shape scalars, record-normalised features),
-   strongly regularised (7 leaves, ≥ 400 samples per leaf, extra-trees).
+**Model selection.** 14 round-2 configurations + 5 ensembles were compared with patient-grouped
+5-fold CV over the 100 development patients (3 seeds). The selection rule was frozen before any
+round-2 result: mean macro-F1 over the DS1 and svdb strata, with constraints V recall ≥ 0.85,
+S precision ≥ 0.20 and ECE ≤ 0.05; ties ≤ 0.01 are broken by S recall on high-S-prevalence
+patients. Report: [experiments/EXPERIMENT_REPORT_R2.md](experiments/EXPERIMENT_REPORT_R2.md).
 
-**Class imbalance.** N is ~90 % of beats. We use inverse-frequency ("balanced") class weights in
-both models; DS1-CV compared none / square-root / balanced weighting: S recall 0.22 / 0.24 / 0.32
-(LightGBM). Weighting inflates minority probabilities, so calibration is checked separately.
+## Results on held-out patients
+Every number below was computed **once**, after the model was frozen (commit `67d26fd`), by
+`python -m scripts.final_eval_r2 incart|ds2`. Values are in %. Baselines B1r/B2r are fit on the same 100
+development patients. Round 1 = the previous model (DS1-trained), kept in `models/round1`.
 
-**Calibration.** Temperature scaling fit on out-of-fold predictions of held-out DS1 patients
-(T = 0.99: the ensemble was already calibrated). Reported as top-label ECE + reliability diagram.
+### INCART — fresh benchmark (75 records, 175,874 beats; S 1,960, V 20,013)
+| Model | S recall | S precision | V recall | V precision | F recall | macro-F1 (N,S,V) | accuracy | ECE |
+|---|---|---|---|---|---|---|---|---|
+| B0 always 'normal' | 0.0 | – | 0.0 | – | 0.0 | 31.1 | 87.4 | 0.126 |
+| B1r logistic regression, RR | 57.2 | 5.4 | 58.6 | 91.6 | 7.3 | 56.0 | 74.4 | 0.196 |
+| B2r linear, RR + morphology | 93.8 | 13.5 | 68.0 | 92.9 | 39.7 | 64.0 | 80.5 | 0.054 |
+| RhythmCheck round 1 | 91.7 | 16.9 | 91.6 | 86.2 | 48.9 | 70.6 | 89.5 | 0.037 |
+| **RhythmCheck round 2** | **95.2** | **27.7** | 89.3 | **94.7** | 43.4 | **77.5** | **95.0** | 0.053 |
+| round 2 + own beat detector | 95.0 | 22.2 | 85.1 | 88.9 | – | 73.2 | – | – |
 
-**Triage rule.** A beat needs human review if the predicted class is not N **or** the
-calibrated confidence is below τ. τ = smallest value giving ≥ 90 % abnormal-beat capture on
-DS1 out-of-fold predictions (τ = 0.30; adjustable in the app).
+- 95 % CI (resampling records; records share patients, so the CI is too narrow):
+  - S recall 86–98 %
+  - V recall 85–94 %
+  - macro-F1 69–84 %
+- Average precision: S 0.83 (round 1 0.77, B2r 0.53); V 0.98.
+- **Review flag** at τ = 0.68: catches **98.5 %** of abnormal beats (S 99.6 %, V 98.7 %) and sends
+  **22.9 %** of beats to review.
+- Beat detector: Se 99.85 %, +P 97.95 %.
 
-**Model selection.** 23 configurations compared with patient-grouped 5-fold CV on DS1 (3 seeds;
-2 for CNNs) under a selection rule frozen before the CNN results came in. Details:
-[experiments/ARCHITECTURE_SELECTION_REPORT.md](experiments/ARCHITECTURE_SELECTION_REPORT.md).
+### MIT-BIH DS2 — standard benchmark, previously inspected (22 patients, 49,712 beats; S 1,837, V 3,221)
+| Model | S recall | S precision | V recall | V precision | F recall | macro-F1 (N,S,V) | accuracy | ECE |
+|---|---|---|---|---|---|---|---|---|
+| B0 always 'normal' | 0.0 | – | 0.0 | – | 0.0 | 31.4 | 89.0 | 0.110 |
+| B1r logistic regression, RR | 24.7 | 11.7 | 51.7 | 82.4 | 34.0 | 56.4 | 79.3 | 0.241 |
+| B2r linear, RR + morphology | **34.4** | **15.8** | 72.0 | **94.7** | 20.6 | 63.5 | 76.8 | 0.089 |
+| RhythmCheck round 1 | 20.8 | 10.3 | 93.7 | 82.7 | **44.3** | 64.7 | 86.2 | **0.020** |
+| **RhythmCheck round 2** | 23.4 | 14.3 | **95.7** | 91.1 | 16.5 | **68.4** | **89.1** | 0.076 |
+| round 2 + own beat detector | 22.4 | 13.4 | 96.1 | 91.1 | – | 68.1 | – | – |
 
-## Results on held-out patients (DS2, 22 unseen patients, 49,712 beats)
-Trained on DS1 only; every number below was computed once, after model selection.
-Recall = sensitivity (Se), precision = positive predictivity (+P), in %.
+- 95 % CI by resampling patients:
+  - S recall 7–93 % (the width is record 232)
+  - V recall 90–98 %
+  - macro-F1 63–75 %
+- **Record 232** (S-dominant, 1,382 of 1,837 S beats): S recall 2.7 %. Other 21 patients: **86.2 %**
+  (round 1: 69 %).
+- **Review flag** at τ = 0.68: catches 76.3 % of abnormal beats (S 42.4 %, V 99.9 %) and sends 28.7 % of
+  beats to review (round 1: 72 % at 18 %).
+- False S alarms in atrial fibrillation: 21.3 % of non-S beats in AF are called S (round 1 23.2 %).
+- Published reference (de Chazal 2004): S 75.9 % recall / 38.5 % precision, V 77.7 / 81.9.
+  **We beat it on V and remain far below it on S.**
 
-| Model | S recall | S precision | V recall | V precision | F recall | macro-F1 (N,S,V) | accuracy |
+<img src="results/figures/r2_incart_confusion.png" width="340"> <img src="results/figures/r2_ds2_confusion.png" width="340">
+<img src="results/figures/r2_incart_pr.png" width="680">
+
+### Robustness to real noise (stretch goal, DS2 first 10 min per record)
+| Condition | detector Se | detector +P | V recall | V precision | S recall | review capture | review load |
 |---|---|---|---|---|---|---|---|
-| B0: always 'normal' | 0.0 | – | 0.0 | – | 0.0 | 31.4 | 89.0 |
-| B1: logistic regression, RR intervals | 8.5 | 6.7 | 84.6 | 55.8 | 69.6 | 52.6 | 71.4 |
-| B2: linear, RR + morphology (de Chazal-style) | 17.4 | 12.8 | 85.5 | 55.1 | 54.4 | 56.2 | 77.1 |
-| **RhythmCheck ensemble** | 20.8 | 10.3 | 93.7 | 82.7 | 44.3 | 64.7 | 86.2 |
-| RhythmCheck + own beat detector | 20.0 | 9.8 | 94.6 | 84.6 | 40.6 | 64.9 | 86.2 |
+| clean | 99.9 | 99.4 | 96.5 | 92.1 | 11.3 | 75.8 | 27.2 |
+| bw 0 dB | 99.9 | 99.4 | 96.2 | 91.9 | 11.1 | 75.7 | 26.6 |
+| ma 12 dB | 99.9 | 99.0 | 96.2 | 92.6 | 11.1 | 74.9 | 24.5 |
+| ma 6 dB | 99.8 | 96.2 | 96.2 | 89.4 | 12.7 | 74.5 | 24.8 |
+| ma 0 dB | 99.8 | 83.9 | 96.1 | 67.9 | 13.9 | 75.6 | 33.9 |
 
-- 95 % CI by resampling **patients** (beats within a patient are not independent):
-  ensemble S recall 9–87 %, V recall
-  86–97 %, macro-F1
-  60–69 %. The huge S interval is
-  record 232 (75 % of test S beats).
-- Published honest-protocol reference: de Chazal 2004 S 75.9 / 38.5, V 77.7 / 81.9.
-  **We beat it on V and are far below it on S.**
-- **Calibration:** ECE 0.020 on unseen patients (temperature T = 0.99).
-- **Triage:** review flag catches 72 % of abnormal beats (V 99.6 %,
-  S 28 %) while sending 18 % of beats to review.
-- **Beat detector:** Se 99.91 %, +P 99.02 % (150 ms window).
+- Baseline wander is harmless.
+- Strong muscle artefact (0 dB) still makes the detector invent beats (+P 84 %).
+- V recall now holds at 96 % (round 1: 81 %), and V precision drops less (68 % vs 57 %).
+- The noise excerpts contain few S beats; S numbers here are dominated by record 232.
+- Full table: `results/noise_eval.json`. Round 1: `results/round1/`.
 
-<img src="results/figures/confusion_model.png" width="360"> <img src="results/figures/reliability.png" width="320">
-
-Confusion matrix: most S errors are S→N (record 232); most N errors are N→S in AF patients.
-
-### External test: a different database (no retuning)
-MIT-BIH Supraventricular Arrhythmia Database (svdb): 78 other patients, 128 Hz, unspecified lead,
-184,582 beats of which 12,198 S — rich in exactly the class that failed on DS2.
-Frozen model, same code (`python -m scripts.external_eval`).
-
-| Model | S recall | S precision | V recall | V precision | macro-F1 (N,S,V) | ECE |
-|---|---|---|---|---|---|---|
-| B1 RR logistic regression | 25.4 | 35.3 | 69.9 | 39.4 | 55.2 | 0.278 |
-| B2 linear RR + morphology | 31.2 | 24.0 | 80.0 | 31.0 | 51.6 | 0.071 |
-| **RhythmCheck ensemble** | 66.0 | 39.8 | 83.4 | 77.2 | 74.7 | 0.008 |
-
-Review flag on svdb: catches 87.5 % of abnormal beats (S 79 %) at a
-19 % review load. Detector Se 99.90 %, +P 99.39 %.
-So the DS2 S failure is concentrated in one atypical patient, not a total collapse — but S recall
-(66 %) is still below the 75.9 % target.
-
-### Robustness to real noise (stretch goal)
-Real baseline-wander and muscle-artefact recordings (MIT-BIH Noise Stress Test DB) added to the
-first 10 min of every DS2 record (`python -m scripts.noise_eval`).
-
-| Condition | detector Se | detector +P | V recall | V precision | S recall | review load |
-|---|---|---|---|---|---|---|
-| clean | 99.9 | 99.4 | 93.1 | 92.6 | 18.3 | 14.9 |
-| bw 24dB | 99.9 | 99.4 | 93.2 | 92.5 | 18.3 | 14.9 |
-| bw 12dB | 99.9 | 99.4 | 93.1 | 92.8 | 17.9 | 14.9 |
-| bw 6dB | 99.9 | 99.4 | 92.9 | 91.4 | 17.3 | 15.0 |
-| bw 0dB | 99.9 | 99.4 | 92.6 | 90.8 | 17.9 | 15.3 |
-| ma 24dB | 99.9 | 99.4 | 93.0 | 92.0 | 18.1 | 14.7 |
-| ma 12dB | 99.9 | 99.0 | 92.3 | 92.0 | 18.1 | 15.1 |
-| ma 6dB | 99.8 | 96.2 | 90.0 | 85.5 | 18.5 | 17.3 |
-| ma 0dB | 99.8 | 83.9 | 81.1 | 57.0 | 16.4 | 26.9 |
-
-Baseline wander is harmless even at 0 dB (the 0.5 Hz high-pass removes it). Muscle artefact
-starts to hurt at 6 dB; at 0 dB the detector invents beats (+P 84 %) and V precision halves.
-The app shows a noise warning when the signal-quality index exceeds the clean-data range.
-
-<img src="results/figures/noise.png" width="640">
+### Speed (laptop CPU, no GPU)
+- Load: 3.5 s.
+- 60-s ECG: 0.1 s.
+- 30-min Holter record: 2.5 s, 156 MB peak.
+- Torch is not loaded at serve time.
 
 ## How to run (3 commands)
 ```bash
 pip install -r requirements.txt
-python scripts/download_data.py      # MIT-BIH + noise records from PhysioNet (~110 MB, only needed to retrain)
-streamlit run app.py                 # the trained model and demo records are in the repo
+python scripts/download_data.py      # MIT-BIH + noise records (~110 MB; only needed to retrain/evaluate)
+streamlit run app.py                 # trained models and demo records are in the repo
 ```
-Full reproduction (≈ 2 h on a 12-thread CPU, no GPU needed; training needs `pip install torch`):
+Full reproduction: about 3 h on a 12-thread CPU, no GPU. Training needs `pip install torch`.
 ```bash
-python -m scripts.build_dataset                       # beats + features cache
-python -m scripts.experiments B0_majority B1_lr_rr B2_lr_rr_morph B_lgbm_invariant_irreg_reg   # DS1 grouped CV, 3 seeds
-python -m scripts.experiments C_cnn --seeds 2                       # all configs: scripts/experiments.py CONFIGS
-python -m scripts.ensemble_oof "E_cnn+lgbm_inv_irreg_reg=C_cnn+B_lgbm_invariant_irreg_reg"
-python -m scripts.train_final --kind ensemble --lgbm-config B_lgbm_invariant_irreg_reg --cnn-config C_cnn
-python -m scripts.evaluate && python -m scripts.noise_eval && python -m scripts.trap_demo
-python scripts/download_data.py --external && python -m scripts.external_eval   # svdb external test
+python scripts/download_data.py --external --extra afdb incartdb   # svdb, afdb (RR only), INCART (~830 MB)
+python -m scripts.build_dataset && python -m scripts.build_pool mitdb && python -m scripts.build_pool svdb
+python -m scripts.train_af                                          # RR-only AF model (afdb)
+python -m scripts.experiments_r2 R0_lgbmreg_invirreg_ds1 R1_lgbmreg_invirreg_pool R5_lgbm_invrhythmaf_pool R6_lgbm_allrhythmaf_pool C2_cnn_rhythmaf_pool   # all: CONFIGS in the script
+python -m scripts.ensemble_r2 R6_lgbm_allrhythmaf_pool C2_cnn_rhythmaf_pool
+python -m scripts.train_final_r2 R6_lgbm_allrhythmaf_pool C2_cnn_rhythmaf_pool
+python -m scripts.final_eval_r2 incart && python -m scripts.final_eval_r2 ds2 && python -m scripts.noise_eval
 python -m pytest -q
 ```
+Round-1 pipeline (DS1-only): `scripts/experiments.py`, `train_final.py`, `evaluate.py` (see git history).
 
 ## Deploy (free)
-**Streamlit Community Cloud:** sign in at share.streamlit.io with GitHub → *Create app* → this
-repo, branch `main`, file `app.py`, Python 3.12 → *Deploy*. Runtime needs only
-`requirements.txt` (no torch: the CNN runs in numpy); model and demo files are in the repo.
-**Hugging Face Spaces** also works (Streamlit/Docker Space pointing at `app.py`).
+**Streamlit Community Cloud:**
+1. Sign in at share.streamlit.io with GitHub.
+2. Choose *Create app* → this repo, branch `main`, file `app.py`, Python 3.12 → *Deploy*.
+
+The runtime needs only `requirements.txt` (no torch); models and demo files are in the repo.
+**Hugging Face Spaces** also works (a Streamlit Space pointing at `app.py`).
 
 ## What failed
-Honest list, most important first. Evidence in `verification/ADVERSARIAL_REVIEW.md`.
+Most important first. Evidence: `verification/ADVERSARIAL_REVIEW.md`, `experiments/EXPERIMENT_REPORT_R2.md`.
 
-1. **S (supraventricular) recall on new patients is 20.8 % — the main goal was not met**
-   (target ≥ 75.9 %, the de Chazal 2004 level). 75 % of the test S beats come from one patient
-   (record 232) whose S beats *are* the dominant rhythm; the model found 68 of 1,382. Our S
-   detection relies on "premature compared with this patient's own rhythm", which inverts when
-   ectopic beats are the rhythm. Training patients never have more than 13 % S beats, so
-   cross-validation could not warn us. In the other 21 test patients S recall is 69 %. We did
-   **not** retune on the test set to fix this.
-2. **False S alarms in atrial fibrillation.** S precision is 10 %; 70 % of false S alarms come
-   from five AF/flutter patients. An "RR irregularity" feature built for this helped only within
-   noise. A beat-by-beat classifier lacks rhythm context.
-3. **Triage target missed**: the review flag catches 72 % of abnormal beats on test patients
-   (target 90 %): 99.6 % of V beats but 28 % of S beats. Raising the threshold barely helps
-   because the missed S beats are predicted *normal with high confidence*.
-4. **Temperature scaling did not transfer across patients for linear models**: fit on some
-   patients, it made calibration *worse* on others (ECE 0.077 → 0.120). For the final ensemble
-   it was a no-op (T = 0.99).
-5. **First QRS detector missed 14 % of beats in record 228** (squared energy: big PVCs raised the
-   threshold above normal beats). Fixed; a later fix for false beats inside long pauses was
-   prompted by a test-set observation and is labelled as such.
-6. **A train/serve bug**: the final-training script ignored the "strong regularisation" flag, so
-   the deployed model would have differed from the validated one. Caught in code review.
-7. **No warning under heavy noise** in the first app version (40 phantom beats, silent). Fixed
-   with a signal-quality index; isolated impulse spikes are still not detected.
-8. **The ensemble barely beats LightGBM alone** in cross-validation (inside our tie band); its
-   clearest benefit is on V beats.
-9. **Fusion (F) and Q beats are not learnable here** (F recall 44 %, precision 12 %; 7 Q test
-   beats).
+1. **S recall on DS2 is still 23.4 % (target 75.9 %).** Record 232 is almost entirely missed (2.7 %).
+   - In development, the closest patients (svdb 865: sustained SVT runs of up to 665 beats; 861: S beats
+     with wide, V-like QRS; 822: S beats that are barely premature) also stayed below 40 %.
+   - RR context and rhythm features did not fix them: from RR alone, a sustained ectopic rhythm looks
+     like sinus rhythm.
+   - Fixing it needs P-wave analysis or rhythm-onset modelling, which we did not build.
+   - We did not tune on DS2.
+2. **On DS2, the simple B2r baseline beats the model on S recall (34 % vs 23 %) and S average
+   precision.** The model wins on macro-F1, V and accuracy.
+3. **Calibration got worse.**
+   - Round-1 ECE on DS2 was 0.020; round 2 is 0.076 (INCART 0.053).
+   - The temperature (T = 0.795) was fit on development patients that include svdb, so it sharpens
+     probabilities more than DS2 and INCART support.
+   - Not retuned on the test sets.
+4. **Fusion (F) recall collapsed on DS2** (44 % → 17 %). F is 0.2 % of the training beats and was
+   not part of the selection score.
+5. **Review load rose**: 29 % of DS2 beats are flagged (round 1: 18 %). τ rose from 0.30 to 0.68
+   to keep 90 % capture on development patients.
+6. **AF false alarms barely moved** (DS2 23 % → 21 %; INCART 17 % → 14 %).
+   - The p(AF) feature, used softly, changed little.
+   - A hard AF gate helped AF but removed 11 % of real S beats in development, so it is an opt-in toggle.
+   - RR-based AF detection cannot tell AF from very frequent ectopy, which is a known limitation in the literature.
+   - Filtering out ectopic intervals halved AF sensitivity, so it was rejected.
+7. **AF model v1 learnt "fast = AF"** from absolute RR and would have suppressed SVT beats. Caught on a
+   development patient; replaced by scale-free inputs.
+8. **The CNN alone got worse with more data in our setup** (C1 macro-F1 0.71 vs LightGBM 0.76), and
+   CNN C2 failed the V-recall constraint on its own. It is only useful in the ensemble.
+9. Round-1 items still true: an F/Q class is not learnable at this size; strong muscle noise invents
+   beats; one detector fix in round 1 was prompted by a DS2 observation (labelled as such).
 
 ## Limitations
 See the **Limitations / model card** tab in the app ([MODEL_CARD.md](MODEL_CARD.md)).
@@ -200,27 +227,37 @@ See the **Limitations / model card** tab in the app ([MODEL_CARD.md](MODEL_CARD.
 | Path | What |
 |---|---|
 | `app.py` | Streamlit web app (analyze, results, model card) |
-| `rhythmcheck/` | library: `data` (splits, AAMI map), `dsp` (filter, detector), `features`, `model`, `pipeline`, `io` (validated parsing), `metrics` |
-| `scripts/` | download, dataset build, experiments, final training, evaluation, noise test, trap demo |
-| `models/` | deployed model (LightGBM text model + temperature + threshold) |
-| `demo/` | 60 s excerpts of DS2 records (unseen patients) with reference labels |
-| `results/` | CV table, OOF predictions, DS2 evaluation, figures |
-| `research/`, `planning/`, `experiments/`, `verification/`, `project_memory/` | research report, plan, experiment and verification records |
-| `tests/` | unit + end-to-end tests (`pytest`) |
+| `rhythmcheck/` | library: `data`, `dsp` (filter, detector, signal quality), `features` (incl. rhythm context), `model`, `pipeline`, `io`, `metrics` |
+| `scripts/` | download, caches, round-2 experiments/ensembles/final training/evaluation, AF model, noise test, trap demo; round-1 scripts kept |
+| `models/` | deployed round-2 model (LightGBM text, CNN numpy weights, AF model, temperature, τ); `models/round1/` previous model |
+| `demo/` | 60 s excerpts of DS2 records with reference labels |
+| `results/` | dev-CV table (`cv_r2.json`), final evaluations (`final_r2_*.json`), figures; round 1 files kept |
+| `research/`, `planning/`, `experiments/`, `verification/`, `project_memory/` | research reports, protocol and decision log, task ledger, experiment and verification records, persistent memory |
+| `tests/` | unit, end-to-end, app and protocol tests (`pytest`) |
+
+## Data and licences
+- Every database is from PhysioNet and is **not redistributed here**; `scripts/download_data.py` fetches it.
+  - MIT-BIH Arrhythmia, Supraventricular Arrhythmia, AF and Noise Stress Test DBs: ODC Attribution
+    License v1.0.
+  - INCART: Open Data Commons Attribution v1.0 (PhysioNet).
+- The repo contains 60-s demo excerpts of 6 MIT-BIH records, which the ODC-By licence permits with
+  attribution, and trained model weights.
 
 ## AI-use disclosure
-Built with **Claude Code (Claude Opus 5.5)** as an AI pair-programmer. Specifically, the assistant:
-- searched the literature and drafted `research/` and `planning/` documents;
-- wrote the first drafts of all code (`rhythmcheck/`, `scripts/`, `app.py`, tests);
-- ran the experiments and proposed fixes for problems it found (detector misses, the
-  train/serve flag bug, missing noise warnings);
+*Draft for the author to review and edit — it describes the tooling, not the author's own role.*
+Built with **Claude Code (Claude Opus 5.5)** as an AI pair-programmer. The assistant:
+- searched the literature and drafted `research/` and `planning/`;
+- wrote the first drafts of all code;
+- ran the experiments and proposed fixes;
 - drafted this README and the model card.
-Decisions that matter for honesty — the DS1/DS2 protocol, freezing the selection rule before
-seeing CNN results, not retuning on the test set after the S-recall failure — are recorded in
-`planning/DECISION_LOG.md`. All numbers in this README come from scripts in this repository and
-can be regenerated.
+
+Protocol decisions are recorded in `planning/DECISION_LOG.md` with their timing: the DS1/DS2 split,
+reserving INCART before round 2, freezing the selection rules, and not tuning on test sets. All
+numbers come from scripts in this repository.
 
 ## Credits
-MIT-BIH Arrhythmia Database and MIT-BIH Noise Stress Test Database: Moody GB, Mark RG (PhysioNet,
-ODC Attribution License); Goldberger et al., PhysioBank/PhysioNet, Circulation 2000.
-Inter-patient split: de Chazal P, O'Dwyer M, Reilly RB, IEEE TBME 51(7), 2004.
+- Moody GB, Mark RG: MIT-BIH databases (PhysioNet).
+- Greenwald SD: MIT-BIH Supraventricular Arrhythmia DB.
+- St Petersburg Institute of Cardiological Technics: INCART DB.
+- Goldberger et al., PhysioBank/PhysioNet, Circulation 2000.
+- Inter-patient split: de Chazal P, O'Dwyer M, Reilly RB, IEEE TBME 51(7), 2004.

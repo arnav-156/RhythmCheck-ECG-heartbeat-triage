@@ -1,3 +1,18 @@
+# Research Findings (round 2 first)
+
+| Finding | Evidence |
+|---|---|
+| Training-set coverage, not features, was the main S lever: + svdb raised held-out DS1 S recall 51 → 73 % | cv_r2 R0 vs R1 |
+| Upper-quantile RR context and p_af as soft features did not change S or AF false alarms | R2–R4 |
+| Sustained SVT runs, aberrant S beats and non-premature S beats are not separable by RR context | svdb 865 / 861 / 822 analysis |
+| RR-only AF detection confuses frequent ectopy with AF (29 % false alarms in ectopy-heavy windows) — matches literature (Kennedy et al.) | DS1 window analysis |
+| An absolute-RR AF model learns "fast = AF" and would suppress SVT S beats | train_af v1 vs v2 |
+| Temperature fit on a mixed-hospital dev pool sharpened probabilities (T = 0.795) and worsened ECE on new hospitals | final_r2_*.json |
+| INCART S beats are easy for any premature-beat detector (B2r 93.8 % recall); the gain there is precision | final_r2_incart.json |
+| LightGBM text models break on CRLF conversion (byte offsets) | V16 |
+
+---
+## Round 1 record (historical, kept verbatim)
 # Research Knowledge (confirmed facts, with source)
 
 | Fact | Source |
