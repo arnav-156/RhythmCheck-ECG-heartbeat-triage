@@ -82,7 +82,16 @@ def test_noise_only_input_gives_warning_not_crash(pred):
 @pytest.mark.parametrize("rec", [100, 233, 210])
 def test_clean_demos_raise_no_quality_warning(pred, rec):
     sig, fs, _, _ = demo(rec)
-    assert analyze(sig, fs, pred).warnings == []
+    quality = [w for w in analyze(sig, fs, pred).warnings if not w.startswith("Irregular rhythm")]
+    assert quality == []
+
+
+def test_af_gate_withholds_s_but_keeps_review(pred):
+    sig, fs, _, _ = demo(232)
+    off, on = analyze(sig, fs, pred).beats, analyze(sig, fs, pred, af_gate=0.0).beats
+    assert (on["class"] == "S").sum() <= (off["class"] == "S").sum()
+    withheld = on.reason.str.startswith("S call withheld")
+    assert on.needs_review[withheld].all()  # a withheld S call is never silently cleared
 
 
 def test_heavy_noise_raises_warning(pred):

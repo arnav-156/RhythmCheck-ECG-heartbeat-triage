@@ -11,11 +11,11 @@ import json
 import time
 from pathlib import Path
 
-import lightgbm as lgb
 import numpy as np
 from sklearn.model_selection import GroupKFold
 
 from rhythmcheck import data, features as F, metrics, model as M
+from rhythmcheck.pipeline import load_booster
 
 CONFIGS = {  # name: (kind, feature set, training patients)
     "R0_lgbmreg_invirreg_ds1": ("lgbm_reg", "invariant_irreg", "ds1"),
@@ -42,7 +42,7 @@ def load_pool():
     b, rh = np.load("data/cache/beats.npz"), np.load("data/cache/pool_mitdb.npz")["rhythm"]
     s = np.load("data/cache/pool_svdb.npz")
     m = np.isin(b["rec"], data.DS1)
-    af = lgb.Booster(model_file="models/af_lgbm.txt")
+    af = load_booster("models/af_lgbm.txt")
     parts = [(b["wave"][m], b["feat"][m], b["y"][m], b["rec"][m], rh[m]), (s["wave"], s["feat"], s["y"], s["rec"], s["rhythm"])]
     W, X, Y, R, RH = [], [], [], [], []
     for w, f, y, rec, rhy in parts:

@@ -15,6 +15,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 
 from rhythmcheck import data, features as F
+from rhythmcheck.pipeline import save_booster
 
 AF = ("AFIB", "AFL")
 af_inputs = F.af_inputs
@@ -66,7 +67,7 @@ def main():
     p865 = m.predict_proba(af_inputs(sv["feat"][i][:, 0]))[:, 1]
     out["svdb865_S_beats_mean_p_af"] = float(p865[sv["y"][i] == 1].mean())
     print(out)
-    m.booster_.save_model("models/af_lgbm.txt")
+    save_booster(m.booster_, "models/af_lgbm.txt")
     Path("results/af_model.json").write_text(json.dumps(out, indent=1))
 
 

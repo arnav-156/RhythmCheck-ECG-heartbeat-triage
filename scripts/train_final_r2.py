@@ -10,9 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from rhythmcheck import metrics, model as M
-import lightgbm as lgb
-
-from rhythmcheck.pipeline import Predictor
+from rhythmcheck.pipeline import Predictor, load_booster
 from scripts.experiments_r2 import CONFIGS, load_pool
 from scripts.train_final import TARGET_CAPTURE, review_curve
 
@@ -20,7 +18,7 @@ from scripts.train_final import TARGET_CAPTURE, review_curve
 def main(names):
     W, X, y, rec, _ = load_pool()
     pred = Predictor(kind="ensemble" if len(names) > 1 else CONFIGS[names[0]][0].split("_")[0], use_af=True)
-    pred.af = lgb.Booster(model_file="models/af_lgbm.txt")
+    pred.af = load_booster("models/af_lgbm.txt")
     for n in names:
         kind, fs, train = CONFIGS[n]
         assert train == "pool", n

@@ -33,11 +33,11 @@ def demo_index():
 
 
 @st.cache_data(show_spinner=False)
-def run(sig_bytes: bytes, fs: float, tau: float):
+def run(sig_bytes: bytes, fs: float, tau: float, af_gate):
     pred = get_predictor()
     pred.tau = tau
     sig = np.frombuffer(sig_bytes, dtype=np.float64)
-    a = analyze(sig, fs, pred)
+    a = analyze(sig, fs, pred, af_gate=af_gate)
     return a.signal, a.beats, a.warnings
 
 
@@ -118,11 +118,16 @@ def page_analyze():
     with st.expander("Triage setting", expanded=False):
         tau = st.slider("Send a beat to review when model confidence is below", 0.20, 0.99,
                         float(pred.tau), 0.01,
-                        help="Default chosen on training patients so that ≥ 90 % of abnormal beats "
+                        help="Default chosen on development patients so that ≥ 90 % of abnormal beats "
                              "are flagged. Higher = safer but more beats to review.")
         st.caption("Beats predicted S, V, F or Q are always flagged.")
+        gate = st.toggle("Withhold S calls inside irregular (AF-like) rhythm", value=False,
+                         help="On development patients this cut false S alarms in atrial fibrillation "
+                              "from 19 % to 6 % of beats, but also lost about 1 in 9 real S beats, because "
+                              "very frequent ectopic beats look irregular too. Withheld beats stay flagged.")
     with st.spinner("Detecting and classifying beats…"):
-        signal, beats, warns = run(np.ascontiguousarray(sig, dtype=np.float64).tobytes(), float(fs), tau)
+        signal, beats, warns = run(np.ascontiguousarray(sig, dtype=np.float64).tobytes(), float(fs), tau,
+                                   0.9 if gate else None)
     for w in warns:
         st.warning(w)
     if beats.empty:
@@ -174,56 +179,70 @@ def page_analyze():
             st.dataframe(tab, use_container_width=True)
 
 
-def page_results():
-    st.title("How well does it work?")
-    p = ROOT / "results" / "ds2_eval.json"
-    if not p.exists():
-        st.info("Run scripts/evaluate.py to generate results.")
-        return
-    r = json.loads(p.read_text())
-    st.markdown(
-        "**Protocol.** Inter-patient split (de Chazal et al. 2004): trained on 22 patients (DS1), "
-        "tested once on 22 *different* patients (DS2). All model choices were made with "
-        "patient-grouped cross-validation inside DS1 only. Paced records excluded. "
-        "Overall accuracy is shown last on purpose: predicting *normal* for every beat already "
-        "scores ~89 %.")
-    rows = []
-    for key, name in [("B0_all_normal", "B0 · always 'normal'"), ("B1_lr_rr", "B1 · RR-interval logistic regression"),
-                      ("B2_lr_rr_morph", "B2 · linear model, RR + morphology"), ("model", "RhythmCheck model"),
-                      ("model_end_to_end", "RhythmCheck, own beat detector")]:
-        m = r[key]
-        f = lambda x: "—" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{100 * x:.1f}"
-        rows.append({"model": name, "S recall": f(m["S"]["se"]), "S precision": f(m["S"]["ppv"]),
-                     "V recall": f(m["V"]["se"]), "V precision": f(m["V"]["ppv"]),
-                     "F recall": f(m["F"]["se"]), "macro-F1 (N,S,V)": f(m["macro_f1_NSV"]),
-                     "accuracy": f(m["accuracy"])})
+def _row(name, m):
+    f = lambda x: "—" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{100 * x:.1f}"
+    return {"model": name, "S recall": f(m["S"]["se"]), "S precision": f(m["S"]["ppv"]),
+            "V recall": f(m["V"]["se"]), "V precision": f(m["V"]["ppv"]),
+            "macro-F1 (N,S,V)": f(m["macro_f1_NSV"]), "accuracy": f(m["accuracy"])}
+
+
+def _bench(r, title, note):
+    st.subheader(title)
+    st.caption(note)
+    names = [("B0_all_normal", "B0 · always 'normal'"), ("B1r_lr_rr", "B1 · RR-interval logistic regression"),
+             ("B2r_lr_rr_morph", "B2 · linear model, RR + morphology"), ("round1", "RhythmCheck round 1"),
+             ("round2", "RhythmCheck round 2 (deployed)")]
+    rows = [_row(n, r["models"][k]) for k, n in names]
+    e = r["end_to_end"]
+    rows.append({"model": "round 2, own beat detector", "S recall": f"{100*e['S_se']:.1f}",
+                 "S precision": f"{100*e['S_ppv']:.1f}", "V recall": f"{100*e['V_se']:.1f}",
+                 "V precision": f"{100*e['V_ppv']:.1f}", "macro-F1 (N,S,V)": f"{100*e['macro_f1_NSV']:.1f}",
+                 "accuracy": "—"})
     st.table(pd.DataFrame(rows).set_index("model"))  # static table: renders inside hidden tabs
-    m = r["model"]
-    st.caption(f"95 % CI by resampling patients: S recall {100*m['ci95']['S_se'][0]:.0f}–{100*m['ci95']['S_se'][1]:.0f} %, "
-               f"V recall {100*m['ci95']['V_se'][0]:.0f}–{100*m['ci95']['V_se'][1]:.0f} %. "
-               f"Test beats: {r['n_test_beats']} (N/S/V/F/Q = {r['test_class_counts']}).")
+    m, t = r["models"]["round2"], r["triage_at_frozen_tau"]
+    st.markdown(
+        f"95 % CI (resampling records): S recall {100*m['ci95']['S_se'][0]:.0f}–{100*m['ci95']['S_se'][1]:.0f} %, "
+        f"V recall {100*m['ci95']['V_se'][0]:.0f}–{100*m['ci95']['V_se'][1]:.0f} %. "
+        f"**Review flag** (τ = {t['tau']}): catches **{t['capture_SVF']:.1%}** of abnormal beats "
+        f"(S {t['capture_S']:.1%}, V {t['capture_V']:.1%}) and sends **{t['review_fraction']:.0%}** of beats to review. "
+        f"Calibration error (ECE) {r['ece_before_temperature']:.3f} → {r['ece_after_temperature']:.3f} after temperature. "
+        f"Beat detector: sensitivity {100*r['detector']['se']:.2f} %, positive predictivity {100*r['detector']['ppv']:.2f} %.")
     fig = ROOT / "results" / "figures"
     c1, c2 = st.columns(2)
-    c1.image(str(fig / "confusion_model.png"), caption="Confusion matrix (rows = reference)")
-    c2.image(str(fig / "reliability.png"),
-             caption=f"Calibration: ECE {m['ece_before_temperature']:.3f} → {m['ece']:.3f} after temperature scaling")
-    t = r["triage"]
-    st.image(str(fig / "triage_curve.png"))
-    st.markdown(f"**Triage.** With the default threshold (τ = {t['tau']}), the review flag catches "
-                f"**{t['capture_abnormal']:.1%}** of abnormal beats (S {t['capture_S']:.1%}, V {t['capture_V']:.1%}) "
-                f"while sending **{t['review_fraction']:.0%}** of all beats to review. "
-                f"Beat detector on DS2: sensitivity {100*r['detector_DS2']['se']:.2f} %, "
-                f"positive predictivity {100*r['detector_DS2']['ppv']:.2f} %.")
-    ext = ROOT / "results" / "external_svdb.json"
-    if ext.exists():
-        e = json.loads(ext.read_text())["model"]
-        st.markdown(f"**External database** (MIT-BIH Supraventricular Arrhythmia DB, 78 other patients, "
-                    f"no retuning): S recall {100*e['S_se']:.0f} % (precision {100*e['S_ppv']:.0f} %), "
-                    f"V recall {100*e['V_se']:.0f} % (precision {100*e['V_ppv']:.0f} %).")
-    st.image(str(fig / "noise.png"), caption="Robustness to real baseline wander and muscle artefact")
-    md = ROOT / "results" / "RESULTS.md"
+    c1.image(str(fig / f"r2_{r['benchmark']}_confusion.png"), caption="Confusion matrix (rows = reference)")
+    c2.image(str(fig / f"r2_{r['benchmark']}_reliability.png"), caption="Calibration")
+    st.image(str(fig / f"r2_{r['benchmark']}_pr.png"), caption="Precision-recall for S and V beats")
+
+
+def page_results():
+    st.title("How well does it work?")
+    res = ROOT / "results"
+    if not (res / "final_r2_incart.json").exists():
+        st.info("Run scripts/final_eval_r2.py to generate results.")
+        return
+    st.markdown(
+        "**Protocol.** Every model choice was made with patient-grouped cross-validation on 100 "
+        "*development* patients (MIT-BIH DS1 + the MIT-BIH Supraventricular Arrhythmia DB). "
+        "The frozen model was then tested once on patients it never saw. Overall accuracy is shown "
+        "last on purpose: calling every beat *normal* already scores 87–89 %.")
+    _bench(json.loads((res / "final_r2_incart.json").read_text()),
+           "Fresh benchmark: INCART, 75 records (32 patients)",
+           "Reserved before round-2 development and evaluated exactly once. Different hospital, "
+           "lead II, 257 Hz.")
+    d = json.loads((res / "final_r2_ds2.json").read_text())
+    _bench(d, "Standard benchmark: MIT-BIH DS2, 22 patients",
+           "The brief's inter-patient test set. It was looked at in round 1 too, so it is a "
+           "previously inspected holdout. It was not used for any round-2 decision.")
+    st.markdown(
+        f"**Where it fails.** S recall on DS2 is low because one patient (record 232) holds 75 % of "
+        f"DS2's S beats and the model finds only {100*d['highS_S_se']:.0f} % of them. On the other 21 "
+        f"patients, S recall is {100*d['notS_highS_S_se']:.0f} %. Most false S alarms come from atrial "
+        f"fibrillation records ({100*d['af_S_false_rate']:.0f} % of non-S beats inside AF are called S).")
+    if (res / "figures" / "noise.png").exists():
+        st.image(str(res / "figures" / "noise.png"), caption="Robustness to real baseline wander and muscle artefact (DS2, first 10 min per record)")
+    md = res / "RESULTS.md"
     if md.exists():
-        with st.expander("Full results notes (imbalance handling, ablations, noise)"):
+        with st.expander("Full results notes (development experiments, imbalance, ablations, round 1)"):
             st.markdown(md.read_text(encoding="utf-8"))
 
 
@@ -236,5 +255,6 @@ tabs = st.tabs(["Analyze ECG", "Results", "Limitations / model card"])  # tabs: 
 for tab, fn in zip(tabs, [page_analyze, page_results, page_card]):
     with tab:
         fn()
-st.caption("Data: MIT-BIH Arrhythmia Database (Moody & Mark, PhysioNet, ODC-By). "
+st.caption("Data: MIT-BIH Arrhythmia, MIT-BIH Supraventricular Arrhythmia, MIT-BIH AF and St Petersburg "
+           "INCART databases (PhysioNet). "
            "Code: github.com/arnav-156/RhythmCheck-ECG-heartbeat-triage")

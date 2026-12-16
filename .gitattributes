@@ -1,0 +1,4 @@
+# LightGBM text models store byte offsets of their trees: never convert line endings
+models/**/*.txt text eol=lf
+*.npz binary
+*.png binary

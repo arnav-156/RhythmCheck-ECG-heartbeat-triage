@@ -11,12 +11,22 @@ from . import dsp, features, model as M
 from .data import CLASSES, FS
 
 
+def load_booster(path):
+    """Load a LightGBM text model independent of line endings. The file stores byte offsets of its
+    trees, so a git checkout that converts LF -> CRLF (Windows autocrlf) breaks model_file= loading."""
+    import lightgbm as lgb
+    return lgb.Booster(model_str=Path(path).read_text(encoding="utf-8"))  # universal newlines
+
+
+def save_booster(booster, path):
+    Path(path).write_text(booster.model_to_string(), encoding="utf-8", newline="\n")
+
+
 class BoosterModel:
     """Minimal predict_proba wrapper around a LightGBM booster loaded from text."""
 
     def __init__(self, path):
-        import lightgbm as lgb
-        self.booster = lgb.Booster(model_file=str(path))
+        self.booster = load_booster(path)
         self.classes_ = np.arange(M.K)
 
     def predict_proba(self, X):
@@ -57,7 +67,7 @@ class Predictor:
         d.mkdir(exist_ok=True)
         if self.lgbm is not None:  # native text format: portable across library versions
             booster = getattr(self.lgbm, "booster_", None) or self.lgbm.booster
-            booster.save_model(str(d / "lgbm.txt"))
+            save_booster(booster, d / "lgbm.txt")
         if self.cnn is not None:  # numpy weights: serving needs no torch
             arrays = self.cnn.a if isinstance(self.cnn, M.NumpyCNN) else M.export_cnn(self.cnn)
             np.savez(d / "cnn.npz", **arrays)
@@ -75,8 +85,7 @@ class Predictor:
         if (d / "cnn.npz").exists() and p.kind in ("cnn", "ensemble"):
             p.cnn = M.NumpyCNN(dict(np.load(d / "cnn.npz")))
         if p.use_af:
-            import lightgbm as lgb
-            p.af = lgb.Booster(model_file=str(d / "af_lgbm.txt"))
+            p.af = load_booster(d / "af_lgbm.txt")
         return p
 
 
@@ -90,7 +99,18 @@ class Analysis:
     warnings: list
 
 
-def analyze(sig, fs, predictor: Predictor) -> Analysis:
+# Irregular-rhythm note: > 50 % of beats with p_af > 0.7. Chosen on 60-s windows of DS1 (rhythm
+# labels): fires on 86 % of AF windows and 5.6 % of non-AF windows, but on 29 % of windows with
+# > 20 % ectopic beats (RR irregularity cannot tell AF from frequent ectopy; N-N filtering lost
+# half the AF sensitivity) -> the message names both causes.
+AF_WARN, AF_WARN_FRAC = 0.7, 0.5
+
+
+def analyze(sig, fs, predictor: Predictor, af_gate=None) -> Analysis:
+    """af_gate: optional p_af threshold above which S calls are withheld (moved to N) but the beat
+    stays flagged for review. Off by default: on the development patients it cut false S alarms in
+    AF from 19 % to 6 % of beats but also lost ~11 % of real S beats (frequent ectopy looks
+    irregular)."""
     s = dsp.preprocess(sig, fs)
     r = dsp.detect_beats(s)
     warnings = []
@@ -107,16 +127,30 @@ def analyze(sig, fs, predictor: Predictor) -> Analysis:
             "Fewer than 5 heartbeats detected. The signal may be too noisy, too short, or not an ECG."])
     wave, feat = features.extract(s, r)
     p = predictor.predict_proba(wave, feat)
+    p_af = predictor.inputs(feat)[:, -1] if predictor.use_af else np.zeros(len(r))
+    gated = np.zeros(len(r), bool)
+    if af_gate is not None and predictor.use_af:
+        gated = (p_af > af_gate) & (p.argmax(1) == 1)
+        p = p.copy()
+        p[gated, 0] += p[gated, 1]
+        p[gated, 1] = 0.0
     pred = p.argmax(1)
     conf = p.max(1)
-    review = (pred != 0) | (conf < predictor.tau)
-    reason = np.where(pred != 0, "abnormal class predicted",
-                      np.where(conf < predictor.tau, "low confidence", ""))
+    review = (pred != 0) | (conf < predictor.tau) | gated
+    reason = np.where(gated, "S call withheld: irregular (AF-like) rhythm",
+                      np.where(pred != 0, "abnormal class predicted",
+                               np.where(conf < predictor.tau, "low confidence", "")))
     df = pd.DataFrame({"beat": np.arange(1, len(r) + 1), "sample": r, "time_s": r / FS,
                        "rr_s": feat[:, 0], "class": [CLASSES[k] for k in pred],
                        "confidence": conf, "needs_review": review, "reason": reason})
     for i, c in enumerate(CLASSES):
         df[f"p_{c}"] = p[:, i]
+    df["p_af"] = p_af
+    irregular = float(np.mean(p_af > AF_WARN))
+    if predictor.use_af and irregular > AF_WARN_FRAC:
+        warnings.append(f"Irregular rhythm in {irregular:.0%} of beats (atrial fibrillation or very frequent "
+                        "ectopic beats). Supraventricular (S) labels there are often false alarms: judge the "
+                        "rhythm, not single beats.")
     hr = 60 / np.median(np.diff(r) / FS)
     if not 30 <= hr <= 220:
         warnings.append(f"Median heart rate {hr:.0f} bpm is implausible: beat detection is "
