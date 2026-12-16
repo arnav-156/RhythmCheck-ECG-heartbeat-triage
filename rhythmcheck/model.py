@@ -148,3 +148,57 @@ def fit_temperature(p, y):
         q = apply_temperature(p, np.exp(logT))
         return -np.mean(np.log(np.clip(q[np.arange(len(y)), y], 1e-12, 1)))
     return float(np.exp(minimize_scalar(nll, bounds=(-3, 3), method="bounded").x))
+
+
+# ---------------------------------------------------------------- torch-free inference
+def export_cnn(cnn: "CNNModel"):
+    """Fold BatchNorm into the convolutions and return plain numpy arrays (eval mode)."""
+    net = cnn.net.eval()
+    arrays = {"mu": np.asarray(cnn.mu, np.float32), "sd": np.asarray(cnn.sd, np.float32)}
+    convs = [m for m in net.conv if hasattr(m, "__getitem__")]  # the 4 Conv-BN-ReLU blocks
+    for i, blk in enumerate(convs):
+        conv, bn = blk[0], blk[1]
+        s = (bn.weight / (bn.running_var + bn.eps).sqrt()).detach().numpy()
+        arrays[f"c{i}_w"] = conv.weight.detach().numpy() * s[:, None, None]
+        arrays[f"c{i}_b"] = (conv.bias.detach().numpy() - bn.running_mean.numpy()) * s + bn.bias.detach().numpy()
+    arrays["side_w"], arrays["side_b"] = net.side[0].weight.detach().numpy(), net.side[0].bias.detach().numpy()
+    arrays["h0_w"], arrays["h0_b"] = net.head[0].weight.detach().numpy(), net.head[0].bias.detach().numpy()
+    arrays["h1_w"], arrays["h1_b"] = net.head[3].weight.detach().numpy(), net.head[3].bias.detach().numpy()
+    return arrays
+
+
+class NumpyCNN:
+    """Same forward pass as HybridCNN in eval mode, numpy only (no torch needed to serve)."""
+
+    def __init__(self, arrays):
+        self.a = {k: np.asarray(v, np.float32) for k, v in arrays.items()}
+
+    @staticmethod
+    def _conv(x, w, b):  # x [n, cin, L], w [cout, cin, k], 'same' padding
+        k = w.shape[2]
+        xp = np.pad(x, ((0, 0), (0, 0), (k // 2, k // 2)))
+        win = np.lib.stride_tricks.sliding_window_view(xp, k, axis=2)  # [n, cin, L, k]
+        return np.einsum("nclk,ock->nol", win, w, optimize=True) + b[None, :, None]
+
+    @staticmethod
+    def _pool(x):
+        L = x.shape[2] // 2 * 2
+        return x[:, :, :L].reshape(x.shape[0], x.shape[1], L // 2, 2).max(3)
+
+    def predict_proba(self, wave, side, batch=2048):
+        a, out = self.a, []
+        for i in range(0, len(wave), batch):
+            x = wave[i:i + batch, None, :].astype(np.float32)
+            for j in range(4):
+                x = np.maximum(self._conv(x, a[f"c{j}_w"], a[f"c{j}_b"]), 0)
+                if j < 3:
+                    x = self._pool(x)
+            x = x.mean(2)
+            s = ((side[i:i + batch] - a["mu"]) / a["sd"]).astype(np.float32)
+            s = np.maximum(s @ a["side_w"].T + a["side_b"], 0)
+            h = np.maximum(np.concatenate([x, s], 1) @ a["h0_w"].T + a["h0_b"], 0)
+            lo = h @ a["h1_w"].T + a["h1_b"]
+            lo -= lo.max(1, keepdims=True)
+            e = np.exp(lo)
+            out.append(e / e.sum(1, keepdims=True))
+        return np.concatenate(out) if out else np.zeros((0, K))

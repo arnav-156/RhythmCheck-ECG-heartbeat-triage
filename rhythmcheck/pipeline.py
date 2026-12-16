@@ -47,10 +47,9 @@ class Predictor:
         if self.lgbm is not None:  # native text format: portable across library versions
             booster = getattr(self.lgbm, "booster_", None) or self.lgbm.booster
             booster.save_model(str(d / "lgbm.txt"))
-        if self.cnn is not None:
-            import torch
-            torch.save({"state": self.cnn.net.state_dict(), "mu": self.cnn.mu, "sd": self.cnn.sd},
-                       d / "cnn.pt")
+        if self.cnn is not None:  # numpy weights: serving needs no torch
+            arrays = self.cnn.a if isinstance(self.cnn, M.NumpyCNN) else M.export_cnn(self.cnn)
+            np.savez(d / "cnn.npz", **arrays)
         (d / "predictor.json").write_text(json.dumps(
             {"kind": self.kind, "feature_set": self.feature_set, "T": self.T, "tau": self.tau,
              "meta": self.meta}, indent=1))
@@ -62,12 +61,8 @@ class Predictor:
         p = cls(**cfg)
         if (d / "lgbm.txt").exists() and p.kind in ("lgbm", "ensemble"):
             p.lgbm = BoosterModel(d / "lgbm.txt")
-        if (d / "cnn.pt").exists() and p.kind in ("cnn", "ensemble"):
-            import torch
-            ck = torch.load(d / "cnn.pt", weights_only=False)
-            net = M.make_cnn(len(M.CNN_SIDE))
-            net.load_state_dict(ck["state"])
-            p.cnn = M.CNNModel(net, ck["mu"], ck["sd"])
+        if (d / "cnn.npz").exists() and p.kind in ("cnn", "ensemble"):
+            p.cnn = M.NumpyCNN(dict(np.load(d / "cnn.npz")))
         return p
 
 
