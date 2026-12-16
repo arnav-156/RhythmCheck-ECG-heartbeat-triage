@@ -100,7 +100,7 @@ def main():
         root, recs = Path("data/mitdb"), ["201", "208"]
     else:
         root = Path("data") / a.bench
-        recs = (root / "RECORDS").read_text().split()
+        recs = sorted(json.loads(Path("benchmarks/r3_manifest.json").read_text())[a.bench]["header"])  # reserved list
     from scripts.experiments_r2 import load_pool  # baseline fit on exactly the development patients
     _, Xd, yd, _, _ = load_pool()
     b2r = M.fit_lr(Xd[:, M.FEATURE_SETS["rr_morph"]], yd)

@@ -69,8 +69,26 @@ specifically [V: search found none].
 - F: an explicit constraint, with a within-208 temporal check as the only available signal of F
   learnability. Patient-level F generalisation cannot be measured on the development data.
 
-## 5. Results
-See `experiments/EXPERIMENT_REPORT_R3.md` (development) and section 6 (locked benchmarks).
+## 5. Results on development patients (details: `experiments/EXPERIMENT_REPORT_R3.md`)
+
+| Question | Answer from development data | Evidence |
+|---|---|---|
+| Q-A: does P-wave morphology recover sustained / non-premature S? | **No.** P features add +0.002 high-S S recall. They help S vs V (S→V −16 %) but raise AF false-S from 0.212 to 0.252 | A1 |
+| Q-A: does rhythm context help? | **Slightly.** RR/template context gives +0.009 high-S S recall in the ensemble and −0.006 AF false-S. Context computed from P features fixes most of A1's AF damage (isolated odd P ≠ AF) but not all of it | A2a, A2b |
+| Q-A: does a sequence model learn rhythm states? | **No.** A bidirectional GRU over 128-beat chunks matches neither the LightGBM nor its high-S recall (0.304), and as a third member it lowers high-S recall | A3, A3e |
+| Q-B: can P/f-wave features separate AF from frequent ectopy? | **No, beat by beat.** f-waves resemble an abnormal P wave. The optional AF gate stays experimental | A1/B1 |
+| Q-C: does a hierarchical S-vs-V stage fix aberrant S? | **No.** S→V changes by −5 beats; score −0.003 | C1 |
+| Q-D: can calibration be fixed without losing recall? | **Yes, by decoupling.** Decide with the balanced model and show vector-scaled probabilities: decision ECE 0.034 → 0.006, per source ≤ 0.019, slightly less review | D1–D5 |
+| Q-F: is F learnable / why did F regress? | F is learnable within a patient (within-208 F recall 0.90–0.91, kept by the new model). Pooled F recall is 0.01–0.02 because 85 % of development F beats come from one patient. Neither round can measure patient-independent F | F1 |
+
+**Main negative finding.** Across every feature family and architecture tried, high-S S recall stays
+in 0.30–0.35. Sustained supraventricular runs (svdb 822, 865, 869 and similar) are not recoverable with
+the cues tried here. These were single-lead morphology, P-region statistics, ±2-beat and ±25-beat
+context, and a GRU over 24 scalars per beat. Likely missing ingredients:
+- a reliable P-wave delineator that works when the P wave sits on the previous T wave;
+- labelled rhythm-onset examples;
+- or multi-lead input.
+
 
 ## 6. Locked-benchmark results
 Filled in after the single final run.

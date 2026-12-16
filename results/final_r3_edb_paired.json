@@ -1,0 +1,50 @@
+{
+ "paired_delta_round3_minus_round2": {
+  "S_se": [
+   0.0,
+   0.0309,
+   0.0585
+  ],
+  "V_se": [
+   -0.0537,
+   -0.0188,
+   0.0006
+  ]
+ },
+ "subjects_with_5plus_S": {
+  "n": 31,
+  "median_recall": 0.92,
+  "below_50pct": 2
+ },
+ "subjects_with_5plus_V": {
+  "n": 34,
+  "median_recall": 0.9544534412955465,
+  "below_50pct": 2
+ },
+ "round3": {
+  "false_S": 9240,
+  "false_V": 3177,
+  "S_to_V": 141,
+  "V_to_S": 151,
+  "F_row": [
+   121,
+   59,
+   106,
+   67,
+   1
+  ]
+ },
+ "round2": {
+  "false_S": 12139,
+  "false_V": 3696,
+  "S_to_V": 158,
+  "V_to_S": 120,
+  "F_row": [
+   141,
+   62,
+   80,
+   70,
+   1
+  ]
+ }
+}
