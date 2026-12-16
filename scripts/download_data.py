@@ -15,7 +15,9 @@ MITDB = [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 111, 112, 113, 114, 1
          214, 215, 217, 219, 220, 221, 222, 223, 228, 230, 231, 232, 233, 234]
 NSTDB = ["bw", "ma", "em"]
 EXTRA = {"svdb": ("hea", "dat", "atr"), "incartdb": ("hea", "dat", "atr"),
-         "afdb": ("hea", "atr", "qrs")}  # afdb: rhythm labels + beat times only, no signals needed
+         "afdb": ("hea", "atr", "qrs"),  # afdb: rhythm labels + beat times only, no signals needed
+         # Round 3 locked benchmarks (project_memory/BENCHMARK_REGISTRY.md): never used for development
+         "edb": ("hea", "dat", "atr"), "ltafdb": ("hea", "dat", "atr")}
 
 
 def fetch(db: str, name: str, dest: Path, retries: int = 6) -> None:
@@ -41,7 +43,8 @@ def main():
     ap.add_argument("--external", action="store_true",
                     help="also fetch the MIT-BIH Supraventricular Arrhythmia DB (development pool, ~55 MB)")
     ap.add_argument("--extra", nargs="*", default=[], choices=sorted(EXTRA),
-                    help="extra databases: incartdb (reserved benchmark, ~800 MB), afdb (RR/rhythm only, ~10 MB)")
+                    help="extra databases: incartdb (round-2 benchmark, ~800 MB), afdb (RR/rhythm only, ~10 MB), "
+                         "edb (~465 MB) and ltafdb (~3.4 GB): round-3 locked benchmarks")
     args = ap.parse_args()
     jobs = []
     for db in (["svdb"] if args.external else []) + args.extra:

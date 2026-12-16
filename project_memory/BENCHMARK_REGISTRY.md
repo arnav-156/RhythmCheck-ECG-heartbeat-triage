@@ -1,0 +1,99 @@
+# Benchmark Registry
+
+Every dataset the project has touched, its role, and how many times its labels have been used for
+evaluation. **A locked benchmark is never used for any development decision.** Round-3 entries were
+written on 2026-12-16 **before** any round-3 benchmark label or model output was read.
+
+## Status of all datasets
+| Dataset | PhysioNet version | Role | Label looks for evaluation | Status |
+|---|---|---|---|---|
+| MIT-BIH Arrhythmia DS1 (22 patients) | mitdb 1.0.0 | Development (rounds 1–3) | n/a | dev |
+| MIT-BIH Supraventricular Arrhythmia DB (78 patients) | svdb 1.0.0 | Development (rounds 2–3); was external test in round 1 | 1 (round 1) | dev |
+| MIT-BIH AF DB (25 patients, RR + rhythm only) | afdb 1.0.0 | AF-model training (rounds 2–3) | n/a | dev |
+| MIT-BIH Arrhythmia DS2 (22 patients) | mitdb 1.0.0 | Historical holdout | 3 (rounds 1, 2) | **locked, consumed** |
+| St Petersburg INCART (75 records / 32 patients) | incartdb 1.0.0 | Round-2 fresh benchmark | 1 (round 2) | **locked, consumed** |
+| European ST-T DB (90 records / 79 subjects) | edb 1.0.0 | **Round-3 primary locked benchmark L1** | 0 | **reserved** |
+| Long-Term AF DB (84 records) | ltafdb 1.0.0 | **Round-3 AF locked benchmark L2** | 0 | **reserved** |
+
+## Round-3 selection protocol (why these two)
+The candidates were checked against the facts on their PhysioNet pages (read 2026-12-16):
+1. beat-level type annotations;
+2. ≥ 20 distinct subjects;
+3. documented subject identity;
+4. no stated overlap with MIT-BIH arrhythmia, svdb or afdb subjects;
+5. licence allows research evaluation;
+6. download < 10 GB.
+
+| Candidate | Beat-type labels | Subjects | fs | Licence | Overlap / problem | Decision |
+|---|---|---|---|---|---|---|
+| European ST-T (edb) | Yes. Beat-by-beat by two cardiologists independently, disagreements resolved centrally (Pisa) | 79 (90 records; multi-record subjects listed) | 250 Hz | ODC-By 1.0 | None stated with MIT-BIH. Population: ischaemic heart disease, Europe | **L1 primary** |
+| Long-Term AF (ltafdb) | Yes (.atr). Automated analysis (PocketECG) manually verified by technicians, plus rhythm labels | Not stated; 84 records, treated as 84 subjects (risk below) | 128 Hz | ODC-By 1.0 | No stated overlap with afdb (afdb: Boston; ltafdb: Northwestern). Labels semi-automatic | **L2 AF-specific** |
+| Long-Term ST (ltstdb) | Yes (.atr manually corrected) | 80 | 250 Hz | ODC-By 1.0 | Contains 10 recordings from the European ST-T collection (overlap with L1); MIT/BIDMC contributors; 9.5 GB | rejected |
+| SHDB-AF | **No beat types** (rhythm only; .qrs automatic) | 122 | 125/200 Hz | ODC-By 1.0 | Cannot measure S recall | rejected |
+| Icentia11k | Yes (N/S/V/Q; technologist-labelled) | 11,000 | 250 Hz | **CC BY-NC-SA 4.0** | Non-commercial licence is ambiguous for a company screening exercise; modified lead I wearable; 24 % of beats "undefined" Q; 188 GB | rejected (licence; could be revisited by the owner) |
+| Sudden Cardiac Death Holter (sddb) | Audited .atr for only 12 of 23 records ("incomplete") | 23 | — | ODC-By 1.0 | Excerpts are the MIT-BIH Malignant Ventricular Arrhythmia DB | rejected |
+
+**Consequences for development data:**
+- No record of qtdb that comes from edb, and no part of ltstdb, may be used in round-3 development, because both overlap with L1.
+- No ltafdb record may be used for development.
+
+## Reservation procedure (executed in this order)
+1. This registry and `project_memory/ROUND3_PROTOCOL.md` are written and committed.
+2. `python scripts/download_data.py --extra edb ltafdb` downloads the data.
+3. `python -m scripts.benchmark_r3 manifest` writes `benchmarks/r3_manifest.json`. It contains:
+   - SHA-256 of every downloaded file;
+   - header facts per record (fs, duration, lead names, subject id);
+   - aggregate counts only: beats per AAMI class, number of subjects containing each class, and rhythm labels present.
+
+   **No per-beat label, per-record class count, or model output is written or printed.** The manifest
+   is committed.
+4. Eligibility (pre-registered, checked on the aggregate counts in step 3):
+   - L1 is eligible as the **S benchmark** if it has ≥ 200 S beats from ≥ 8 subjects, and as the
+     **V benchmark** if it has ≥ 1,000 V beats from ≥ 15 subjects.
+   - If L1 fails the S criterion, round-3 S claims rest on L2 only. This is written up as such, and
+     no other dataset is substituted after seeing the counts.
+   - L2 is eligible as the **AF benchmark** if ≥ 20 records contain AF-labelled beats.
+5. No model is run on L1 or L2 until the round-3 final model is committed. Then
+   `python -m scripts.final_eval_r3 edb` and `python -m scripts.final_eval_r3 ltafdb` run **once**, and
+   all results are reported whatever they are. No retuning afterwards: a later round needs another benchmark.
+
+## Fixed evaluation details
+- **Lead:**
+  - edb: chosen exactly as the shipped app does (MLII, else II, else channel 0). No lead is picked by results.
+  - ltafdb: channel 0 (names not given).
+- **Annotation mapping:** AAMI EC57, as in `rhythmcheck/data.py` (N: N L R e j; S: A a J S; V: V E; F: F;
+  Q: / f Q). Other symbols are ignored and their counts reported. Beats within 0.25 s of a record's
+  start or end are kept, as in rounds 1–2.
+- **Units of analysis:**
+  - edb bootstrap CIs resample **subjects** (records of one subject together; map in the manifest).
+  - ltafdb resamples records, treated as subjects: PhysioNet does not state the subject count, so if
+    a subject contributed two records the CI is too narrow. This is noted.
+- **AF stratum:** beats whose rhythm annotation is (AFIB or (AFL.
+- **Metrics:**
+  - per-class Se/+P/F1;
+  - macro-F1(N,S,V);
+  - review capture (S+V+F) and workload at the frozen τ, plus the τ curve;
+  - top-label ECE, class-wise ECE, Brier score and log loss;
+  - per-subject S/V recall;
+  - AF false-S rate (non-S beats inside AF called S);
+  - detector Se/+P;
+  - end-to-end metrics with the app's detector.
+- **Compared on the same reference beats:**
+  - the round-3 final model;
+  - the round-2 deployed model (`models/round2/`);
+  - the round-1 model;
+  - baselines B2r (linear, RR + morphology) and B0 (all normal), both fit on the same development patients.
+- **Targets carried over from round 1** (`planning/SUCCESS_CRITERIA.md`):
+  - S recall ≥ 75.9 %;
+  - review capture ≥ 90 %;
+  - V recall ≥ 77.7 %.
+
+  They are judged on L1 (S only if L1 is S-eligible) and on L2 outside AF.
+
+## Known risks of these benchmarks
+- edb leads are mostly V4/V5/MLIII-type placements, not MLII. This is a lead shift the model has never
+  seen, so L1 measures robustness to lead change as well as to new patients.
+- edb excerpts were chosen for ST/T episodes (ischaemia), so S-beat prevalence may be low (hence the
+  eligibility rule).
+- ltafdb labels are semi-automatic (PocketECG + technician review), so label noise is likely higher
+  than in MIT-BIH. ltafdb is 128 Hz, the same as svdb.
