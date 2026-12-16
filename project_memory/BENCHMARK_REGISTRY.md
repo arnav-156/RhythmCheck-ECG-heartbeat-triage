@@ -97,3 +97,16 @@ The candidates were checked against the facts on their PhysioNet pages (read 202
   eligibility rule).
 - ltafdb labels are semi-automatic (PocketECG + technician review), so label noise is likely higher
   than in MIT-BIH. ltafdb is 128 Hz, the same as svdb.
+
+## Eligibility results (aggregate manifest `benchmarks/r3_manifest.json`; no model has been run on either set)
+| Set | Records / subjects | N | S (subjects) | V (subjects) | F | Records with AF beats | Eligible |
+|---|---|---|---|---|---|---|---|
+| L1 edb | 90 / 79 | 784,633 | 1,095 (58) | 4,467 (46) | 354 (14) | 1 | **S: yes** (≥ 200 from ≥ 8), **V: yes** (≥ 1000 from ≥ 15) |
+| L2 ltafdb | 84 / 84 (assumed) | 8,710,873 | 152,332 (53) | 132,679 (84) | 0 | 83 | **AF: yes** (≥ 20 records) |
+
+- ltafdb: all 84 records at 128 Hz, about 24 h each (1,098–1,574 min). The only non-AAMI symbol is `"`
+  (5,959 comment annotations), which is ignored. Rhythm labels: AFIB 5.23 M beats, normal 3.43 M,
+  SBR 148 k, other minor ones.
+- Download integrity: the first ltafdb download dropped 6 `.dat` files after connection resets. A resumed
+  download completed them, and SHA-256 sums are in the manifest.
+- The ltafdb manifest was committed before any round-3 model was frozen or run on it.
