@@ -1,0 +1,80 @@
+[
+ {
+  "file": "mitdb_100.csv",
+  "record": 100,
+  "description": "Mostly normal sinus rhythm",
+  "start_s": 0.0,
+  "reference_counts": {
+   "N": 73,
+   "S": 1,
+   "V": 0,
+   "F": 0,
+   "Q": 0
+  }
+ },
+ {
+  "file": "mitdb_233.csv",
+  "record": 233,
+  "description": "Frequent ventricular ectopic beats (PVCs)",
+  "start_s": 115.0,
+  "reference_counts": {
+   "N": 61,
+   "S": 1,
+   "V": 40,
+   "F": 1,
+   "Q": 0
+  }
+ },
+ {
+  "file": "mitdb_232.csv",
+  "record": 232,
+  "description": "Supraventricular ectopic beats with long pauses",
+  "start_s": 665.0,
+  "reference_counts": {
+   "N": 6,
+   "S": 66,
+   "V": 0,
+   "F": 0,
+   "Q": 0
+  }
+ },
+ {
+  "file": "mitdb_213.csv",
+  "record": 213,
+  "description": "Fusion beats",
+  "start_s": 175.0,
+  "reference_counts": {
+   "N": 63,
+   "S": 0,
+   "V": 7,
+   "F": 40,
+   "Q": 0
+  }
+ },
+ {
+  "file": "mitdb_105.csv",
+  "record": 105,
+  "description": "Very noisy recording (hard case)",
+  "start_s": 60.0,
+  "reference_counts": {
+   "N": 81,
+   "S": 0,
+   "V": 2,
+   "F": 0,
+   "Q": 0
+  }
+ },
+ {
+  "file": "mitdb_210.csv",
+  "record": 210,
+  "description": "Atrial fibrillation with ventricular ectopy",
+  "start_s": 1060.0,
+  "reference_counts": {
+   "N": 59,
+   "S": 0,
+   "V": 25,
+   "F": 3,
+   "Q": 0
+  }
+ }
+]

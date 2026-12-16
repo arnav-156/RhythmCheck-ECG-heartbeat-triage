@@ -45,20 +45,25 @@ def refine_peaks(sig, idx, half_win=0.05):
 
 
 def detect_beats(sig):
-    """Pan-Tompkins-style QRS detector on a 360 Hz band-passed signal; returns R indices."""
+    """Pan-Tompkins-style QRS detector on a 360 Hz band-passed signal; returns R indices.
+
+    Envelope = smoothed |derivative| of the 5-20 Hz band (not squared: squaring gave large
+    ventricular beats ~9x the energy of neighbouring normal beats, which then fell under the
+    threshold -- 14 % of beats missed in record 228). Parameters chosen on DS1 only
+    (experiments/scratch/detector_sweep.py).
+    """
     if len(sig) < FS:
         return np.array([], dtype=np.int64)
-    sos = ss.butter(2, [5.0, 15.0], btype="bandpass", fs=FS, output="sos")
+    sos = ss.butter(2, [5.0, 20.0], btype="bandpass", fs=FS, output="sos")
     x = ss.sosfiltfilt(sos, sig)
-    e = np.gradient(x) ** 2
-    win = int(0.15 * FS)
-    e = np.convolve(e, np.ones(win) / win, mode="same")
-    # Adaptive threshold: fraction of a running high percentile (2 s blocks), robust to bursts.
+    e = np.convolve(np.abs(np.gradient(x)), np.ones(int(0.15 * FS)) / int(0.15 * FS), mode="same")
+    # Adaptive threshold: 30 % of the 98th percentile in 2 s blocks, median-smoothed.
     blk = 2 * FS
     hi = np.array([np.percentile(e[i:i + blk], 98) for i in range(0, len(e), blk)])
     hi = np.repeat(hi, blk)[: len(e)]
     hi = ss.medfilt(hi, 5) if len(hi) >= 5 else hi
-    thr = 0.3 * np.maximum(hi, 0.05 * np.median(hi[hi > 0]) if np.any(hi > 0) else 1e-12)
+    floor = 0.05 * np.median(hi[hi > 0]) if np.any(hi > 0) else 1e-12
+    thr = 0.3 * np.maximum(hi, floor)
     peaks, _ = ss.find_peaks(e, height=thr, distance=int(0.25 * FS))
     if len(peaks) == 0:
         return peaks.astype(np.int64)
@@ -72,5 +77,15 @@ def detect_beats(sig):
             if b > a:
                 p2, _ = ss.find_peaks(e[a:b], height=0.5 * thr[a:b], distance=int(0.25 * FS))
                 extra.extend(a + p2)
-    peaks = np.sort(np.concatenate([peaks, np.asarray(extra, dtype=np.int64)]))
-    return np.unique(refine_peaks(sig, peaks))
+    peaks = np.unique(refine_peaks(sig, np.sort(np.concatenate([peaks, np.asarray(extra, np.int64)]))))
+    # Duplicate (< 200 ms) and T-wave (< 360 ms and < half the previous slope) rejection.
+    keep = []
+    for i in peaks:
+        if keep and i - keep[-1] < int(0.2 * FS):
+            if e[i] > e[keep[-1]]:
+                keep[-1] = i
+            continue
+        if keep and i - keep[-1] < int(0.36 * FS) and e[i] < 0.5 * e[keep[-1]]:
+            continue
+        keep.append(i)
+    return np.asarray(keep, dtype=np.int64)
