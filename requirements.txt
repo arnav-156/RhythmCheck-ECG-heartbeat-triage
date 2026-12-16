@@ -1,0 +1,12 @@
+# runtime (web app + inference)
+numpy>=2.0,<3
+scipy>=1.13
+pandas>=2.2
+scikit-learn>=1.6,<1.8
+lightgbm>=4.3,<5
+wfdb>=4.1
+plotly>=5.20
+streamlit>=1.40
+# training / evaluation only
+matplotlib>=3.8
+pytest>=8

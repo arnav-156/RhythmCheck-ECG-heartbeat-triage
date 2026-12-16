@@ -117,7 +117,7 @@ def main():
                      "review_fraction": float(flag.mean()),
                      "curve": [{"tau": t, "capture": float(((cal.argmax(1) != 0) | (cal.max(1) < t))[abn].mean()),
                                 "review_fraction": float(((cal.argmax(1) != 0) | (cal.max(1) < t)).mean())}
-                               for t in np.round(np.arange(0.5, 1.0, 0.02), 2).tolist()]}
+                               for t in np.round(np.arange(0.3, 1.0, 0.02), 2).tolist()]}
     print("triage:", {k: v for k, v in out["triage"].items() if k != "curve"})
     print("detector:", out["detector_DS2"])
 

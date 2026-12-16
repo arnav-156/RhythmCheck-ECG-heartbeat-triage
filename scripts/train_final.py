@@ -38,9 +38,11 @@ def main():
     oof = []
     pred = Predictor(kind=args.kind)
     if args.kind in ("lgbm", "ensemble"):
-        _, fs, power = CONFIGS[args.lgbm_config]
+        kind, fs, power = CONFIGS[args.lgbm_config]
+        assert kind in ("lgbm", "lgbm_reg"), kind
         pred.feature_set = fs
-        pred.lgbm = M.fit_lgbm(feat[:, M.FEATURE_SETS[fs]], y, power, seed=0)
+        pred.lgbm = M.fit_lgbm(feat[:, M.FEATURE_SETS[fs]], y, power, seed=0,
+                               strong_reg=kind == "lgbm_reg")  # must match the CV config exactly
         oof.append(np.load(f"results/oof/{args.lgbm_config}.npy").mean(0))
     if args.kind in ("cnn", "ensemble"):
         _, _, power = CONFIGS[args.cnn_config]
@@ -50,16 +52,19 @@ def main():
     p = np.mean(oof, 0)
     pred.T = M.fit_temperature(p, y)
     pc = M.apply_temperature(p, pred.T)
-    curve = review_curve(pc, y, np.round(np.arange(0.5, 1.0, 0.01), 2))
+    curve = review_curve(pc, y, np.round(np.arange(0.3, 1.0, 0.01), 2))
     ok = [r for r in curve if r["capture"] >= TARGET_CAPTURE]
     pred.tau = ok[0]["tau"] if ok else 0.99
-    pred.meta = {"configs": [args.lgbm_config, args.cnn_config], "trained_on": "DS1",
+    used = [c for c, k in [(args.lgbm_config, "lgbm"), (args.cnn_config, "cnn")] if args.kind in (k, "ensemble")]
+    pred.meta = {"configs": used, "trained_on": "DS1",
                  "records": data.DS1, "oof_ece_raw": metrics.ece(p, y),
                  "oof_ece_temp": metrics.ece(pc, y), "tau_rule": f"min tau with DS1-OOF capture >= {TARGET_CAPTURE}",
                  "oof_review_curve": curve}
     pred.save("models")
-    print(json.dumps({k: v for k, v in pred.meta.items() if k != "oof_review_curve"}, indent=1),
-          "T=", pred.T, "tau=", pred.tau)
+    print({k: v for k, v in pred.meta.items() if k not in ("oof_review_curve", "records")},
+          "T=", round(pred.T, 3), "tau=", pred.tau)
+    for r in curve[::5]:
+        print(r)
 
 
 if __name__ == "__main__":

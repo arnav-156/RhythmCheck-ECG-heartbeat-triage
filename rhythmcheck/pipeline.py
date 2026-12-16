@@ -11,6 +11,18 @@ from . import dsp, features, model as M
 from .data import CLASSES, FS
 
 
+class BoosterModel:
+    """Minimal predict_proba wrapper around a LightGBM booster loaded from text."""
+
+    def __init__(self, path):
+        import lightgbm as lgb
+        self.booster = lgb.Booster(model_file=str(path))
+        self.classes_ = np.arange(M.K)
+
+    def predict_proba(self, X):
+        return self.booster.predict(X)
+
+
 @dataclass
 class Predictor:
     kind: str                        # "lgbm" | "cnn" | "ensemble"
@@ -30,11 +42,11 @@ class Predictor:
         return M.apply_temperature(np.mean(ps, 0), self.T)
 
     def save(self, d="models"):
-        import joblib
         d = Path(d)
         d.mkdir(exist_ok=True)
-        if self.lgbm is not None:
-            joblib.dump(self.lgbm, d / "lgbm.joblib")
+        if self.lgbm is not None:  # native text format: portable across library versions
+            booster = getattr(self.lgbm, "booster_", None) or self.lgbm.booster
+            booster.save_model(str(d / "lgbm.txt"))
         if self.cnn is not None:
             import torch
             torch.save({"state": self.cnn.net.state_dict(), "mu": self.cnn.mu, "sd": self.cnn.sd},
@@ -48,9 +60,8 @@ class Predictor:
         d = Path(d)
         cfg = json.loads((d / "predictor.json").read_text())
         p = cls(**cfg)
-        if (d / "lgbm.joblib").exists() and p.kind in ("lgbm", "ensemble"):
-            import joblib
-            p.lgbm = joblib.load(d / "lgbm.joblib")
+        if (d / "lgbm.txt").exists() and p.kind in ("lgbm", "ensemble"):
+            p.lgbm = BoosterModel(d / "lgbm.txt")
         if (d / "cnn.pt").exists() and p.kind in ("cnn", "ensemble"):
             import torch
             ck = torch.load(d / "cnn.pt", weights_only=False)
@@ -90,8 +101,11 @@ def analyze(sig, fs, predictor: Predictor) -> Analysis:
     if not 30 <= hr <= 220:
         warnings.append(f"Median heart rate {hr:.0f} bpm is implausible: beat detection is "
                         "probably wrong (noise, wrong sampling rate or non-ECG data).")
-    low = (feat[:, features.FEATURE_NAMES.index("tmpl_corr")] < 0.5).mean()
-    if low > 0.3:
+    # Atypical beats that the model still calls normal are unexplained by arrhythmia -> likely
+    # noise/artefact. (Ectopic beats are *expected* to differ from the typical beat.)
+    low = ((feat[:, features.FEATURE_NAMES.index("tmpl_corr")] < 0.5) & (pred == 0)).mean()
+    if low > 0.2:
         warnings.append(f"{low:.0%} of beats look very different from the typical beat in this "
-                        "segment; heavy noise or artefact is likely. Treat results with caution.")
+                        "segment without being classified as ectopic; heavy noise or artefact is "
+                        "likely. Treat results with caution.")
     return Analysis(s, df, warnings)
