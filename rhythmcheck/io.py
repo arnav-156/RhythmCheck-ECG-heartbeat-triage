@@ -108,7 +108,7 @@ def load_wfdb(files: dict[str, bytes]):
             except Exception:  # noqa: BLE001 - annotations are optional
                 ann = None
     names = [s.upper() for s in rec.sig_name]
-    ch = names.index("MLII") if "MLII" in names else 0
+    ch = next((names.index(l) for l in ("MLII", "II") if l in names), 0)  # 12-lead files: lead II
     sig = rec.p_signal[:, ch] if rec.p_signal is not None else rec.d_signal[:, ch]
     if len(sig) > MAX_SECONDS * rec.fs:  # long Holter record: keep the first 30 min
         sig = sig[: int(MAX_SECONDS * rec.fs)]

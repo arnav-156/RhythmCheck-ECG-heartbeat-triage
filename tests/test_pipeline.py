@@ -97,3 +97,10 @@ def test_flat_dropout_raises_warning(pred):
     t = np.arange(len(sig)) / fs
     w = analyze(np.where((t > 20) & (t < 22), 0.0, sig), fs, pred).warnings
     assert any("flat" in x for x in w)
+
+
+def test_impulse_spikes_raise_warning(pred):
+    sig, fs, _, _ = demo(100)
+    rng = np.random.default_rng(0)
+    w = analyze(sig + np.where(rng.random(len(sig)) < 0.001, 5.0, 0.0), fs, pred).warnings
+    assert any("impulse" in x for x in w)

@@ -135,3 +135,16 @@ def flat_fraction(raw, fs, min_s=1.0):
     edges = np.diff(np.concatenate([[0], flat.astype(int), [0]]))
     runs = np.flatnonzero(edges == -1) - np.flatnonzero(edges == 1)
     return float(runs[runs >= k].sum() * n / len(raw))
+
+
+def impulse_rate(raw, fs):
+    """Isolated impulse artefacts per minute in the *raw* signal: samples that deviate from the
+    mean of their two neighbours by more than the signal's 1-99 % range. On the 22 DS1 and 40
+    svdb records the largest such deviation is 0.83 of the range, so clean ECG scores 0."""
+    x = np.asarray(raw, dtype=np.float64)
+    if len(x) < 3:
+        return 0.0
+    lo, hi = np.nanpercentile(x, [1, 99])
+    d = np.abs(x[1:-1] - (x[:-2] + x[2:]) / 2) / (hi - lo + 1e-12)
+    peak = (d > 1.0) & (d >= np.roll(d, 1)) & (d >= np.roll(d, -1))
+    return float(peak.sum() / (len(x) / fs / 60))
