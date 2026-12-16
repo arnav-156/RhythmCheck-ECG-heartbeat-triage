@@ -5,7 +5,7 @@ runs on training records and on uploaded segments. "Record-normalised" features 
 with the segment's own median beat and median RR (label-free patient adaptation).
 """
 import numpy as np
-from scipy.ndimage import median_filter
+from scipy.ndimage import median_filter, percentile_filter, uniform_filter1d
 
 from .data import FS
 
@@ -22,7 +22,11 @@ REC_NAMES = ["tmpl_corr", "tmpl_dist", "tmpl_qrs_corr", "ptp_ratio", "width_rati
 # atrial fibrillation (everything irregular, beats labelled N). Appended last so existing
 # feature indices do not move.
 EXTRA_NAMES = ["rr_irreg"]
-FEATURE_NAMES = RR_NAMES + MORPH_NAMES + REC_NAMES + EXTRA_NAMES
+# Round 2 rhythm-context features (RR only, label-free). A beat is compared with the *upper*
+# quantiles of the surrounding RR distribution, not its median, so that a rhythm in which
+# premature beats are the majority (median RR = premature RR) still shows them as short.
+RHYTHM_NAMES = ["pre_q75", "pre_q90", "post_q75", "rr_spread", "frac_short", "irreg_wide", "rr_cv"]
+FEATURE_NAMES = RR_NAMES + MORPH_NAMES + REC_NAMES + EXTRA_NAMES + RHYTHM_NAMES
 
 
 def windows(sig, r):
@@ -56,6 +60,42 @@ def rr_irregularity(pre):
     k = min(21, n)
     return np.clip(median_filter(d, size=k, mode="nearest") /
                    median_filter(pre, size=k, mode="nearest"), 0, 5)
+
+
+def rhythm_features(pre):
+    """pre: pre-RR intervals (s) of consecutive beats of one segment -> [n, len(RHYTHM_NAMES)]."""
+    n = len(pre)
+    if n < 3:
+        return np.tile(np.array([1, 1, 1, 0, 0, 0, 0], np.float32), (n, 1))
+    pre = np.asarray(pre, np.float64)
+    post = np.concatenate([pre[1:], pre[-1:]])
+    k = min(65, n)
+    q10, q75, q90, med = (percentile_filter(pre, q, size=k, mode="nearest") for q in (10, 75, 90, 50))
+    frac_short = uniform_filter1d((pre < 0.85 * q75).astype(float), k, mode="nearest")
+    d = np.abs(np.diff(pre, prepend=pre[0]))
+    kw = min(61, n)
+    irreg_wide = median_filter(d, size=kw, mode="nearest") / median_filter(pre, size=kw, mode="nearest")
+    m1 = uniform_filter1d(pre, min(21, n), mode="nearest")
+    m2 = uniform_filter1d(pre ** 2, min(21, n), mode="nearest")
+    cv = np.sqrt(np.maximum(m2 - m1 ** 2, 0)) / m1
+    f = np.stack([pre / q75, pre / q90, post / q75, (q90 - q10) / med, frac_short, irreg_wide, cv], 1)
+    return np.clip(np.nan_to_num(f), 0, 10).astype(np.float32)
+
+
+def rr_only_features(pre):
+    """Every RR-derived feature from a pre-RR sequence (s): rr ratios + rr_irreg + rhythm."""
+    r = np.concatenate([[0], np.cumsum(np.round(np.asarray(pre[1:]) * FS))]).astype(np.int64)
+    rr = rr_features(r) if len(pre) > 1 else rr_features(np.zeros(len(pre), np.int64))
+    return np.column_stack([rr, rr_irregularity(rr[:, 0]), rhythm_features(rr[:, 0])]).astype(np.float32)
+
+
+# Inputs of the RR-only AF model (models/af_lgbm.txt): scale-free irregularity only. v1 also used
+# absolute RR and learnt "fast = AF" (p_af ~ 1 inside a regular SVT run, svdb 865).
+AF_COLS = [4, 5, 6, 7, 8, 9, 13, 14, 15]  # RR ratios, rr_irreg, rr_spread, frac_short, irreg_wide
+
+
+def af_inputs(pre):
+    return rr_only_features(pre)[:, AF_COLS]
 
 
 def _qrs_width(qrs):
@@ -102,5 +142,6 @@ def extract(sig, r):
         (q.max(1) - q.min(1)) / (tq.max() - tq.min() + 1e-6),
         width / (np.median(width) + 1e-6)])
     rr = rr_features(r)
-    feats = np.column_stack([rr, morph, rec, rr_irregularity(rr[:, 0])]).astype(np.float32)
+    feats = np.column_stack([rr, morph, rec, rr_irregularity(rr[:, 0]),
+                             rhythm_features(rr[:, 0])]).astype(np.float32)
     return w, np.nan_to_num(feats)

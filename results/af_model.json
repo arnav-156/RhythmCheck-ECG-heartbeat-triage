@@ -1,0 +1,11 @@
+{
+ "afdb_records": 25,
+ "afdb_beats_used": 305401,
+ "afdb_af_frac": 0.4350902583816032,
+ "afdb_cv_auc": 0.9716912755157221,
+ "ds1_auc": 0.9596483084867109,
+ "ds1_mean_p_af_in_af": 0.840827656725287,
+ "ds1_mean_p_af_non_af": 0.15008850495149365,
+ "ds1_S_beats_p_af_gt_0.5": 0.09004237288135593,
+ "svdb865_S_beats_mean_p_af": 0.10604426972625447
+}

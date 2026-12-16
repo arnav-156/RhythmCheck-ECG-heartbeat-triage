@@ -2,9 +2,12 @@
 import numpy as np
 from scipy.optimize import minimize_scalar
 
-from .features import EXTRA_NAMES, FEATURE_NAMES, MORPH_NAMES, RR_NAMES, REC_NAMES
+from .features import EXTRA_NAMES, FEATURE_NAMES, MORPH_NAMES, RHYTHM_NAMES, RR_NAMES, REC_NAMES
 
-_IDX = {n: i for i, n in enumerate(FEATURE_NAMES)}
+# p_af (output of the RR-only rhythm model, models/af_lgbm.txt) is appended after the beat features
+X_NAMES = FEATURE_NAMES + ["p_af"]
+_IDX = {n: i for i, n in enumerate(X_NAMES)}
+_INV = RR_NAMES[4:] + MORPH_NAMES[-8:] + REC_NAMES + EXTRA_NAMES
 FEATURE_SETS = {
     "rr": [_IDX[n] for n in RR_NAMES],
     "rr_morph": [_IDX[n] for n in RR_NAMES + MORPH_NAMES],
@@ -14,7 +17,13 @@ FEATURE_SETS = {
     "invariant": [_IDX[n] for n in RR_NAMES[4:] + MORPH_NAMES[-8:] + REC_NAMES],
     "ratios_rec": [_IDX[n] for n in RR_NAMES[4:] + REC_NAMES],
     "all_irreg": [_IDX[n] for n in RR_NAMES + MORPH_NAMES + REC_NAMES + EXTRA_NAMES],
-    "invariant_irreg": [_IDX[n] for n in RR_NAMES[4:] + MORPH_NAMES[-8:] + REC_NAMES + EXTRA_NAMES],
+    "invariant_irreg": [_IDX[n] for n in _INV],
+    # round 2
+    "inv_rhythm": [_IDX[n] for n in _INV + RHYTHM_NAMES],
+    "inv_af": [_IDX[n] for n in _INV + ["p_af"]],
+    "inv_rhythm_af": [_IDX[n] for n in _INV + RHYTHM_NAMES + ["p_af"]],
+    "all_rhythm_af": [_IDX[n] for n in RR_NAMES + MORPH_NAMES + REC_NAMES + EXTRA_NAMES + RHYTHM_NAMES + ["p_af"]],
+    "rr_rhythm_af": [_IDX[n] for n in RR_NAMES + EXTRA_NAMES + RHYTHM_NAMES + ["p_af"]],
 }
 CNN_SIDE = [_IDX[n] for n in RR_NAMES + REC_NAMES]  # side features fed next to the waveform
 K = 5
