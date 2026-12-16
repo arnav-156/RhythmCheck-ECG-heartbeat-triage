@@ -1,3 +1,15 @@
+# Next Actions — 2026-12-17 (after round 3)
+
+1. **Author:** deploy on Streamlit Community Cloud (BLOCKERS.md), add the URL to the README, then have the deployed app tested.
+2. **Author:** rewrite the AI-use disclosure.
+3. **Research (round 4, only with a new reserved benchmark):**
+   - atrial-activity / f-wave analysis evaluated on beat-labelled AF data; the development AF stratum underestimated AF false S (0.20 vs 0.30 on ltafdb);
+   - V recall on long ambulatory recordings;
+   - P-wave delineation robust to P-on-T for sustained S;
+   - class-conditional or prior-aware calibration under AF prior shift.
+
+---
+
 # Next Actions (priority order)
 1. **Author:** deploy (BLOCKERS.md), add the URL to the README, check cold start on a phone, edit the AI disclosure.
 2. **Reserve a new benchmark first** (e.g. European ST-T DB or LTAFDB subset) before any round-3 work.

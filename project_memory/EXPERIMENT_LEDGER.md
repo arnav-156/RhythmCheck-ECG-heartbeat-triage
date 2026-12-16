@@ -77,3 +77,20 @@ DS2 (reported, not tuned): v1 0.9907/0.9982 → v2 0.9991/0.9871 → v3 0.9991/0
 | DS2 own detector (E8) | 0.200 / 0.098 | 0.946 / 0.846 | 0.649 | 0.022 | – |
 | svdb external (78 pts) | 0.660 / 0.398 | 0.834 / 0.772 | 0.747 | 0.008 | 0.875 / 0.188 |
 Noise (E9): bw harmless to 0 dB; ma at 0 dB → detector +P 0.84, V +P 0.57 (results/noise_eval.json).
+
+## Round 3 (dev CV, same folds as round 2; details in experiments/EXPERIMENT_REPORT_R3.md)
+
+| Exp | Result | Decision |
+|---|---|---|
+| D1/D1b/D2/D3/D4 | calibration variants; D2 fixes ECE but loses S/V recall | rejected |
+| D5 | decision ECE 0.034 → 0.006 | **accepted** |
+| A1 | P features: AF false S 0.212 → 0.252 | rejected (C5) |
+| A2a | P + context: +0.009 as ensemble, ties A2b | not selected (tie-break) |
+| A2b | RR/template context: +0.0050, every seed > 0, within-208 F 0.908 | **accepted** |
+| C1 | hierarchical: −0.003, high-S −0.027 | rejected |
+| A3 / A3e | GRU alone fails V; as third member +0.0005, high-S −0.026 | rejected |
+
+**Locked runs:**
+- edb: S 0.800, V 0.930, decided-class ECE 0.016.
+- ltafdb: S 0.889, V 0.722, AF false S 0.303, decided-class ECE 0.083.
+

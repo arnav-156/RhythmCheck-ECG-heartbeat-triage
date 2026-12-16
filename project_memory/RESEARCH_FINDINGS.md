@@ -26,3 +26,12 @@
 | Record 207 contains an unannotated ventricular-flutter episode → apparent detector FPs | MIT-BIH docs + sweep (207 +P 0.81) |
 | Under GroupKFold on DS1, temperature fitted on other patients can *worsen* ECE for class-weighted LR | `results/cv_results.json` (A_lr_all 0.077 → 0.120) |
 | MIT-BIH licence: ODC Attribution v1.0 (redistributing short excerpts with attribution is allowed) | PhysioNet project page |
+
+## Round 3 (2026-12-17)
+- **Calibration.** Decoupling the decision (balanced argmax) from the display (vector scaling) fixes calibration on new patients and leads: edb 0.056 → 0.016. It fails under the AF prior shift: ltafdb 0.064 → 0.083, though Brier improves 4×.
+- **P-wave features.** P-region statistics help S vs V but are mistaken for AF f-waves: AF false S rises. A beat-level P feature cannot separate AF from ectopy.
+- **Context features.** Neighbour-beat RR/template context gives a marginal development gain that did not transfer to AF Holter data.
+- **Architectures.** Hierarchical S/V staging and a beat-sequence GRU did not recover sustained S. High-S development recall is 0.30–0.35 for every architecture.
+- **F beats.** F is learnable within a patient (within-208 F recall 0.91) but not across patients with these data (edb 0.19).
+- **AF development stratum.** The development AF stratum (DS1 AF beats) underestimated AF false S: 0.20 in development vs 0.30 on ltafdb.
+

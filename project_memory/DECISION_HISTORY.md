@@ -27,3 +27,10 @@
 6. **Review flag = (predicted ≠ N) OR (confidence < τ)**; τ chosen on DS1 OOF for ≥ 90 % abnormal
    capture. Temperature scaling preserves argmax, so classification metrics are unaffected by
    calibration.
+
+## Round 3 (2026-12-16/17)
+- Reserved edb and ltafdb before experiments and froze the protocol (`e9e8f70`).
+- Accepted D5 (decoupled calibration) and A2b (context features). Rejected A1, A2a (tie), C1, A3, A3e.
+- Froze the model (`478d5cc`) before the locked runs, which were run once each. Results reported unedited; no retuning.
+- See planning/DECISION_LOG.md for the full rows.
+

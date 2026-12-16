@@ -1,3 +1,19 @@
+# Release Status — 2026-12-17 (round 3)
+
+| Check | Result |
+|---|---|
+| Tests | 49 passed (main env: numpy 2.3.4, lightgbm 4.6, streamlit 1.54) |
+| Clean serving venv (numpy 2.5.5, lightgbm 4.7, streamlit 1.68, no torch) | round-3 model loads; 30-min record 1.2 s; AppTest 0 exceptions; torch not imported |
+| Clean training venv (torch 2.16) | 41 tests passed before the round-3 changes. A CNN fold is not bit-identical across torch versions (argmax agreement 96.7 %); `requirements-train.txt` pins guidance. The round-3 CNN was not retrained (round-2 weights reused) |
+| Streamlit API | `use_container_width` → `width="stretch"`; requires streamlit ≥ 1.54 |
+| Model artefacts | models/lgbm.txt 3.6 MB (LF), cnn.npz 134 KB, af_lgbm.txt, predictor.json; round2/ and round1/ archived |
+| Serving parity | asserted in `scripts/train_final_r3.py` (served context features = training columns; probabilities equal) |
+| Secrets | scan before push (see the push record in SESSION_HANDOFF) |
+| Data redistribution | No database files in git. edb/ltafdb ODC-By 1.0; only aggregate manifests and checksums committed |
+| Deployment | NOT DONE: needs the author's Streamlit login |
+
+---
+
 # Release Status — 2026-12-16
 
 | Check | Result |

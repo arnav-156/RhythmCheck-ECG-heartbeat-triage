@@ -1,3 +1,37 @@
+# Current State — 2026-12-17 (end of round 3)
+
+**Scientific status: INCOMPLETE.**
+- The round-3 model is a modest gain on new patients and leads (European ST-T DB).
+- It gives no gain on AF Holter data (Long-Term AF DB), where V recall misses its target.
+
+**Engineering: release-ready, local commits not yet pushed until verified. Deployment: BLOCKED on the author.**
+
+| Requirement | Status (round-3 model, locked benchmarks, each run once) |
+|---|---|
+| S recall ≥ 75.9 % | edb 80.0 % [70.9, 92.1] PASS (point) · ltafdb 88.9 % PASS |
+| Review capture ≥ 90 % | edb 98.8 % @ 7.1 % PASS · ltafdb 98.8 % @ 37.1 % PASS (heavy load) |
+| V recall ≥ 77.7 % | edb 93.0 % PASS · ltafdb 72.2 % [64.1, 81.1] **FAILED** |
+| Calibration | edb decided-class ECE 0.056 → 0.016 FIXED · ltafdb 0.064 → 0.083 **REGRESSED** (Brier 0.351 → 0.093 improved) |
+| AF false S | ltafdb 30.3 % (unchanged from round 2) **FAILED** |
+| F recall | edb 18.9 % (round 2 19.8 %); not measurable on ltafdb |
+| Tests | 49 pass (main env); new model verified in a clean torch-free venv (30-min 1.2 s, app 0 exceptions) |
+
+## Deployed model (models/, commit 478d5cc)
+- LightGBM `A2_lgbm_all_ctxrr`:
+  - the round-2 `all_rhythm_af` features plus 9 CTXrr context features (`features.ctxrr_features`);
+  - Predictor field `ctx=True`.
+- CNN: the round-2 C2 weights, unchanged.
+- Decision: argmax of the member mean. Display: vector scaling (`meta["vector"]`), via `Predictor.predict`.
+- Review threshold τ = 0.94 (≥ 90 % capture in every dev CV seed).
+- The round-2 model is archived byte-identical in `models/round2/`; round 1 is in `models/round1/`.
+
+## Benchmarks
+- DS2 and INCART are consumed (round 2).
+- edb (L1) and ltafdb (L2) are consumed (round 3).
+- **A next round needs a new untouched benchmark.**
+
+---
+
 # Current State — 2026-12-16 (end of round 2)
 
 **Scientific status: INCOMPLETE on the standard benchmark (DS2). Both original targets are met on the
