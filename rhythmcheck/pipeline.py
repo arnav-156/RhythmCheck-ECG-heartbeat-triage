@@ -41,6 +41,7 @@ class Predictor:
     tau: float = 0.9                 # confidence below which a beat needs human review
     cnn_side: str = "cnn_side"       # CNN side inputs: "cnn_side" (round 1) or a FEATURE_SETS name
     use_af: bool = False             # append p_af from the RR-only rhythm model (af_lgbm.txt)
+    ctx: bool = False                # round 3: append features.ctxrr_features after p_af (LightGBM only)
     lgbm: object = None
     cnn: object = None
     af: object = None
@@ -49,18 +50,41 @@ class Predictor:
     def inputs(self, feat):
         """Beat features (+ p_af, computed from the segment's own RR sequence) in model.X_NAMES order."""
         if not self.use_af:
+            assert not self.ctx, "ctx columns follow p_af"
             return feat
         p_af = self.af.predict(features.af_inputs(feat[:, 0])) if len(feat) else np.zeros(0)
-        return np.column_stack([feat, p_af]).astype(np.float32)
+        cols = [feat, p_af] + ([features.ctxrr_features(feat)] if self.ctx else [])
+        return np.column_stack(cols).astype(np.float32)
+
+    def lgbm_cols(self):
+        extra = list(range(len(M.X_NAMES), len(M.X_NAMES) + len(features.CTXRR_NAMES))) if self.ctx else []
+        return M.FEATURE_SETS[self.feature_set] + extra
 
     def predict_proba(self, wave, feat):
         X, ps = self.inputs(feat), []
         if self.lgbm is not None:
-            ps.append(M.proba(self.lgbm, X[:, M.FEATURE_SETS[self.feature_set]]))
+            ps.append(M.proba(self.lgbm, X[:, self.lgbm_cols()]))
         if self.cnn is not None:
             cols = M.CNN_SIDE if self.cnn_side == "cnn_side" else M.FEATURE_SETS[self.cnn_side]
             ps.append(self.cnn.predict_proba(wave, X[:, cols]))
         return M.apply_temperature(np.mean(ps, 0), self.T)
+
+    def predict(self, wave, feat):
+        """-> (decided class per beat, displayed per-class probabilities).
+
+        Round 3 decouples the two: the decision is the argmax of the (class-balanced) model, the shown
+        probabilities come from vector scaling fit on development patients (self.meta["vector"]),
+        which corrects for class balancing. Without a vector calibrator both are the temperature-
+        scaled probabilities, as in rounds 1-2."""
+        p = self.predict_proba(wave, feat)
+        vec = self.meta.get("vector")
+        if not vec or len(p) == 0:
+            return p.argmax(1), p
+        raw = M.apply_temperature(p, 1.0 / self.T) if self.T != 1.0 else p  # undo T: vector was fit on raw means
+        a, b = np.asarray(vec[0]), np.asarray(vec[1])
+        z = np.log(np.clip(raw, 1e-12, 1)) * a + b
+        z = np.exp(z - z.max(1, keepdims=True))
+        return raw.argmax(1), z / z.sum(1, keepdims=True)
 
     def save(self, d="models"):
         d = Path(d)
@@ -73,7 +97,7 @@ class Predictor:
             np.savez(d / "cnn.npz", **arrays)
         (d / "predictor.json").write_text(json.dumps(
             {"kind": self.kind, "feature_set": self.feature_set, "T": self.T, "tau": self.tau,
-             "cnn_side": self.cnn_side, "use_af": self.use_af, "meta": self.meta}, indent=1))
+             "cnn_side": self.cnn_side, "use_af": self.use_af, "ctx": self.ctx, "meta": self.meta}, indent=1))
 
     @classmethod
     def load(cls, d="models"):
@@ -126,16 +150,16 @@ def analyze(sig, fs, predictor: Predictor, af_gate=None) -> Analysis:
         return Analysis(s, pd.DataFrame(), warnings + [
             "Fewer than 5 heartbeats detected. The signal may be too noisy, too short, or not an ECG."])
     wave, feat = features.extract(s, r)
-    p = predictor.predict_proba(wave, feat)
-    p_af = predictor.inputs(feat)[:, -1] if predictor.use_af else np.zeros(len(r))
+    pred, p = predictor.predict(wave, feat)
+    p_af = predictor.inputs(feat)[:, len(features.FEATURE_NAMES)] if predictor.use_af else np.zeros(len(r))
     gated = np.zeros(len(r), bool)
     if af_gate is not None and predictor.use_af:
-        gated = (p_af > af_gate) & (p.argmax(1) == 1)
-        p = p.copy()
+        gated = (p_af > af_gate) & (pred == 1)
+        p, pred = p.copy(), pred.copy()
         p[gated, 0] += p[gated, 1]
         p[gated, 1] = 0.0
-    pred = p.argmax(1)
-    conf = p.max(1)
+        pred[gated] = p[gated].argmax(1)
+    conf = p[np.arange(len(pred)), pred]  # shown probability of the decided class
     review = (pred != 0) | (conf < predictor.tau) | gated
     reason = np.where(gated, "S call withheld: irregular (AF-like) rhythm",
                       np.where(pred != 0, "abnormal class predicted",

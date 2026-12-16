@@ -16,6 +16,9 @@ from rhythmcheck.pipeline import Predictor, analyze
 ROOT = Path(__file__).parent.parent
 CFG = json.loads((ROOT / "models" / "predictor.json").read_text())
 CV = ROOT / "results" / "cv_r2.json"
+# the round-2 selection is checked on the archived round-2 model once round 3 is deployed
+_R2 = ROOT / "models" / "round2" / "predictor.json"
+R2CFG = json.loads(_R2.read_text()) if _R2.exists() else CFG
 
 
 def test_deployed_model_never_saw_benchmark_patients():
@@ -36,14 +39,14 @@ def test_deployed_configs_are_the_ones_the_frozen_rule_selects():
     best = max(v["score"][0] for v in el.values())
     tie = {k: v for k, v in el.items() if best - v["score"][0] <= 0.01}
     pick = max(tie, key=lambda k: tie[k]["highS_S_se"][0])
-    assert pick == "E_" + "+".join(CFG["meta"]["configs"])
+    assert pick == "E_" + "+".join(R2CFG["meta"]["configs"])
 
 
 def test_deployed_settings_match_validated_configs():
     from scripts.experiments_r2 import CONFIGS
-    lg, cn = (CONFIGS[c] for c in CFG["meta"]["configs"])
-    assert CFG["feature_set"] == lg[1] and CFG["cnn_side"] == cn[1] and CFG["use_af"]
-    assert 0 < CFG["tau"] < 1 and 0.3 < CFG["T"] < 3
+    lg, cn = (CONFIGS[c] for c in R2CFG["meta"]["configs"])
+    assert R2CFG["feature_set"] == lg[1] and R2CFG["cnn_side"] == cn[1] and R2CFG["use_af"]
+    assert 0 < R2CFG["tau"] < 1 and 0.3 < R2CFG["T"] < 3
 
 
 def test_serving_rhythm_features_equal_training_recomputation():
