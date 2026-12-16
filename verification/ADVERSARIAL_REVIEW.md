@@ -69,3 +69,18 @@ Stance: assume the project is flawed; find out why. Findings ordered by severity
 Inverted polarity, 50 Hz mains (0.3 mV), ×100 scaling + DC offset, 250 Hz resampled input,
 noise-only input (no crash), malformed CSV (readable errors) — see `results/adversarial_probe.json`
 and tests.
+
+---
+# Round 2 adversarial review (2026-12-16)
+
+| # | Attack on the round-2 claims | Finding | Verdict |
+|---|---|---|---|
+| A1 | "INCART success is leakage" | INCART was reserved in DECISION_LOG before any round-2 run. Only headers were read before the freeze (commit 67d26fd). No INCART id is in `predictor.json` (test). INCART patients are not in MIT-BIH, svdb or afdb (different institution) | No leakage found |
+| A2 | "INCART is easy, so 95 % S recall says little" | Plausible: round 1 already got 91.7 % and B2r 93.8 % S recall there. INCART S beats are mostly premature APCs. **The real INCART gain is S precision (16.9 → 27.7 %) and macro-F1 (70.6 → 77.5 %)**, not recall | Claim must be stated as such (README does) |
+| A3 | "Moving svdb into development is benchmark shopping" | It was logged before any round-2 result, and its round-1 external number stays in the record. It is the key data change (H1) | Acceptable, disclosed |
+| A4 | "The frozen rule's tie-break picked a model with *lower* DS1 S recall (64 % vs 73 % for R1)" | True: the rule optimises macro-F1 (precision-aware), and R1 has much lower S precision and V recall. The selected model's DS2 non-232 S recall is 86 % | Trade-off is real and documented |
+| A5 | "Calibration regression hidden" | Reported in README, model card, app and VERIFICATION_REPORT_R2 (V21) | Not hidden; open issue |
+| A6 | "B2r beats the model on DS2 S recall" | True (34 % vs 23 %), and on DS2 S average precision (0.17 vs 0.13). Reported | Open |
+| A7 | "The AF warning fires on frequent PVCs" | True for 29 % of ectopy-heavy windows (dev). The message names both causes | Known limit |
+| A8 | Portability | Windows CRLF checkout broke LightGBM model loading. Found and fixed during verification, with a regression test | Fixed |
+| A9 | "Review target met by flagging more" | Review load rose to 23–29 %. On INCART capture 98.5 % at 22.9 %; on DS2 even τ = 0.95 reaches only 88.2 % capture at 65 % review load (`final_r2_ds2.json` triage_curve): the misses are confident N calls | Partly true; disclosed |
