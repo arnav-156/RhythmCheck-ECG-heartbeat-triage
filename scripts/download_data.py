@@ -5,6 +5,7 @@ Usage: python scripts/download_data.py [--out data]
 """
 import argparse
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.request
 from pathlib import Path
 
@@ -22,7 +23,9 @@ def fetch(db: str, name: str, dest: Path, retries: int = 6) -> None:
         try:
             with urllib.request.urlopen(BASE.format(db=db, name=name), timeout=120) as r:
                 data = r.read()
-            dest.write_bytes(data)
+            tmp = dest.with_suffix(dest.suffix + ".part")  # atomic: no half files
+            tmp.write_bytes(data)
+            tmp.replace(dest)
             return
         except Exception as e:  # network flakiness: back off and retry
             print(f"  {db}/{name} attempt {attempt} failed: {e}")
@@ -34,14 +37,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data")
     args = ap.parse_args()
+    jobs = []
     for db, records, exts in [("mitdb", [str(r) for r in MITDB], ("hea", "dat", "atr")),
                               ("nstdb", NSTDB, ("hea", "dat"))]:
         out = Path(args.out) / db
         out.mkdir(parents=True, exist_ok=True)
-        for rec in records:
-            for ext in exts:
-                fetch(db, f"{rec}.{ext}", out / f"{rec}.{ext}")
-            print(f"{db}/{rec} ok")
+        jobs += [(db, f"{rec}.{ext}", out / f"{rec}.{ext}") for rec in records for ext in exts]
+    with ThreadPoolExecutor(8) as ex:  # PhysioNet is slow per connection; parallelise
+        list(ex.map(lambda j: fetch(*j), jobs))
+    print(f"done: {len(jobs)} files in {args.out}/")
 
 
 if __name__ == "__main__":
