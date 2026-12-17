@@ -12,8 +12,11 @@ written on 2026-12-16 **before** any round-3 benchmark label or model output was
 | MIT-BIH AF DB (25 patients, RR + rhythm only) | afdb 1.0.0 | AF-model training (rounds 2–3) | n/a | dev |
 | MIT-BIH Arrhythmia DS2 (22 patients) | mitdb 1.0.0 | Historical holdout | 3 (rounds 1, 2) | **locked, consumed** |
 | St Petersburg INCART (75 records / 32 patients) | incartdb 1.0.0 | Round-2 fresh benchmark | 1 (round 2) | **locked, consumed** |
-| European ST-T DB (90 records / 79 subjects) | edb 1.0.0 | **Round-3 primary locked benchmark L1** | 0 | **reserved** |
-| Long-Term AF DB (84 records) | ltafdb 1.0.0 | **Round-3 AF locked benchmark L2** | 0 | **reserved** |
+| European ST-T DB (90 records / 79 subjects) | edb 1.0.0 | Round-3 primary locked benchmark L1 | 1 (round 3) | **locked, consumed** |
+| Long-Term AF DB (84 records) | ltafdb 1.0.0 | Round-3 AF locked benchmark L2 | 1 (round 3) | **locked, consumed** |
+| Noise Holter DB (258 subjects, strips) | noise-holter-database 1.0.0 | Development (round 4) | n/a | dev |
+| MIT-BIH Long-Term ECG DB (7) | ltdb 1.0.0 | Development, long-recording stratum (round 4) | n/a | dev |
+| VitalDB Arrhythmia DB (482 cases) + VitalDB lead II | vitaldb-arrhythmia 1.0.0, vitaldb 1.0.0 | **Round-4 primary locked benchmark L4** | 0 | **reserved** |
 
 ## Round-3 selection protocol (why these two)
 The candidates were checked against the facts on their PhysioNet pages (read 2026-12-16):
@@ -110,3 +113,31 @@ The candidates were checked against the facts on their PhysioNet pages (read 202
 - Download integrity: the first ltafdb download dropped 6 `.dat` files after connection resets. A resumed
   download completed them, and SHA-256 sums are in the manifest.
 - The ltafdb manifest was committed before any round-3 model was frozen or run on it.
+
+---
+
+# Round 4 reservation (written 2026-12-17, before any round-4 benchmark label or model output was read)
+
+Full comparison of 9 candidates: `research/DATASET_RESERVATION_R4.md`. Protocol: `ROUND4_PROTOCOL.md`.
+
+| Decision | Dataset | Reason in one line |
+|---|---|---|
+| **L4 primary (locked)** | VitalDB Arrhythmia + VitalDB `SNUADC/ECG_II` | 482 independent cases, beat-level N/S/V/Q with 2-physician consensus, AF in 111 cases, lead II, CC BY 4.0 |
+| Development | Noise Holter DB | beat-labelled AF and graded noise from 4 ambulatory devices; needed because CORE has only 3,789 AF beats |
+| Development | ltdb | 7 long (14–22 h) records for V drift analysis |
+| Rejected | ltstdb | contains 10 unlisted edb (consumed) recordings |
+| Rejected | Icentia11k | CC BY-NC-SA licence ambiguity (unchanged from round 3) |
+| Rejected | SHDB-AF | rhythm-level only, no beat types |
+| Rejected | MGH/MF, sddb | beat-class set / audit incomplete or unstated |
+
+## Reservation procedure (in this order)
+1. This section, `ROUND4_PROTOCOL.md` and `research/DATASET_RESERVATION_R4.md` are committed.
+2. `python -m scripts.benchmark_r4 download` fetches the annotation package and the matching `.vital`
+   files (SHA-256 checked against PhysioNet).
+3. `python -m scripts.benchmark_r4 manifest` writes `benchmarks/r4_manifest.json`: file checksums, case →
+   subject map, window lengths, code strings, and **aggregate** counts only (beats per class, subjects
+   per class, AF subjects, excluded beats). No per-case class count and no model output.
+4. Eligibility is checked on those aggregates by the fixed rule in `ROUND4_PROTOCOL.md`.
+5. No model runs on L4 until the round-4 model is committed; then one final run.
+
+**Round-4 consequences:** no VitalDB waveform of any case (annotated or not) may be used in development.
