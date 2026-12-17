@@ -17,7 +17,9 @@ NSTDB = ["bw", "ma", "em"]
 EXTRA = {"svdb": ("hea", "dat", "atr"), "incartdb": ("hea", "dat", "atr"),
          "afdb": ("hea", "atr", "qrs"),  # afdb: rhythm labels + beat times only, no signals needed
          # Round 3 locked benchmarks (project_memory/BENCHMARK_REGISTRY.md): never used for development
-         "edb": ("hea", "dat", "atr"), "ltafdb": ("hea", "dat", "atr")}
+         "edb": ("hea", "dat", "atr"), "ltafdb": ("hea", "dat", "atr"),
+         # Round 4 development: long-recording stratum (project_memory/ROUND4_PROTOCOL.md)
+         "ltdb": ("hea", "dat", "atr")}
 
 
 def fetch(db: str, name: str, dest: Path, retries: int = 6) -> None:

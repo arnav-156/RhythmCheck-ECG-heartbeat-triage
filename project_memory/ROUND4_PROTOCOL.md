@@ -130,3 +130,18 @@ Physiol Meas 2012. · Stridh M, Sörnmo L. IEEE TBME 2001. · Ladavich S, Ghoraa
 Control 2015. · Petrėnas A et al. Comput Biol Med 2015. · de Chazal P, Reilly RB. IEEE TBME 2006. ·
 Llamedo M, Martínez JP. IEEE TBME 2012. · Guo C et al. ICML 2017. · Saerens M et al. Neural Comput 2002. ·
 Alexandari A et al. ICML 2020.
+
+## Amendments (dev-only, logged before running)
+- **2026-12-17, A-NH (before any model was run on NH).** Structure check of the NH development data
+  (labels only, no model): all 6,130 strips are 200 Hz; median strip 10 s (5th–95th pct 5–57 s);
+  310 subject prefixes; symbols are N, A, V and comments, **no `S`**. `A` is implausible as an atrial
+  premature beat in noisy strips: N2 strips have 36,026 `A` vs 14,195 `N`, N1 11,423 vs 29,573, Clean
+  96 vs 85,927. So `A` in NH does not mean S reliably. Changes:
+  - NH is **not** used for S metrics and is **removed from the score**: score = mean macro-F1(N,S,V)
+    over DS1 and svdb, as in round 3.
+  - NH metrics (Clean + N1 strips with ≥ 5 annotated beats): V recall/ppv on N- and V-labelled beats
+    (A-labelled beats excluded); **NH AF false-S** = share of N-labelled beats in strips whose events
+    include "A. Fib." that are called S; decision-ECE on N/V beats.
+  - Detector Se/+P on NH counts every annotated beat (N, A, V) as a true QRS, reported by quality
+    class (Clean, N1, N2).
+  - C4 per-stratum decision-ECE applies to DS1, svdb and NH (N/V beats only).
