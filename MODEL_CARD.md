@@ -1,4 +1,26 @@
-# Limitations & Model Card (round 5 model, S2)
+# Limitations & Model Card (round 5 model, S2; still deployed after round 6)
+
+> **Round 6 summary.** No candidate passed the frozen rule, so the model is unchanged.
+>
+> **First beat-level test of S2, run once on Icentia11k** (800 subjects, ambulatory patch;
+> subject-bootstrap 95 % CI):
+> - S recall outside AF 85.0 % (75.3–92.6), precision 32.6 %;
+> - V recall 80.7 % (73.8–86.6), precision 40.2 %;
+> - review capture 98.9 %, decision-ECE 0.020.
+>
+> **AF beats falsely called S:** 25.6 % (Icentia) and 29.5 % (CPSC 2021), target ≤ 20 % missed.
+>
+> **Long Holter, end to end:** 480 false V calls per hour against about 21 true V per hour, mostly in noise
+> and unclassifiable stretches. Every call needs human review.
+>
+> Report: `experiments/INDEPENDENT_TEST_REPORT_R6.md`.
+>
+> **Missing-data policy (round 6).**
+> - Missing samples (NaN/inf) are kept as gaps and linearly interpolated for analysis.
+> - The app warns with the missing percentage.
+> - Every beat whose RR interval or analysis window touches a gap is flagged **needs human review**,
+>   with the reason "missing samples …". Such a beat is never shown as a confident normal.
+> - Uploads with more than 5 % missing samples are rejected.
 
 > **Round 5 summary.** The deployed model is S2: the round-3 model plus two per-upload window blocks.
 > - **ATR:** atrial organisation.

@@ -255,6 +255,47 @@ def page_results():
         "*development* patients (MIT-BIH DS1 + the MIT-BIH Supraventricular Arrhythmia DB). "
         "The frozen model was then tested once on patients it never saw. Overall accuracy is shown "
         "last on purpose: calling every beat *normal* already scores 87–89 %.")
+    if (res / "r6" / "final_l6.json").exists():
+        r6 = json.loads((res / "r6" / "final_l6.json").read_text())
+        st.header("Round 6: first beat-level test of the deployed model on a new population")
+        st.markdown(
+            "No round-6 candidate passed the frozen selection rule, so the deployed model is still round 5's. "
+            "Two benchmarks were reserved before any round-6 experiment, passed a label-free validity check, "
+            "and were run **once**.")
+        names = [("deployed", "RhythmCheck round 5 (deployed)"), ("round3", "RhythmCheck round 3"),
+                 ("round2", "RhythmCheck round 2"), ("B2r", "B2 · linear model, RR + morphology"),
+                 ("B0_all_normal", "B0 · always 'normal'")]
+        ic = r6["icentia"]
+        st.subheader(f"Icentia11k: {ic['records']} ambulatory patch segments of ~70 min, {ic['subjects']} subjects")
+        pct = lambda v: "—" if v != v else f"{100*v:.1f}"  # NaN-safe
+        rows = []
+        for k, n in names:
+            m = ic["models"][k]
+            rows.append({"model": n, "S recall outside AF": pct(m["outside_AF"]["S_se"]),
+                         "S precision outside AF": pct(m["outside_AF"]["S_ppv"]),
+                         "V recall": pct(m["all"]["V_se"]), "V precision": pct(m["all"]["V_ppv"]),
+                         "macro-F1 (N,S,V)": pct(m["all"]["macro_f1_NSV"]),
+                         "AF beats called S": pct(ic["af"]["models"][k]["af_false_S"]) if k in ic["af"]["models"] else "—"})
+        st.table(pd.DataFrame(rows).set_index("model"))
+        d, e = ic["models"]["deployed"], ic["end_to_end_deployed"]
+        ci = d["ci95_subjects"]
+        st.markdown(
+            f"95 % CI (resampling subjects): S recall outside AF {100*d['ci95_subjects_outside_AF']['S_se'][0]:.0f}–"
+            f"{100*d['ci95_subjects_outside_AF']['S_se'][1]:.0f} %, V recall {100*ci['V_se'][0]:.0f}–{100*ci['V_se'][1]:.0f} %. "
+            f"Targets: S ≥ 75.9 %, V ≥ 77.7 % (met at the point estimate; the CI lower bounds fall below). "
+            f"**Review flag** catches **{d['triage']['capture_SVF']:.1%}** of abnormal beats and sends "
+            f"**{d['triage']['review_fraction']:.0%}** of beats to review. Calibration error {d['decision_ece']:.3f}.")
+        st.warning(
+            f"With its own beat detector on these long recordings the app raises **{e['false_V_per_hour']:.0f} false V "
+            f"calls per hour** (true V: about 21 per hour), mostly from noise and unclassifiable stretches. "
+            f"AF beats falsely called S: **{100*ic['af']['models']['deployed']['af_false_S']:.1f} %** (target ≤ 20 %, missed).")
+        cp = r6["cpsc"]["af"]["models"]
+        st.subheader(f"CPSC 2021: {r6['cpsc']['records']} records, {r6['cpsc']['subjects']} subjects (AF target only)")
+        st.table(pd.DataFrame([{"model": n, "AF beats falsely called S": pct(cp[k]["af_false_S"]),
+                                "non-AF beats called S": pct(cp[k]["nonaf_S_call_rate"])}
+                               for k, n in names if k in cp]).set_index("model"))
+        st.caption("Target: at most 20 % of AF beats called S. Missed. AF-conducted beats count as N (AAMI). "
+                   "Full report: experiments/INDEPENDENT_TEST_REPORT_R6.md.")
     if (res / "final_r5_l5.json").exists():
         r5 = json.loads((res / "final_r5_l5.json").read_text())["L5AF_shdb"]
         st.header("Round 5 (deployed model)")

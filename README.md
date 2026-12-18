@@ -12,6 +12,30 @@ shows a calibrated confidence for each beat, raises a **needs human review** fla
 noise, flat lead, impulse spikes and irregular (AF-like) rhythm.
 
 ## Status in one paragraph
+**Round 6 (2026-12-19): no new model; first beat-level test of S2 on a new population.**
+- **Setup.** A benchmark was reserved and checksum-locked before any round-6 experiment
+  ([protocol](project_memory/ROUND6_PROTOCOL.md)):
+  - Icentia11k (800 subjects, ambulatory patch, beat labels);
+  - CPSC 2021 (105 subjects, AF episodes).
+  - Both passed a label-free detector-validity gate.
+- **Candidates.** Four single-variable candidates ran on 3 seeds (local-dispersion prematurity, a
+  slow-beat P-wave template, noise augmentation, training at detector positions). The frozen rule
+  accepted **none**, so **S2 stays deployed**, unchanged. Ledger:
+  [EXPERIMENT_LEDGER_R6.md](project_memory/EXPERIMENT_LEDGER_R6.md).
+- **Icentia11k**, run once (95 % subject-bootstrap CIs; the S and V lower bounds fall below target):
+  - S recall outside AF **85.0 %** (75.3–92.6), target ≥ 75.9 %;
+  - V recall **80.7 %** (73.8–86.6), target ≥ 77.7 %;
+  - review capture 98.9 %, decision-ECE 0.020;
+  - precision is low: S 32.6 % outside AF, V 40.2 %.
+- **AF target missed on both components:** AF beats falsely called S are **25.6 %** (Icentia) and
+  **29.5 %** (CPSC), target ≤ 20 %. Round 3 scored 29.1 % and 33.9 %.
+- **End to end on long Holter (Icentia):** **480 false V calls per hour** against 21 true V. About 90 %
+  of those false alarms come from noise and unclassifiable stretches.
+- **Report:** [experiments/INDEPENDENT_TEST_REPORT_R6.md](experiments/INDEPENDENT_TEST_REPORT_R6.md).
+- **Missing-data policy (new).** Gaps (NaN/inf) are kept, interpolated for analysis, and every beat
+  touching a gap is flagged for review with a reason. Uploads with more than 5 % missing samples are
+  rejected.
+
 **Round 5 (2026-12-18): new deployed model, small development-only gain.**
 - **Setup.** Two benchmarks were reserved before any round-5 experiment, and the selection rule was
   frozen first ([protocol](project_memory/ROUND5_PROTOCOL.md)):
@@ -326,7 +350,7 @@ See the **Limitations / model card** tab in the app ([MODEL_CARD.md](MODEL_CARD.
 | `app.py` | Streamlit web app (analyze, results, model card) |
 | `rhythmcheck/` | library: `data`, `dsp` (filter, detector, signal quality), `features` (incl. rhythm context), `model`, `pipeline`, `io`, `metrics` |
 | `scripts/` | download, caches, round-2 experiments/ensembles/final training/evaluation, AF model, noise test, trap demo; round-1 scripts kept |
-| `models/` | deployed round-5 model (LightGBM text with ATR/PDEV blocks, CNN numpy weights, AF model, vector calibrator, τ); `models/round3/`, `models/round2/`, `models/round1/` previous models |
+| `models/` | deployed round-5 model, kept through round 6 (LightGBM text with ATR/PDEV blocks, CNN numpy weights, AF model, vector calibrator, τ); `models/round3/`, `models/round2/`, `models/round1/` previous models |
 | `demo/` | 60 s excerpts of DS2 records with reference labels |
 | `results/` | dev-CV tables (`cv_r2.json`, `cv_r3.json`), final evaluations (`final_r2_*.json`, `final_r3_*.json`), figures; round 1 files kept |
 | `research/`, `planning/`, `experiments/`, `verification/`, `project_memory/` | research reports, protocol and decision log, task ledger, experiment and verification records, persistent memory |
