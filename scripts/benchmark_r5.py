@@ -21,7 +21,24 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.benchmark_r4 import fetch, get, sums
+import subprocess
+
+from scripts.benchmark_r4 import get, sha256, sums
+
+
+def fetch(url, dest, want):
+    """Resumable download (curl -C -) into dest.part, verified against the published SHA-256."""
+    if dest.exists() and sha256(dest) == want:
+        return "ok"
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    for _ in range(3):
+        subprocess.run(["curl", "-s", "-f", "-L", "-C", "-", "--retry", "20", "--retry-delay", "5",
+                        "--retry-all-errors", "--speed-time", "120", "--speed-limit", "500", "-o", str(tmp), url])
+        if tmp.exists() and sha256(tmp) == want:
+            tmp.replace(dest)
+            return "new"
+    tmp.unlink(missing_ok=True)  # corrupt or stuck: start over on the next run
+    raise RuntimeError(f"checksum mismatch: {dest}")
 
 DBS = {"mghdb": ("https://physionet.org/files/mghdb/1.0.0/", Path("data/mghdb")),
        "shdb": ("https://physionet.org/files/shdb-af/1.0.1/", Path("data/shdb_af"))}
@@ -42,8 +59,9 @@ def _wanted(name, db):
 def download(headers_only=False):
     for db, (url, root) in DBS.items():
         root.mkdir(parents=True, exist_ok=True)
-        s = sums(get(url + "SHA256SUMS.txt").decode())
-        (root / "SHA256SUMS.txt").write_text("\n".join(f"{v} {k}" for k, v in s.items()))
+        local = root / "SHA256SUMS.txt"  # saved at reservation time (committed hashes in r5_reservation.json)
+        s = sums(local.read_text() if local.exists() else get(url + "SHA256SUMS.txt").decode())
+        local.write_text("\n".join(f"{v} {k}" for k, v in s.items()))
         want = {k: v for k, v in s.items() if _wanted(k, db)}
         if headers_only:
             want = {k: v for k, v in want.items() if k.endswith((".hea", ".csv", ".txt"))}
@@ -54,7 +72,7 @@ def download(headers_only=False):
             except Exception as e:  # noqa: BLE001  (reported; rerun resumes by checksum)
                 print("FAILED", db, k, e, flush=True)
                 return "failed"
-        with ThreadPoolExecutor(2) as ex:
+        with ThreadPoolExecutor(32) as ex:
             res = Counter(ex.map(one, sorted(want)))
         print(db, dict(res), flush=True)
 

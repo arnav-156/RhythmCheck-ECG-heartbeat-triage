@@ -1,17 +1,21 @@
 {
  "kind": "ensemble",
  "feature_set": "all_rhythm_af",
- "T": 0.7862723481429208,
- "tau": 0.94,
+ "T": 0.7826088372180646,
+ "tau": 0.95,
  "cnn_side": "rr_rhythm_af",
  "use_af": true,
  "ctx": true,
+ "blocks": [
+  "ATR",
+  "PDEV"
+ ],
  "meta": {
   "configs": [
-   "A2_lgbm_all_ctxrr",
+   "S2_pdev (A2_lgbm_all_ctxrr + ATR + PDEV)",
    "C2_cnn_rhythmaf_pool"
   ],
-  "round": 3,
+  "round": 5,
   "trained_on": "DS1 + svdb (100 development patients)",
   "records": [
    101,
@@ -118,18 +122,18 @@
   "decision": "argmax of the mean of the class-balanced members (raw, before T)",
   "vector": [
    [
-    0.771938866611584,
-    0.5359017972262241,
-    1.6057513556351617,
-    0.21269499300415018,
-    0.5390317334740017
+    0.8114814268102511,
+    0.5151858907061172,
+    1.5482638925848065,
+    0.2274929462840467,
+    0.5291375136015773
    ],
    [
-    3.012804190027816,
-    0.9935394916596473,
-    1.9594190820439037,
-    -2.798834535832433,
-    -3.1669101813152127
+    3.066678652891447,
+    0.9520377934005066,
+    1.8974924327607146,
+    -2.717796212841417,
+    -3.1985669773443215
    ]
   ],
   "vector_fit": "vector scaling on dev OOF ensemble means (D5)",
@@ -137,27 +141,27 @@
   "oof_per_seed": [
    {
     "seed": 0,
-    "tau_cap90": 0.92,
-    "review": 0.19236172714269342,
-    "capture": 0.9010288894584599,
-    "decision_ece": 0.005552282773836235
+    "tau_cap90": 0.93,
+    "review": 0.19687355424166925,
+    "capture": 0.9011387353081176,
+    "decision_ece": 0.005910212721815739
    },
    {
     "seed": 1,
-    "tau_cap90": 0.94,
-    "review": 0.2182018055797252,
-    "capture": 0.9007725824759254,
-    "decision_ece": 0.009768020265878382
+    "tau_cap90": 0.95,
+    "review": 0.22778572429043772,
+    "capture": 0.9038848815495588,
+    "decision_ece": 0.009178084793114364
    },
    {
     "seed": 2,
-    "tau_cap90": 0.94,
-    "review": 0.20664422778996872,
-    "capture": 0.9015781187067482,
-    "decision_ece": 0.005793616319502711
+    "tau_cap90": 0.95,
+    "review": 0.21907615777388234,
+    "capture": 0.9042876496649701,
+    "decision_ece": 0.005195681592876937
    }
   ],
-  "oof_ece_raw": 0.0655839533223581,
+  "oof_ece_raw": 0.06397521096693157,
   "af_model": "af_lgbm.txt (afdb, RR only)",
   "cnn": "round-2 C2 weights, unchanged",
   "ctx_features": [
@@ -170,6 +174,14 @@
    "rr_prev_next",
    "rr_prev_long",
    "run_short"
-  ]
+  ],
+  "block_features": [
+   "atr_org8",
+   "atr_org32",
+   "atr_resid8",
+   "pdev_corr",
+   "pdev_resid"
+  ],
+  "selection": "ROUND5_PROTOCOL.md frozen rule, option 1 (results/selection_r5.json)"
  }
 }

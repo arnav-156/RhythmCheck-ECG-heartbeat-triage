@@ -330,3 +330,27 @@ def episode_features(rr_pre, k=8, jump=np.log(1.15)):
         f[a:b, 2] = dj[a] if a > 0 else 0.0
         f[a:b, 3] = dj[b] if b < n else 0.0
     return f
+
+
+# Round 5 (experiment S2): P-region deviation from the record's DOMINANT SINUS P template. An ectopic atrial
+# focus (also when not premature: wandering pacemaker, multifocal atrial rhythm) changes P morphology; the
+# template is built only from beats with regular timing (pre_local in [0.95, 1.05]). Used together with the
+# ATR block, so disorganised atrial activity (AF) is visible to the model as a separate state.
+PDEV_NAMES = ["pdev_corr", "pdev_resid"]
+
+
+def pdev_features(wave, pre_local):
+    n = len(wave)
+    if n == 0:
+        return np.zeros((0, len(PDEV_NAMES)), np.float32)
+    seg = wave[:, ATR_LO:ATR_HI].astype(np.float64)
+    x = np.linspace(-1, 1, seg.shape[1])
+    coef = np.polyfit(x, seg.T, 1)                       # per-beat linear detrend
+    seg = seg - (coef[0][:, None] * x + coef[1][:, None])
+    reg = (pre_local >= 0.95) & (pre_local <= 1.05)
+    tmpl = np.median(seg[reg] if reg.sum() >= 5 else seg, axis=0)
+    a = seg - seg.mean(1, keepdims=True)
+    b = tmpl - tmpl.mean()
+    corr = (a @ b) / (np.linalg.norm(a, axis=1) * np.linalg.norm(b) + 1e-8)
+    resid = np.linalg.norm(seg - tmpl, axis=1) / (np.linalg.norm(tmpl) + 1e-6)
+    return np.nan_to_num(np.column_stack([corr, resid])).astype(np.float32)

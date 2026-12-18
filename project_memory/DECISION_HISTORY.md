@@ -42,3 +42,24 @@
 - Froze the model (`478d5cc`) before the locked runs, which were run once each. Results reported unedited; no retuning.
 - See planning/DECISION_LOG.md for the full rows.
 
+
+## Round 5 (2026-12-18)
+- **R5-D1:** L5 = MGH/MF (beat-level) + SHDB-AF (rhythm-level).
+  - Reserved and committed (f6fdc5a) before any label was read.
+  - Protocol frozen in the same commit, before any experiment.
+- **R5-D2 (disclosure):** AF3b's frozen weight doubled NH weight instead of reducing it (D-AF3b). Run as
+  frozen; no post-hoc variant.
+- **R5-D3:** six candidates ran: AF3, AF3b, P3, N3, S2, and the S2 ablation (not a candidate).
+  - **Selection (by code, `results/selection_r5.json`):** S2 accepted (option 1, every constraint met).
+    AF3 and AF3b rejected on C2, P3 on C1 + C2, N3 on C1 + C7 + C8.
+  - Every track stopped by its rule. No combination was run: only one candidate was accepted.
+- **R5-D4:** S2 exported as the round-5 model (`scripts/train_final_r5.py`).
+  - Same LightGBM settings plus ATR (3) and PDEV (2) window blocks, computed per upload.
+  - Round-2 C2 CNN and AF model unchanged. Vector scaling and τ refit on S2's dev OOF: τ 0.94 → 0.95.
+  - Round-3 model archived byte-identical in `models/round3/`.
+- **Honest scope of the gain:**
+  - It is modest (+0.0056 against a +0.005 threshold).
+  - It comes from DS1 S recall and precision and from AF false-S. It does **not** come from sustained S,
+    the mechanism S2 was designed for (high-S −0.006).
+  - Most of it is the ATR block: round 4's AF1 (ATR only) scored +0.0042. The PDEV-only ablation
+    isolates PDEV's share.

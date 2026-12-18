@@ -42,26 +42,35 @@ class Predictor:
     cnn_side: str = "cnn_side"       # CNN side inputs: "cnn_side" (round 1) or a FEATURE_SETS name
     use_af: bool = False             # append p_af from the RR-only rhythm model (af_lgbm.txt)
     ctx: bool = False                # round 3: append features.ctxrr_features after p_af (LightGBM only)
+    blocks: list = field(default_factory=list)  # round 5: segment blocks after ctx, from the windows ("ATR", "PDEV")
     lgbm: object = None
     cnn: object = None
     af: object = None
     meta: dict = field(default_factory=dict)
 
-    def inputs(self, feat):
-        """Beat features (+ p_af, computed from the segment's own RR sequence) in model.X_NAMES order."""
+    def inputs(self, feat, wave=None):
+        """Beat features (+ p_af, computed from the segment's own RR sequence) in model.X_NAMES order;
+        then the round-5 window blocks when `wave` (the segment's beat windows) is given."""
         if not self.use_af:
-            assert not self.ctx, "ctx columns follow p_af"
+            assert not self.ctx and not self.blocks, "ctx / block columns follow p_af"
             return feat
         p_af = self.af.predict(features.af_inputs(feat[:, 0])) if len(feat) else np.zeros(0)
         cols = [feat, p_af] + ([features.ctxrr_features(feat)] if self.ctx else [])
+        if wave is not None:
+            for b in self.blocks:
+                cols.append(features.atrial_features(wave) if b == "ATR" else
+                            features.pdev_features(wave, feat[:, features.FEATURE_NAMES.index("pre_local")]))
         return np.column_stack(cols).astype(np.float32)
 
     def lgbm_cols(self):
-        extra = list(range(len(M.X_NAMES), len(M.X_NAMES) + len(features.CTXRR_NAMES))) if self.ctx else []
-        return M.FEATURE_SETS[self.feature_set] + extra
+        n0 = len(M.X_NAMES)
+        extra = list(range(n0, n0 + len(features.CTXRR_NAMES))) if self.ctx else []
+        n1 = n0 + len(extra)
+        nb = sum(len(features.ATR_NAMES) if b == "ATR" else len(features.PDEV_NAMES) for b in self.blocks)
+        return M.FEATURE_SETS[self.feature_set] + extra + list(range(n1, n1 + nb))
 
     def predict_proba(self, wave, feat):
-        X, ps = self.inputs(feat), []
+        X, ps = self.inputs(feat, wave if self.blocks else None), []
         if self.lgbm is not None:
             ps.append(M.proba(self.lgbm, X[:, self.lgbm_cols()]))
         if self.cnn is not None:
@@ -97,7 +106,8 @@ class Predictor:
             np.savez(d / "cnn.npz", **arrays)
         (d / "predictor.json").write_text(json.dumps(
             {"kind": self.kind, "feature_set": self.feature_set, "T": self.T, "tau": self.tau,
-             "cnn_side": self.cnn_side, "use_af": self.use_af, "ctx": self.ctx, "meta": self.meta}, indent=1))
+             "cnn_side": self.cnn_side, "use_af": self.use_af, "ctx": self.ctx, "blocks": self.blocks,
+             "meta": self.meta}, indent=1))
 
     @classmethod
     def load(cls, d="models"):

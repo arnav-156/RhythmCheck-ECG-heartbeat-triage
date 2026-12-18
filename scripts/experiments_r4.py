@@ -60,7 +60,7 @@ def build(variant="ref"):
         W, X, y, rec, rh = R3.build()
     else:  # P2: aligned re-extraction (scripts/core_r4.py); same columns as R3.build
         from rhythmcheck.pipeline import load_booster
-        a, af = np.load("data/cache/core_aligned.npz"), load_booster("models/af_lgbm.txt")
+        a, af = np.load({"align": "data/cache/core_aligned.npz"}.get(variant, f"data/cache/core_{variant}.npz")), load_booster("models/af_lgbm.txt")
         W, Fm, y, rec, rh = a["wave"], a["feat"], a["y"], a["rec"], a["rhythm"]
         X = np.zeros((len(y), NBASE), np.float32)
         for r in np.unique(rec):

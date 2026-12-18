@@ -114,3 +114,12 @@ Everything is reported as produced. L5 is consumed afterwards.
 - Seeds 0–2.
 - `results/cv_r5.json`; OOF arrays in `results/oof_r5/` (git-ignored).
 - Scripts: `scripts/experiments_r5.py`, `scripts/benchmark_r5.py`, `scripts/final_eval_r5.py`.
+
+## Disclosures logged during the round (no rule change)
+- **D-AF3b (2026-12-18, after AF3's result and before AF3b's):** AF3b's frozen parameter ("total NH weight =
+  25 % of CORE N weight") was written assuming AF2's NH volume. AF3 has only 16 778 NH rows, carrying
+  12.4 % of CORE N weight (inverse-frequency class weights). The frozen value therefore **doubles** NH
+  weight (×2.0) instead of reducing it, contrary to AF3b's stated hypothesis.
+  - AF3b is run exactly as frozen and reported as testing "more NH weight".
+  - No corrected down-weighted variant is run: it would be a post-hoc choice made after seeing AF3, and
+    a second follow-up in the AF track.
