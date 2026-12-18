@@ -7,6 +7,7 @@
 | Clean training venv | Shipped LightGBM reproduced exactly (max \|Δp\| 0.0) |
 | Deployed artifact | Unchanged since round 3 (SHA-256 in INDEPENDENT_TEST_REPORT_R4.md) = the evaluated one |
 | Data | No L4/NH/ltdb data in git; only aggregate manifests, checksums and result JSONs |
+| Push | 42e2140..63a3a50 pushed to origin/main (remote verified: arnav-156/RhythmCheck-ECG-heartbeat-triage; no data or secrets in diff) |
 | Live deployment | Not done — owner task (BLOCKERS.md) |
 
 ---
