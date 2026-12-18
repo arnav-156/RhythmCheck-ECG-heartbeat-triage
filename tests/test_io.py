@@ -45,7 +45,7 @@ def test_semicolon_separator_and_nan_gaps():
     vals[100] = "nan"
     data = "\n".join(f"{i};{v}" for i, v in enumerate(vals)).encode()
     sig, fs, _ = load_csv(data, fs=360)
-    assert np.isfinite(sig).all() and len(sig) == 4000
+    assert np.isnan(sig).sum() == 1 and len(sig) == 4000  # gaps kept for analyze() to flag (D1 policy)
 
 
 def test_out_of_range_fs():

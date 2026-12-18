@@ -113,3 +113,19 @@ def test_impulse_spikes_raise_warning(pred):
     rng = np.random.default_rng(0)
     w = analyze(sig + np.where(rng.random(len(sig)) < 0.001, 5.0, 0.0), fs, pred).warnings
     assert any("impulse" in x for x in w)
+
+
+def test_missing_data_beats_flagged_not_confident_normal(pred):
+    """D1 (round 6): beats next to a NaN gap must be flagged for review with a stated reason."""
+    sig, fs, _, _ = demo(100)
+    t = np.arange(len(sig)) / fs
+    gappy = np.where((t > 30) & (t < 30.3), np.nan, sig)
+    a = analyze(gappy, fs, pred)
+    assert any("missing" in w for w in a.warnings)
+    b = a.beats
+    near = (b.time_s > 29.0) & (b.time_s < 31.5)
+    hit = b.reason.str.startswith("missing samples")
+    assert hit.any() and (hit <= near | (b.time_s.between(28.0, 32.0))).all()
+    assert b.loc[hit, "needs_review"].all()
+    clean = analyze(sig, fs, pred).beats
+    assert not clean.reason.str.startswith("missing samples").any()

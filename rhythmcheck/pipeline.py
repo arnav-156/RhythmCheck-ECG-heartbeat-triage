@@ -145,9 +145,21 @@ def analyze(sig, fs, predictor: Predictor, af_gate=None) -> Analysis:
     stays flagged for review. Off by default: on the development patients it cut false S alarms in
     AF from 19 % to 6 % of beats but also lost ~11 % of real S beats (frequent ectopy looks
     irregular)."""
+    sig = np.asarray(sig, np.float64).ravel()
+    warnings = []
+    # Missing-data policy (round 6, defect D1): non-finite samples are linearly interpolated so the
+    # filters can run, but every beat whose RR interval or analysis window touches a gap is flagged for
+    # review (never shown as a confident unflagged N) and a warning states how much data was missing.
+    gap = ~np.isfinite(sig)
+    if gap.any():
+        if gap.all():
+            return Analysis(np.zeros(0), pd.DataFrame(), ["No numeric samples in the recording."])
+        idx = np.arange(len(sig))
+        sig = np.interp(idx, idx[~gap], sig[~gap])
+        warnings.append(f"{gap.mean():.1%} of the samples are missing ({gap.sum() / fs:.1f} s); they were "
+                        "interpolated, beats there may be missed, and beats next to a gap are flagged for review.")
     s = dsp.preprocess(sig, fs)
     r = dsp.detect_beats(s)
-    warnings = []
     flat = dsp.flat_fraction(sig, fs)
     if flat > 0:
         warnings.append(f"{flat:.0%} of the recording is flat (lead-off or signal dropout); beats "
@@ -170,10 +182,17 @@ def analyze(sig, fs, predictor: Predictor, af_gate=None) -> Analysis:
         p[gated, 1] = 0.0
         pred[gated] = p[gated].argmax(1)
     conf = p[np.arange(len(pred)), pred]  # shown probability of the decided class
-    review = (pred != 0) | (conf < predictor.tau) | gated
-    reason = np.where(gated, "S call withheld: irregular (AF-like) rhythm",
+    in_gap = np.zeros(len(r), bool)
+    if gap.any():
+        gt = np.flatnonzero(gap) / fs
+        rt = r / FS
+        lo = np.minimum(np.concatenate([[rt[0]], rt[:-1]]), rt - 0.25)  # previous beat (RR) or window start
+        in_gap = np.searchsorted(gt, rt + 0.45, "right") > np.searchsorted(gt, lo, "left")
+    review = (pred != 0) | (conf < predictor.tau) | gated | in_gap
+    reason = np.where(in_gap, "missing samples in this beat's RR interval or window (interpolated)",
+             np.where(gated, "S call withheld: irregular (AF-like) rhythm",
                       np.where(pred != 0, "abnormal class predicted",
-                               np.where(conf < predictor.tau, "low confidence", "")))
+                               np.where(conf < predictor.tau, "low confidence", ""))))
     df = pd.DataFrame({"beat": np.arange(1, len(r) + 1), "sample": r, "time_s": r / FS,
                        "rr_s": feat[:, 0], "class": [CLASSES[k] for k in pred],
                        "confidence": conf, "needs_review": review, "reason": reason})

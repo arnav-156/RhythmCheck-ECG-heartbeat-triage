@@ -20,15 +20,13 @@ def _validate(sig, fs):
     finite = np.isfinite(sig)
     if finite.mean() < 0.95:
         raise InputError("More than 5 % of the samples are missing or non-numeric.")
-    if not finite.all():  # interpolate small gaps
-        idx = np.arange(len(sig))
-        sig = np.interp(idx, idx[finite], sig[finite])
+    sig = np.where(finite, sig, np.nan)  # gaps stay NaN: analyze() fills them and flags the beats they touch
     dur = len(sig) / fs
     if dur < MIN_SECONDS:
         raise InputError(f"Segment is {dur:.1f} s long; at least {MIN_SECONDS} s are needed.")
     if dur > MAX_SECONDS:
         raise InputError(f"Segment is {dur/60:.1f} min long; the limit is {MAX_SECONDS//60} min. Trim it first.")
-    if np.ptp(sig) == 0 or np.std(sig) < 1e-9:
+    if np.nanmax(sig) == np.nanmin(sig) or np.nanstd(sig) < 1e-9:
         raise InputError("The signal is flat (no variation); is this the right column?")
     return sig
 
