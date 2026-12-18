@@ -8,7 +8,7 @@
 | Deployed artifact | S2 (`models/lgbm.txt`, `predictor.json` meta round 5); round 3 archived byte-identical in `models/round3/` |
 | App | Results page shows the round-5 SHDB-AF table; checked in a local preview |
 | Data | No L5 data in git; only reservation, manifest, checksum and aggregate result JSONs |
-| Push | see the round-5 push record (below, once pushed) |
+| Push | 1457d11..a40723e pushed to origin/main (remote verified: arnav-156/RhythmCheck-ECG-heartbeat-triage; diff checked: no dataset files or secrets; models/round3/ is the intended archive) |
 | Live deployment | Not done — owner task (BLOCKERS.md) |
 
 ---
