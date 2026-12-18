@@ -197,3 +197,35 @@ Consequences:
   inside `AFIB/AFL` that the model calls S, the same definition as on ltafdb and NH.
 - Secondary, reported but not used for any target: S recall/ppv with the labels as published.
 - Eligibility is re-run under this mapping. The pre-declared L4 targets are unchanged.
+
+## Amendment A-L4TIME (2026-12-18, after the first L4 run, which is declared INVALID)
+**What happened.** The single planned L4 run (round-4 model = round-3 B4, unchanged) was executed at
+commit 8fb4345. Its detector agreement with the reference beats was Se 0.41 / +P 0.35; every other
+database gives ≥ 0.99. Its numbers are kept as an invalid run in `results/final_r4_l4_INVALID_timebase.json`
+and are reported, not hidden:
+- S recall outside AF 0.22;
+- V recall 0.52;
+- AF false-S 0.12;
+- capture 0.89;
+- decision-ECE 0.125.
+
+**Diagnosis (label-free: beat times only, no class labels or model outputs).**
+- Each case has a constant offset of 0.2–3.4 s between the annotation times and the signal timeline,
+  with no drift within a case.
+- At the best lag the detector matches about 100 % of reference beats.
+- The offset equals the ECG track's first record time minus the `.vital` file start in every case
+  checked: 2.633 vs 2.60 s, 1.011 vs 0.965, 3.39 vs 3.375, 1.253 vs 1.24, 0.201 vs 0.245.
+- So `time_second` is measured from the start of the ECG track. The loader measured it from the file
+  start (`VitalFile.to_numpy` origin). The reference features were cut at the wrong positions, which makes
+  the first run a data-loading failure, not a model measurement.
+
+**Fix:** t_signal = time_second + (first ECG_II record time − file start). Nothing else changes.
+
+**Validity check, declared before the rebuild:** pooled detector Se ≥ 0.99 against the corrected reference
+positions (label-free). If it fails, L4 is reported as unusable and is not re-run again.
+
+**Integrity note:**
+- The model is fixed (no selection depends on L4).
+- The fix and the validity check depend only on timing metadata.
+- The corrected run is the second and final L4 run.
+- Both runs are reported.

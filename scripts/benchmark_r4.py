@@ -156,7 +156,9 @@ def build_case(case, subj):
     if TRACK not in vf.get_track_names():
         return None, {"case": case, "reason": "no ECG_II track"}, other
     x = vf.to_numpy([TRACK], 1 / FS)[:, 0].astype(np.float32)
-    t = np.asarray(t)
+    # amendment A-L4TIME: time_second counts from the first ECG_II record; to_numpy counts from the file start
+    t0_ecg = min(r["dt"] for r in vf.trks[TRACK].recs) - vf.dtstart
+    t = np.asarray(t) + t0_ecg
     if len(t) == 0:
         return None, {"case": case, "reason": "no non-noise beats"}, other
     w0 = max(0.0, t.min() - MARGIN)
@@ -170,7 +172,8 @@ def build_case(case, subj):
     np.savez_compressed(CACHE / f"{case}.npz", sig=seg, fs=FS, samples=s[keep], y=np.asarray(code)[keep],
                         af=np.asarray(af)[keep], y_raw=np.asarray(raw)[keep], badq=np.asarray(badq)[keep], subject=subj, case=case, w0=w0)
     info = {"case": case, "subject": subj, "minutes": round(len(seg) / FS / 60, 1), "beats": int(keep.sum()),
-            "excluded_nan_or_outside": int((~keep).sum()), "nan_fraction": round(float(nan.mean()), 4)}
+            "excluded_nan_or_outside": int((~keep).sum()), "nan_fraction": round(float(nan.mean()), 4),
+            "ecg_track_offset_s": round(float(t0_ecg), 3)}
     return (np.asarray(code)[keep], np.asarray(af)[keep], np.asarray(badq)[keep]), info, other
 
 
@@ -226,5 +229,24 @@ def manifest():
     print("excluded cases:", len(excluded))
 
 
+def check():
+    """A-L4TIME validity check (label-free): pooled detector Se / +P against the cached reference beat times."""
+    from rhythmcheck import data, dsp, metrics
+    n_ref = n_det = n_hit = 0
+    worst = []
+    for p in sorted(CACHE.glob("*.npz")):
+        z = np.load(p)
+        sig = dsp.preprocess(z["sig"].astype(np.float32), FS)
+        ref = np.round(z["samples"] * data.FS / FS).astype(int)
+        det = dsp.detect_beats(sig)
+        ri, _ = metrics.match_peaks(ref, det, int(0.15 * data.FS)) if len(det) and len(ref) else ([], [])
+        n_ref += len(ref); n_det += len(det); n_hit += len(ri)
+        worst.append((len(ri) / max(1, len(ref)), int(z["case"])))
+    se, ppv = n_hit / n_ref, n_hit / max(1, n_det)
+    out = {"detector_se": se, "detector_ppv": ppv, "valid": se >= 0.99, "cases_se_lt_0.9": sum(s < 0.9 for s, _ in worst)}
+    Path("benchmarks/r4_timebase_check.json").write_text(json.dumps(out, indent=1))
+    print(out)
+
+
 if __name__ == "__main__":
-    {"download": download, "manifest": manifest}[sys.argv[1]]()
+    {"download": download, "manifest": manifest, "check": check}[sys.argv[1]]()

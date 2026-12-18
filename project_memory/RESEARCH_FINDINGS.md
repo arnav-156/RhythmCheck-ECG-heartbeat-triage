@@ -1,3 +1,21 @@
+# Research Findings — round 4 (development data; L4 results in RESEARCH_REPORT_R4.md)
+
+| Finding | Evidence |
+|---|---|
+| The clean-environment LightGBM "gap" is closed: a fresh clone rebuilt from raw WFDB in a new venv (lightgbm 4.7, numpy 2.5.5) reproduces the shipped booster exactly | max \|Δp\| 0.0, argmax 1.0 on 235,603 beats |
+| A large dev AF stratum (Noise Holter DB, 16,154 N beats in AF) reproduces the external AF false-S failure (0.28 vs ltafdb 0.30); CORE's 2 AF records under-state it (0.20) | e0_B4.json |
+| p_af is an irregularity detector, not an AF oracle: AUC 0.92 but 11.6 % AF at p_af > 0.9; 34 % of S beats sit at p_af > 0.5. Hard AF gating would delete true S | e12_core_B4.json |
+| Training on AF-rich ambulatory data (NH) is the strongest AF lever found: NH AF false-S 0.28 → 0.18, NH V recall 0.69 → 0.75, but svdb S recall −0.029 | AF2 |
+| Atrial-organisation features (TQ consistency) help slightly and safely (AF false-S −0.015 NH, −0.020 CORE) | AF1 |
+| 43 % of V beats are served with a fiducial > 20 ms from the training fiducial; a canonical fiducial raises e2e V recall (LONG 0.82 → 0.86, NH 0.70 → 0.74) but costs V precision (svdb 0.78 → 0.68) | P2 |
+| Noise-induced extra detections dominate false V in noisy strips (N2: 9,553 false V vs 161 true V); per-beat noise routing removes some but costs V recall | E0, P1 |
+| Record templates from non-premature beats do not fix V misses in V-dense segments | V1 |
+| RR change-point episode features do not help sustained S | S1 |
+| Per-upload label-shift EM degenerates (collapses onto a rare class) on vector-scaled posteriors | CAL2 |
+| VitalDB Arrhythmia labels AF-conducted beats S (157,262 of 160,777 typed AF beats); AAMI/MIT-BIH call them N. Cross-dataset S metrics need label harmonisation | A-L4MAP |
+
+---
+
 # Research Findings (round 2 first)
 
 | Finding | Evidence |

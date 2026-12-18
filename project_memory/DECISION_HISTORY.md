@@ -1,5 +1,13 @@
 # Decision History (newest first; full table with timing in planning/DECISION_LOG.md)
 
+## Round 4
+- R4-1: The round-3 artifact stayed frozen. The training gap was investigated by exact clean-env reproduction (closed).
+- R4-2: L4 = VitalDB Arrhythmia (482 cases / 473 subjects), reserved and manifested before any model work. NH and ltdb are development only.
+- R4-3: A-NH: NH `A` is unreliable, so NH is removed from the score and S metrics. A-E2E: C7 is measured on NH/LONG. A-P2/V1: canonical fiducial experiment; V1 redefined.
+- R4-4: Every candidate (AF1, AF2, P1, P2, V1, S1, CAL1, CAL2) was rejected by the frozen rule. AF2 is the Pareto-best on AF/V but breaks C2 (svdb S recall −0.029). No rule was relaxed after the fact.
+- R4-5: Round-4 model = round-3 model B4 (unchanged bytes). Plateau: each track hit its stopping rule.
+- R4-6: A-L4MAP (before any L4 model run): AF = `AFIB/AFL`; S inside AF → N (AAMI); published labels reported as secondary.
+
 ## Round 2
 - R2-1: Protocol frozen first: DS2 = previously inspected holdout; INCART reserved; svdb → dev; afdb for the AF model.
 - R2-2: Selection rule frozen before results (mean stratum macro-F1; V ≥ .85, S prec ≥ .20, ECE ≤ .05; tie → high-S recall).
