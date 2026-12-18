@@ -1,4 +1,4 @@
-# Limitations & Model Card (round 3 model)
+# Limitations & Model Card (round 3 model; also the round-4 model — no round-4 candidate passed selection)
 
 > **RhythmCheck is a research demo, not a diagnostic tool.** It is not a medical device, has no
 > regulatory clearance and is not clinically validated. Do not use it to diagnose, treat, or rule out
@@ -39,6 +39,27 @@ A beat is flagged for review if:
 - **Not used for any decision:**
   - INCART: 32 patients, St Petersburg, lead II, 257 Hz.
   - MIT-BIH DS2: 22 patients.
+
+## Performance on unseen patients — round 4 benchmark (same model; VitalDB Arrhythmia, 473 surgical patients)
+- One valid run, on reference beats. A first run was invalid (loader timebase bug, disclosed in
+  `experiments/INDEPENDENT_TEST_REPORT_R4.md`).
+- Labels are harmonised to AAMI: AF-conducted beats are N.
+
+| | Round 3/4 model | Round 2 | Target |
+|---|---|---|---|
+| S recall, outside AF [95 % CI] | 47.9 % [35.9, 61.5] | 48.0 % | 75.9 % — missed |
+| S precision, outside AF | 58.1 % | 58.3 % | — |
+| V recall [95 % CI] | **91.2 %** [87.3, 95.0] | 89.9 % | 77.7 % — met |
+| V precision | 67.0 % (81.2 % on good-quality signal) | 66.5 % | — |
+| Beats in AF falsely called S | **36.6 %** | 35.9 % | ≤ 20 % — missed |
+| Review flag: caught / sent | 75.5 % / 22.8 % (S caught 61 %, V 99 %) | 75.9 % / 23.8 % | 90 % — missed |
+| Decided-class calibration error | 0.066 (in AF 0.151) | 0.059 | 0.05 — missed |
+| With the app's detector: S / V recall | 48.4 % / 80.9 % (precision 33.7 % / 31.2 %) | — | — |
+
+- **S beats in an intraoperative setting are mostly missed.**
+  - These include sinus-node dysfunction and multifocal atrial rhythms.
+  - The linear RR + morphology baseline misses them equally.
+- **AF false S calls are the largest known failure across four datasets.**
 
 ## Performance on unseen patients — round 3 (two locked benchmarks, each run once)
 Reference beats. CIs resample subjects (edb) or records (ltafdb).

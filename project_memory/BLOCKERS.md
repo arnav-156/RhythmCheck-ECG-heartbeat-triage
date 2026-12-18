@@ -1,3 +1,13 @@
+# Blockers — 2026-12-18 (round 4)
+
+| Blocker | Owner | What unblocks it |
+|---|---|---|
+| Live demo URL | Author | Unchanged from round 3 (below) |
+| AI-use disclosure wording | Author | Rewrite in your own words |
+| S detection outside MIT-BIH-like data (L4 47.9 %); AF false S (30–37 % on 4 datasets) | Research | New reserved benchmark + new hypothesis (AF2 with S-preserving constraint). No locked data left |
+
+---
+
 # Blockers — 2026-12-17 (round 3)
 
 | Blocker | Owner | What unblocks it |

@@ -1,3 +1,18 @@
+# Next Actions — 2026-12-18 (after round 4)
+
+1. **Author:** deploy (BLOCKERS.md), rewrite the AI-use disclosure.
+2. **Research (round 5, only with a new reserved benchmark):**
+   - AF2 (NH-style ambulatory AF data in training) with a constraint that preserves svdb S recall;
+     candidates are sample weighting and an S-recall-constrained threshold;
+   - a canonical fiducial that keeps V precision (e.g. align only for the classifier's context
+     features, or train on jittered fiducials);
+   - S in non-premature atrial rhythms (SND, WAP/MAT): needs P-wave or atrial-activity evidence, tested
+     on beat-labelled data;
+   - check the remaining L4 label-convention questions with the dataset authors before reusing VitalDB
+     conventions.
+
+---
+
 # Next Actions — 2026-12-17 (after round 3)
 
 1. **Author:** deploy on Streamlit Community Cloud (BLOCKERS.md), add the URL to the README, then have the deployed app tested.

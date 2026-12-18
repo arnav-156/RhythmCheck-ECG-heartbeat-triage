@@ -1,3 +1,16 @@
+# Release Status — 2026-12-18 (round 4)
+
+| Check | Result |
+|---|---|
+| Tests | 53 passed (main env) |
+| Clean serving venv (fresh clone 8fb4345, no torch) | 25 passed / 1 skipped; predictions bit-identical to dev env |
+| Clean training venv | Shipped LightGBM reproduced exactly (max \|Δp\| 0.0) |
+| Deployed artifact | Unchanged since round 3 (SHA-256 in INDEPENDENT_TEST_REPORT_R4.md) = the evaluated one |
+| Data | No L4/NH/ltdb data in git; only aggregate manifests, checksums and result JSONs |
+| Live deployment | Not done — owner task (BLOCKERS.md) |
+
+---
+
 # Release Status — 2026-12-17 (round 3)
 
 | Check | Result |

@@ -1,3 +1,20 @@
+# Current State — round 4 COMPLETE (2026-12-18)
+
+- **Model:** round-4 model = round-3 model B4 (`models/` unchanged). No round-4 candidate passed the frozen
+  rule (ledger).
+- **L4 (VitalDB Arrhythmia, 473 subjects), single valid run:**
+  - S recall outside AF 47.9 %;
+  - V recall 91.2 %;
+  - AF false-S 36.6 %;
+  - capture 75.5 %;
+  - dECE 0.066.
+  - 1 of 5 targets met. **L4 is consumed.**
+- **First L4 run:** invalid (loader timebase bug, A-L4TIME), disclosed and kept.
+- **Readiness:** scientifically incomplete; not clinically usable. Deployment and the AI-use disclosure
+  remain owner tasks.
+
+---
+
 # Current State — round 4 IN PROGRESS (2026-12-17)
 
 - The round-3 model is still deployed (`models/`, unchanged, SHA-256 in `project_memory/SESSION_HANDOFF.md`

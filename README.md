@@ -12,6 +12,26 @@ shows a calibrated confidence for each beat, raises a **needs human review** fla
 noise, flat lead, impulse spikes and irregular (AF-like) rhythm.
 
 ## Status in one paragraph
+**Round 4 (2026-12-18).**
+- **Setup.** A new benchmark was reserved before any round-4 work: VitalDB Arrhythmia, 473 surgical
+  patients, lead II, intraoperative, Korea.
+- **Experiments.** Eight controlled experiments ran on development data. None passed the frozen
+  selection rule, so **the deployed model is still the round-3 model**. Files are unchanged.
+- **Single valid run on the new benchmark:**
+  - V recall **91.2 %**, which meets the target;
+  - S recall outside AF only **47.9 %**;
+  - **36.6 %** of beats in AF are falsely called S;
+  - the review flag catches 75.5 % of abnormal beats;
+  - 1 of 5 targets met.
+- **Disclosure.** A first run was invalid because of a timebase bug in our loader. It is disclosed in
+  [experiments/INDEPENDENT_TEST_REPORT_R4.md](experiments/INDEPENDENT_TEST_REPORT_R4.md).
+- **Main findings** (in [research/RESEARCH_REPORT_R4.md](research/RESEARCH_REPORT_R4.md)):
+  - a train/serve fiducial mismatch;
+  - noise-driven false V;
+  - AF read as prematurity.
+
+The round-3 summary below still describes the deployed model's earlier benchmarks.
+
 **Round 3 (deployed model).** Two new benchmarks were reserved before any round-3 experiment. Each was
 run once after the model was frozen.
 - **European ST-T database** (79 subjects, chest and MLIII leads the model never saw):

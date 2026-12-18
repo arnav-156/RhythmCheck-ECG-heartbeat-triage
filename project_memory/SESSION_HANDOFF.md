@@ -1,3 +1,19 @@
+# Session Handoff — round 4 COMPLETE (2026-12-18)
+
+- Read first:
+  - `experiments/INDEPENDENT_TEST_REPORT_R4.md`
+  - `research/RESEARCH_REPORT_R4.md`
+  - `project_memory/PIPELINE_ERROR_ANALYSIS.md`
+  - `project_memory/ROUND4_PROTOCOL.md` (amendments A-NH, A-E2E, A-P2/V1, A-L4MAP, A-L4TIME)
+- **All benchmarks are consumed:** DS2, INCART, edb, ltafdb, L4.
+- **A round 5 needs:**
+  - a newly reserved benchmark;
+  - a new hypothesis. The best lead is AF2 (ambulatory AF training data) with an S-preserving
+    constraint, plus a fiducial that keeps V precision.
+- Push state: see the push record in RELEASE_STATUS.md.
+
+---
+
 # Session Handoff — round 4, 2026-12-18 (supersedes the 2026-12-17 note below)
 
 - All round-4 experiments are done and rejected. **Round-4 model = round-3 B4, unchanged.**

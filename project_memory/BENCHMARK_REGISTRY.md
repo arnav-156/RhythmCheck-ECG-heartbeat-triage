@@ -16,7 +16,7 @@ written on 2026-12-16 **before** any round-3 benchmark label or model output was
 | Long-Term AF DB (84 records) | ltafdb 1.0.0 | Round-3 AF locked benchmark L2 | 1 (round 3) | **locked, consumed** |
 | Noise Holter DB (258 subjects, strips) | noise-holter-database 1.0.0 | Development (round 4) | n/a | dev |
 | MIT-BIH Long-Term ECG DB (7) | ltdb 1.0.0 | Development, long-recording stratum (round 4) | n/a | dev |
-| VitalDB Arrhythmia DB (482 cases) + VitalDB lead II | vitaldb-arrhythmia 1.0.0, vitaldb 1.0.0 | **Round-4 primary locked benchmark L4** | 0 | **reserved** |
+| VitalDB Arrhythmia DB (482 cases) + VitalDB lead II | vitaldb-arrhythmia 1.0.0, vitaldb 1.0.0 | **Round-4 primary locked benchmark L4** | 2 (run 1 invalid: loader timebase bug, A-L4TIME; run 2 valid) | **locked, consumed** (2026-12-18) |
 
 ## Round-3 selection protocol (why these two)
 The candidates were checked against the facts on their PhysioNet pages (read 2026-12-16):

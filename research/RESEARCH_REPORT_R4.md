@@ -96,8 +96,21 @@ Not in the table:
 - A next round should test the two together with an S-preserving constraint: a different fiducial
   definition, and NH weighting rather than plain pooling.
 
-## 5. L4 results
-See section 6 (written after the run).
+## 5. L4 results (single valid run; details and the invalid first run in `experiments/INDEPENDENT_TEST_REPORT_R4.md`)
+| Model on L4 (473 subjects) | S recall outside AF | V recall | AF false-S | capture / review | dECE |
+|---|---|---|---|---|---|
+| Round 4 = round 3 (B4) | 47.9 % [35.9, 61.5] | **91.2 %** [87.3, 95.0] | 36.6 % | 75.5 % / 22.8 % | 0.066 |
+| Round 2 | 48.0 % | 89.9 % | 35.9 % | 75.9 % / 23.8 % | 0.059 |
+| B2r (linear) | 47.9 % | 65.1 % | 30.4 % | 82.0 % / 26.1 % | 0.078 |
+| Target | ≥ 75.9 % | ≥ 77.7 % | ≤ 20 % | ≥ 90 % | ≤ 0.05 |
+
+1 of 5 targets met (V recall).
 
 ## 6. Scientific readiness
-See the end of `experiments/INDEPENDENT_TEST_REPORT_R4.md`.
+Not ready. The project is scientifically incomplete:
+- V detection generalises across four independent datasets;
+- S detection outside MIT-BIH-like data does not;
+- in AF, 30–37 % of beats are falsely called S.
+
+Most promising next step, for a new round with a new reserved benchmark: ambulatory AF training data (AF2)
+combined with an S-preserving constraint and a canonical fiducial that does not cost V precision.
