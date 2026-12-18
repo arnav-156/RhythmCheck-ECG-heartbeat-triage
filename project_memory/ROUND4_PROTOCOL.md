@@ -229,3 +229,15 @@ positions (label-free). If it fails, L4 is reported as unusable and is not re-ru
 - The fix and the validity check depend only on timing metadata.
 - The corrected run is the second and final L4 run.
 - Both runs are reported.
+
+### A-L4TIME correction (2026-12-18, before any second model run)
+- The validity check failed after the first fix: Se 0.407, identical to before. The applied offset was
+  0 in every case, because a track-filtered `VitalFile` already sets `dtstart` to the first ECG_II
+  record.
+- The diagnosis is unchanged: the annotations count from the start of the **whole file**, and the loaded
+  signal starts at the ECG track.
+- The correct shift is t_signal = time_second − (first ECG_II record − file start), with the file start
+  read from the header (`header_only=True`). It has the opposite sign of the first fix and the same
+  magnitude.
+- The validity check and the rule are unchanged. No model was run on the failed rebuild; only the
+  label-free detector check was.

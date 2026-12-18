@@ -156,9 +156,11 @@ def build_case(case, subj):
     if TRACK not in vf.get_track_names():
         return None, {"case": case, "reason": "no ECG_II track"}, other
     x = vf.to_numpy([TRACK], 1 / FS)[:, 0].astype(np.float32)
-    # amendment A-L4TIME: time_second counts from the first ECG_II record; to_numpy counts from the file start
-    t0_ecg = min(r["dt"] for r in vf.trks[TRACK].recs) - vf.dtstart
-    t = np.asarray(t) + t0_ecg
+    # amendment A-L4TIME (corrected): time_second counts from the start of the whole .vital file. A
+    # track-filtered VitalFile sets dtstart to the first ECG_II record, so to_numpy counts from there.
+    file_start = vitaldb.VitalFile(str(ROOT_V / "vital_files" / f"{case:04d}.vital"), header_only=True).dtstart
+    t0_ecg = vf.dtstart - file_start
+    t = np.asarray(t) - t0_ecg
     if len(t) == 0:
         return None, {"case": case, "reason": "no non-noise beats"}, other
     w0 = max(0.0, t.min() - MARGIN)
