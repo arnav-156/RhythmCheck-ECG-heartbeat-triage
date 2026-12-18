@@ -10,3 +10,7 @@ results/oof_r2/
 results/oof_r3/
 results/oof_r4/
 results/oof_r5/
+results/oof_r6/
+results/r6/final_l6_records/
+results/r6/smoke/
+results/r6/*.log
