@@ -17,6 +17,9 @@ written on 2026-12-16 **before** any round-3 benchmark label or model output was
 | Noise Holter DB (258 subjects, strips) | noise-holter-database 1.0.0 | Development (round 4) | n/a | dev |
 | MIT-BIH Long-Term ECG DB (7) | ltdb 1.0.0 | Development, long-recording stratum (round 4) | n/a | dev |
 | VitalDB Arrhythmia DB (482 cases) + VitalDB lead II | vitaldb-arrhythmia 1.0.0, vitaldb 1.0.0 | **Round-4 primary locked benchmark L4** | 2 (run 1 invalid: loader timebase bug, A-L4TIME; run 2 valid) | **locked, consumed** (2026-12-18) |
+| MGH/MF Waveform DB (250 patients) | mghdb 1.0.0 | **Round-5 locked L5-B (beat-level, eligibility pending)** | 0 | **reserved** |
+| SHDB-AF (93 rhythm-annotated subjects) | shdb-af 1.0.1 | **Round-5 locked L5-AF (rhythm-level AF only)** | 0 | **reserved** |
+| MIT-BIH AF DB (afdb) | afdb 1.0.0 | Development (AF model training since round 2; round-5 AF stratum, reported only) | n/a | dev |
 
 ## Round-3 selection protocol (why these two)
 The candidates were checked against the facts on their PhysioNet pages (read 2026-12-16):
@@ -141,3 +144,15 @@ Full comparison of 9 candidates: `research/DATASET_RESERVATION_R4.md`. Protocol:
 5. No model runs on L4 until the round-4 model is committed; then one final run.
 
 **Round-4 consequences:** no VitalDB waveform of any case (annotated or not) may be used in development.
+
+
+## Round-5 reservation (2026-12-18)
+- L5-B = MGH/MF (beat-level) and L5-AF = SHDB-AF (rhythm-level, AF false-S only). See
+  `research/DATASET_RESERVATION_R5.md` and `project_memory/ROUND5_PROTOCOL.md`.
+- Procedure:
+  1. download with checksum verification, without reading annotations;
+  2. commit `benchmarks/r5_reservation.json` (records, subjects, checksums);
+  3. manifest (aggregate label counts, vocabulary, eligibility);
+  4. label-free validity gate (detector Se ≥ 0.99);
+  5. one final run after the round-5 pick is committed.
+- No VitalDB, MGH/MF or SHDB-AF waveform may be used in development.

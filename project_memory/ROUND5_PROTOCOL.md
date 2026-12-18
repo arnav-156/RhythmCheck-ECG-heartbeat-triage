@@ -1,0 +1,116 @@
+# Round 5 Protocol — frozen 2026-12-18, before any round-5 experiment
+
+## Data roles
+| Role | Data | Use |
+|---|---|---|
+| Development, score | CORE = MIT-BIH DS1 (22) + svdb (78), GroupKFold(5, shuffle), seeds 0–2 (round-2/3/4 folds) | all CV metrics |
+| Development, external strata | NH (Noise Holter DB, Clean+N1, `A` excluded per A-NH), LONG (ltdb, 7 records), AFDB (afdb, 23 records with AFIB intervals; beats from `.qrs`; reported only, because the AF model was fit on afdb) | AF false-S, V, e2e, noise |
+| Consumed, never used | DS2, INCART, edb, ltafdb, VitalDB Arrhythmia (L4) | — |
+| **Locked L5-B** | MGH/MF Waveform DB 1.0.0, all records with `.ari` | final run only |
+| **Locked L5-AF** | SHDB-AF 1.0.1, all records with `.atr` (rhythm-annotated) | final run only |
+
+## L5 definition (fixed now)
+- **Reservation:** `benchmarks/r5_reservation.json` (records, subjects, checksums), committed before
+  any label is read.
+- **L5-B labels:** pre-registered WFDB → AAMI mapping, identical to all training data: N,L,R,e,j → N;
+  A,a,J,S → S; V,E → V; F → F; /,f,Q → Q. Other symbols are excluded and counted.
+  - The label vocabulary may be audited once, after reservation and before any model run.
+  - If a non-standard convention is found (round-4 A-L4MAP precedent), a logged amendment may fix the
+    mapping, using label semantics only, never model output.
+- **L5-B lead:** the app rule (MLII, else II, else channel 0), with MGH names normalised.
+  **Unit:** one record = one upload = one subject.
+- **L5-B eligibility:**
+  - S ≥ 500 beats from ≥ 15 subjects;
+  - V ≥ 1000 beats from ≥ 20 subjects.
+  - An ineligible class is reported as "not measurable". It is never replaced by another dataset.
+- **L5-AF:**
+  - beats = `.qrs` R peaks;
+  - rhythm = last "(XXX" mark in `.atr`;
+  - AF = (AFIB or (AFL;
+  - first channel (CC5).
+  - Metrics: **AF false-S** = fraction of beats in AF intervals called S (AAMI: AF-conducted beats are
+    N); V-call rate in AF (descriptive); p_af beat-level AUC for AF vs non-AF; recording-level AF
+    detection (p_af > 0.7 in > 50 % of beats vs any AF interval).
+  - Eligibility: AF in ≥ 20 subjects with ≥ 100 beats.
+- **Validity gate (round-4 lesson), label-free, before any model run:** app-detector Se ≥ 0.99 against
+  the reference beat times on each component.
+  - On failure: diagnose with timing and metadata only, log an amendment, re-check.
+  - If still failing: that component is reported as unusable.
+- **Subject bootstrap:** 2000 resamples for the CIs.
+
+## Baseline B4 = round-3 deployed model (unchanged in round 4)
+Development values (`results/cv_r4.json` B4_lgbm; `results/e0_B4.json`):
+- score 0.7632;
+- S recall/ppv: DS1 0.647/0.359, svdb 0.684/0.514;
+- V recall/ppv: DS1 0.929/0.672, svdb 0.887/0.776;
+- high-S S recall 0.348;
+- CORE AF false-S 0.198, NH AF false-S 0.283;
+- NH V recall ref/e2e 0.693/0.703, LONG V recall ref/e2e 0.888/0.820;
+- F within-208 0.908;
+- decision-ECE 0.007, NH 0.059;
+- patients with V recall < 0.5: 6.
+
+## Pre-registered experiments (one change each; hypotheses fixed now)
+| ID | Failure mechanism (from round 4) | Hypothesis | Change | Primary evidence and acceptance |
+|---|---|---|---|---|
+| A0 (analysis) | AF2 cost svdb S recall (−0.029) | NH strips not in AF contain premature, normal-QRS beats labelled N (unannotated or mislabelled atrial ectopy; `A` unreliable). Training on them teaches "premature + normal QRS = N" | none; compare prematurity × template-similarity of NH-N beats in AF vs non-AF strips, and the S beats AF2 flipped to N | Analysis. It decides whether AF3 is justified |
+| AF3 | AF read as prematurity | Beats from **AF strips only** teach "irregular-in-AF = N" without teaching "isolated premature = N" | AF2 with NH training beats restricted to "A. Fib." strips (N and V, Clean+N1); NH subject-grouped CV as AF2 | Rule 2, and ≥ 50 % of AF2's NH AF false-S reduction kept with C2 met |
+| AF3b (follow-up, only if AF3 fails C2 alone) | same | Too many NH beats crowd out CORE S | AF3 with NH sample weight scaled so total NH weight = 25 % of CORE N weight | Rule 2 |
+| P3 | Train/serve fiducial mismatch | Training on the **detector's own fiducial** (train where you serve) removes the mismatch without the envelope-maximum definition that cost P2 its V precision | CORE reference beats matched by `dsp.detect_beats` (≤ 150 ms) take the detector position for window, features and context. Unmatched reference beats keep the refined position. LightGBM + C2-architecture CNN retrained | **Rule 7** (new, pipeline-fiducial): mean e2e V recall over NH Clean+N1 and LONG ≥ B + 0.02 with e2e V ppv ≥ B − 0.02 on both |
+| N3 | Noise extras called V | The classifier has never seen noise detections; Q is tiny in CORE | Add NH N1/N2 **unmatched detections** (extras) as class Q training examples, NH subject-grouped CV | **Rule 5**: e2e V ppv (NH Clean+N1+N2 pooled) ≥ B + 0.02 with C7 met (e2e V recall ≥ B − 0.02); capture ≥ 0.90 |
+| S2 | Non-premature S invisible | An ectopic atrial focus changes P morphology against the record's **dominant sinus P template**; gated by atrial organisation so AF (no organised P) does not trigger it | Block PDEV: P-region (−250…−60 ms) correlation and residual vs the template of beats with pre_local in [0.95, 1.05], plus ATR block | Rule 4 (high-S S recall +0.05) or rule 1 |
+| C | Combination | Only if ≥ 2 single changes are accepted | union of accepted changes | must be accepted against B and against each accepted parent |
+
+Each candidate gets its own display calibration: vector scaling refit on its own OOF, so decisions are
+unchanged by calibration.
+
+## Frozen selection rule (round 5)
+**Constraints** (vs B; mean over seeds; all must hold):
+- **C1:** V recall ≥ B − 0.01 on DS1, svdb, LONG (ref); V ppv ≥ B − 0.03 on DS1, svdb.
+- **C2:** S recall and S ppv ≥ B − 0.02 on DS1 and svdb.
+- **C3:** F recall pooled ≥ B − 0.02; within-208 F ≥ 0.85.
+- **C4:** decision-ECE ≤ 0.03 overall and ≤ 0.05 on DS1 and svdb; class-wise ECE ≤ B + 0.01.
+- **C5:** NH AF false-S ≤ B + 0.01; CORE AF false-S ≤ B + 0.02.
+- **C6:** NumPy-only serving; 30-min record ≤ 10 s; 24-h peak RAM ≤ 2 GB.
+- **C7:** end-to-end (NH Clean+N1, LONG): S ppv and V recall ≥ B − 0.02; detector unchanged.
+- **C8:** dev patients (≥ 10 V) with V recall < 0.5 ≤ B + 1.
+
+**Score:** mean macro-F1(N,S,V) of DS1 and svdb.
+
+**A candidate is accepted** if it meets all constraints and any of:
+1. score ≥ B + 0.005 and better in every seed;
+2. NH AF false-S ≤ B − 0.03 with score ≥ B − 0.005;
+3. mean V recall (DS1, svdb, LONG) ≥ B + 0.02 with score ≥ B − 0.005;
+4. high-S S recall ≥ B + 0.05 with score ≥ B − 0.005;
+5. e2e V ppv (NH all strata) ≥ B + 0.02 with capture ≥ 0.90 and workload ≤ B + 0.03;
+6. calibration-only: decision- or class-wise ECE −0.003 overall and on NH AF;
+7. fiducial: mean e2e V recall (NH Clean+N1, LONG) ≥ B + 0.02, e2e V ppv ≥ B − 0.02 on both, score
+   ≥ B − 0.005.
+
+**Final pick:**
+- the accepted candidate with the most acceptance options met;
+- ties in order: lower NH AF false-S, higher e2e V recall, higher score, lower serving cost.
+- If nothing is accepted, **the round-3 model stays**.
+- A Pareto table is reported for every candidate.
+
+**Stopping:**
+- two consecutive rejections per track, at most one follow-up per track;
+- the round ends when every planned experiment has run or been ruled out by A0 evidence.
+
+## Final run (once)
+Run after the pick is committed and the validity gate has passed. Models: pick (if new), round 3,
+round 2, B2r, B0.
+
+**Pre-declared L5 targets:**
+- L5-B S recall ≥ 75.9 % (if eligible);
+- V recall ≥ 77.7 %;
+- review capture ≥ 90 %;
+- decision-ECE ≤ 0.05;
+- L5-AF AF false-S ≤ 0.20.
+
+Everything is reported as produced. L5 is consumed afterwards.
+
+## Reproducibility
+- Seeds 0–2.
+- `results/cv_r5.json`; OOF arrays in `results/oof_r5/` (git-ignored).
+- Scripts: `scripts/experiments_r5.py`, `scripts/benchmark_r5.py`, `scripts/final_eval_r5.py`.
