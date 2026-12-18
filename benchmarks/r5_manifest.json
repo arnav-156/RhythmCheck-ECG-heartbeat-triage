@@ -1,0 +1,66 @@
+{
+ "label_mapping": "pre-registered WFDB->AAMI (N,L,R,e,j->N; A,a,J,S->S; V,E->V; F->F; /,f,Q->Q); others excluded and counted",
+ "mghdb": {
+  "beats": 1526623,
+  "symbol_vocabulary": {
+   "N": 1395372,
+   "\"": 3817,
+   "S": 12014,
+   "NaN": 1946,
+   "p": 1032,
+   "=": 763,
+   "V": 20316,
+   "J": 7502,
+   "F": 788,
+   "D": 421,
+   "~": 123,
+   "/": 89794,
+   "+": 15,
+   "e": 31,
+   "Q": 567,
+   "n": 5,
+   "x": 7482,
+   "f": 1,
+   "a": 238,
+   "?": 17,
+   "r": 28,
+   ")": 1,
+   "s": 1
+  },
+  "class_beats": {
+   "N": 1395403,
+   "S": 19754,
+   "V": 20316,
+   "F": 788,
+   "Q": 90362
+  },
+  "class_subjects": {
+   "N": 237,
+   "S": 158,
+   "V": 180,
+   "F": 65,
+   "Q": 67
+  },
+  "eligibility": {
+   "S": true,
+   "V": true
+  }
+ },
+ "shdb": {
+  "beats": 10349733,
+  "rhythm_vocabulary": {
+   "AFIB": 794,
+   "N": 910,
+   "AFL": 45,
+   "NOD": 8,
+   "AB": 3,
+   "AT": 57,
+   "PAT": 1
+  },
+  "af_beats": 2649464,
+  "af_subjects_ge100": 70,
+  "eligibility": {
+   "AF": true
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "mghdb": {
+  "detector_se": 0.9775759961693228,
+  "detector_ppv": 0.9072847722380185,
+  "records_se_lt_0.9": 18,
+  "valid": false
+ },
+ "shdb": {
+  "detector_se": 0.9991650026140771,
+  "detector_ppv": 0.9952183552027298,
+  "records_se_lt_0.9": 0,
+  "valid": true
+ }
+}

@@ -121,6 +121,26 @@ def lead_index(sig_name):
     return 0
 
 
+def _readable(root, r):
+    """A-L5LEN: some MGH/MF headers give signal length 0. The length is inferred from the format-212 file
+    size (1.5 bytes per sample per channel); header + .dat are copied with the corrected length into
+    data/cache/l5/hdrfix/ and read by wfdb's own decoder. Format handling only; annotations untouched."""
+    import shutil
+    import wfdb
+    hdr = wfdb.rdheader(str(root / r))
+    if hdr.sig_len:
+        return root / r
+    fix = CACHE / "hdrfix"
+    fix.mkdir(parents=True, exist_ok=True)
+    n = int((root / hdr.file_name[0]).stat().st_size // (1.5 * hdr.n_sig))
+    lines = (root / f"{r}.hea").read_text().splitlines()
+    f = lines[0].split()
+    f[3] = str(n)  # record line: name n_sig fs sig_len [time date]
+    (fix / f"{r}.hea").write_text("\n".join([" ".join(f)] + lines[1:]) + "\n")
+    shutil.copy2(root / hdr.file_name[0], fix / hdr.file_name[0])
+    return fix / r
+
+
 def manifest():
     import wfdb
     res = json.loads(Path("benchmarks/r5_reservation.json").read_text())
@@ -130,7 +150,7 @@ def manifest():
         cdir.mkdir(parents=True, exist_ok=True)
         vocab, rh_vocab, cls_beats, cls_subj, af_beats, af_subj, n_beats = Counter(), Counter(), np.zeros(5, int), {}, 0, Counter(), 0
         for r in res[db]["records"]:
-            rec = wfdb.rdrecord(str(root / r))
+            rec = wfdb.rdrecord(str(_readable(root, r)))
             ch = lead_index(rec.sig_name)
             subj = res[db]["subjects"][r]
             if db == "mghdb":
@@ -184,7 +204,7 @@ def check():
         for p in sorted((CACHE / db).glob("*.npz")):
             z = np.load(p)
             fs = float(z["fs"])
-            sig = dsp.preprocess(z["sig"], fs)
+            sig = dsp.preprocess(np.nan_to_num(z["sig"].astype(np.float32)), fs)  # as final_eval_r5
             ref = np.clip(np.round(z["samples"] * data.FS / fs).astype(int), 0, len(sig) - 1)
             det = dsp.detect_beats(sig)
             ri, _ = metrics.match_peaks(ref, det, int(0.15 * data.FS)) if len(det) and len(ref) else ([], [])

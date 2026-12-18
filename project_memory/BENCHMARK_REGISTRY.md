@@ -17,8 +17,8 @@ written on 2026-12-16 **before** any round-3 benchmark label or model output was
 | Noise Holter DB (258 subjects, strips) | noise-holter-database 1.0.0 | Development (round 4) | n/a | dev |
 | MIT-BIH Long-Term ECG DB (7) | ltdb 1.0.0 | Development, long-recording stratum (round 4) | n/a | dev |
 | VitalDB Arrhythmia DB (482 cases) + VitalDB lead II | vitaldb-arrhythmia 1.0.0, vitaldb 1.0.0 | **Round-4 primary locked benchmark L4** | 2 (run 1 invalid: loader timebase bug, A-L4TIME; run 2 valid) | **locked, consumed** (2026-12-18) |
-| MGH/MF Waveform DB (250 patients) | mghdb 1.0.0 | **Round-5 locked L5-B (beat-level, eligibility pending)** | 0 | **reserved** |
-| SHDB-AF (93 rhythm-annotated subjects) | shdb-af 1.0.1 | **Round-5 locked L5-AF (rhythm-level AF only)** | 0 | **reserved** |
+| MGH/MF Waveform DB (250 patients) | mghdb 1.0.0 | **Round-5 locked L5-B (beat-level; S and V eligible: S 19 754 beats / 158 subjects, V 20 316 / 180)** | 0 | **reserved** |
+| SHDB-AF (93 rhythm-annotated subjects) | shdb-af 1.0.1 | **Round-5 locked L5-AF (rhythm-level AF only; 2.65 M AF beats, 70 subjects)** | 0 | **reserved** |
 | MIT-BIH AF DB (afdb) | afdb 1.0.0 | Development (AF model training since round 2; round-5 AF stratum, reported only) | n/a | dev |
 
 ## Round-3 selection protocol (why these two)

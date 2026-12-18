@@ -123,3 +123,40 @@ Everything is reported as produced. L5 is consumed afterwards.
   - AF3b is run exactly as frozen and reported as testing "more NH weight".
   - No corrected down-weighted variant is run: it would be a post-hoc choice made after seeing AF3, and
     a second follow-up in the AF track.
+- **A-L5LEN (2026-12-18, after the decision commit 5b28f2a, before any model run on L5): format only.**
+  - The headers of mgh061 and mgh127 give signal length 0, and wfdb refuses to read them.
+  - The length is inferred from the format-212 file size (1.5 bytes per sample per channel; 1 622 160 and
+    1 240 487 samples). Header and .dat are copied with the corrected length to `data/cache/l5/hdrfix/`.
+  - No label and no model output was involved.
+- **Vocabulary audit (the pre-registered one-time audit, 2026-12-18): no label amendment.**
+  - **MGH/MF:** standard WFDB symbols. PhysioNet documents the `.ari` codes as standard and warns of "a
+    small number of errors".
+    - Class counts: N 1 395 403, S 19 754 (158 subjects), V 20 316 (180), F 788, Q 90 362 (mostly `/`
+      paced).
+    - Excluded non-beat marks: `x` 7 482, `"` 3 817, `NaN` 1 946, `p` 1 032, `=` 763, `D` 421, `~` 123,
+      `?` 17, `r` 28, `+` 15, `)` 1, `s` 1. Also `n` 5 (not in the frozen map; left excluded).
+    - Both S and V are eligible.
+    - MGH has no rhythm intervals (15 `+` marks), so beats cannot be split by AF on L5-B. Its S is scored
+      on every beat.
+  - **SHDB-AF:**
+    - Rhythm vocabulary: AFIB 794, N 910, AFL 45, AT 57, NOD 8, AB 3, PAT 1 intervals.
+    - 10 349 733 R peaks, of which 2 649 464 are in AF/AFL. 70 subjects have ≥ 100 AF beats.
+    - AF is eligible.
+- **Validity gate result (2026-12-18, label-free, before any model run on L5):**
+  - **SHDB-AF passes:** detector Se 0.9992, +P 0.995, no record below 0.9.
+  - **MGH/MF fails:** Se 0.978 < 0.99, +P 0.907, 18 records below 0.9.
+- **Diagnosis** (timing and metadata only):
+  - There is no global timebase or loader error: 232 records align.
+  - Misses concentrate in 18 records with record-specific offsets of both signs:
+    - mgh055: a tight −156 ms offset with equal beat counts, i.e. per-record annotation alignment or a
+      consistent other-wave lock;
+    - mgh243: bimodal ±300 ms with 22 % extra detections (T-wave triggering);
+    - mgh026: diffuse.
+  - Annotations beyond the signal end and flat/NaN segments explain 862 of 34 233 misses.
+  - mgh230 and mgh235 have no ECG channel and no reference beats.
+- **No amendment is justified.** Re-aligning annotations to the app detector would be circular and
+  would flatter the model, and the threshold is not relaxed after seeing the result.
+- **Per the frozen rule, L5-B (MGH/MF) is reported as unusable and is not run.** The final run uses
+  L5-AF only.
+- **Consequence:** round 5 has no new external beat-level (S/V) measurement. The L5-B targets (S and V
+  recall, capture, decision-ECE) are "not measured", not "met" or "missed".
