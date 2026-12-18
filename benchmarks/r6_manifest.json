@@ -1,0 +1,78 @@
+{
+ "label_mapping": "pre-registered WFDB->AAMI (N,L,R,e,j->N; A,a,J,S->S; V,E->V; F->F; /,f,Q->Q); non-beat codes excluded and counted",
+ "icentia": {
+  "beats": 4102589,
+  "symbol_vocabulary": {
+   "N": 3019196,
+   "+": 49885,
+   "Q": 1030536,
+   "V": 25062,
+   "S": 27795
+  },
+  "rhythm_vocabulary": {
+   "N": 23094,
+   "AFIB": 1300,
+   "AFL": 543,
+   "N)": 10,
+   "AFIB)": 1
+  },
+  "class_beats": {
+   "N": 3019196,
+   "S": 27795,
+   "V": 25062,
+   "F": 0,
+   "Q": 1030536
+  },
+  "class_subjects": {
+   "N": 767,
+   "S": 430,
+   "V": 300,
+   "Q": 785
+  },
+  "af_beats": 276795,
+  "af_subjects_ge100": 50,
+  "eligibility": {
+   "S": true,
+   "V": true,
+   "AF": true
+  }
+ },
+ "cpsc": {
+  "beats": 2122694,
+  "symbol_vocabulary": {
+   "N": 2029274,
+   "V": 47231,
+   "+": 2304,
+   "?": 125,
+   "A": 41271,
+   "F": 195,
+   "a": 3916,
+   "E": 807
+  },
+  "rhythm_vocabulary": {
+   "AFIB": 968,
+   "N": 1152,
+   "AFL": 184
+  },
+  "class_beats": {
+   "N": 2029274,
+   "S": 45187,
+   "V": 48038,
+   "F": 195,
+   "Q": 0
+  },
+  "class_subjects": {
+   "N": 105,
+   "S": 69,
+   "V": 81,
+   "F": 5
+  },
+  "af_beats": 768764,
+  "af_subjects_ge100": 53,
+  "eligibility": {
+   "S": true,
+   "V": true,
+   "AF": true
+  }
+ }
+}

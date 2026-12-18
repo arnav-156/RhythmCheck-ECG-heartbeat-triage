@@ -95,4 +95,18 @@ Matching tolerance 150 ms, app preprocessing + detector at 360 Hz.
   rerun, and this is disclosed. A completed run is never repeated.
 
 ## Amendments
-None yet.
+None. Two notes were recorded at the manifest step, 2026-12-18. Each is based on annotation structure only;
+no model output on L6 had been seen, and **no rule changed**.
+- **N1 (Icentia rhythm end marks).**
+  - Icentia closes rhythm intervals with a `)` aux mark. The frozen rule ("last `(XXX` mark before each
+    beat") ignores close marks.
+  - Beats after a close mark are almost all Q: 779 269 non-AF-rule and 62 358 AF-rule Q beats, which are
+    excluded from the evaluation population.
+  - Under the frozen rule, 1 744 of the 211 379 N-labelled AF beats (0.8 %) lie after a close mark, plus
+    55 V beats. They stay AF as frozen; the expected effect on AF false-S is negligible.
+- **N2 (CPSC 2021 beat labels).**
+  - The CPSC 2021 annotations carry beat classes (A 41 271, a 3 916, V 47 231, E 807, F 195; `+` and `?`
+    are non-beat or unknown and excluded).
+  - The final-evaluation script computes the beat-level metrics on CPSC too. They are reported as
+    **supplementary, descriptive results**.
+  - The pre-declared beat-level targets remain those of L6-B (Icentia). CPSC's only target is AF false-S.
