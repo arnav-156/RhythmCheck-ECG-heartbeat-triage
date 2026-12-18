@@ -110,3 +110,10 @@ no model output on L6 had been seen, and **no rule changed**.
   - The final-evaluation script computes the beat-level metrics on CPSC too. They are reported as
     **supplementary, descriptive results**.
   - The pre-declared beat-level targets remain those of L6-B (Icentia). CPSC's only target is AF false-S.
+
+## Final run record (2026-12-19)
+- Pick committed first: no candidate accepted, S2 stays (59a46fb). Script: 48abcdc (adds crash resume and
+  atomic per-record writes; smoke re-run on development records unchanged).
+- Icentia (800 records) and CPSC (1425 records) each run once, without crash or rerun; all per-record outputs
+  saved before metrics. Results: `results/r6/final_l6.json`. **L6 is consumed.**
+- Post-hoc, descriptive only: false-V/h split by source (`results/r6/final_l6_falseV_breakdown_posthoc.json`).

@@ -19,6 +19,8 @@ written on 2026-12-16 **before** any round-3 benchmark label or model output was
 | VitalDB Arrhythmia DB (482 cases) + VitalDB lead II | vitaldb-arrhythmia 1.0.0, vitaldb 1.0.0 | **Round-4 primary locked benchmark L4** | 2 (run 1 invalid: loader timebase bug, A-L4TIME; run 2 valid) | **locked, consumed** (2026-12-18) |
 | MGH/MF Waveform DB (250 patients) | mghdb 1.0.0 | **Round-5 locked L5-B (beat-level; S and V eligible: S 19 754 beats / 158 subjects, V 20 316 / 180)** | 0 (failed the label-free validity gate: detector Se 0.978) | **unusable, not run** (reserved, never evaluated) |
 | SHDB-AF (93 rhythm-annotated subjects) | shdb-af 1.0.1 | **Round-5 locked L5-AF (rhythm-level AF only; 2.65 M AF beats, 70 subjects)** | 1 (round 5, final run) | **locked, consumed** (2026-12-18) |
+| Icentia11k (800 segments / 800 subjects, sha256-locked sample) | icentia11k 1.0 | **Round-6 locked L6-B (beat-level; S, V, AF eligible)** | 1 (round 6, final run) | **locked, consumed** (2026-12-19) |
+| CPSC 2021 (1425 records / 105 subjects) | cpsc2021 1.0.0 | **Round-6 locked L6-AF (AF false-S target; beat labels supplementary, note N2)** | 1 (round 6, final run) | **locked, consumed** (2026-12-19) |
 | MIT-BIH AF DB (afdb) | afdb 1.0.0 | Development (AF model training since round 2; round-5 AF stratum, reported only) | n/a | dev |
 
 ## Round-3 selection protocol (why these two)
