@@ -339,7 +339,10 @@ def episode_features(rr_pre, k=8, jump=np.log(1.15)):
 PDEV_NAMES = ["pdev_corr", "pdev_resid"]
 
 
-def pdev_features(wave, pre_local):
+def pdev_features(wave, pre_local, rr_pre=None, ref="regular"):
+    """ref="regular" (S2, deployed): template from beats with pre_local in [0.95, 1.05].
+    ref="slow" (round-6 B6): only the slowest quarter (by rr_pre) of those regular beats, so a sustained
+    ectopic atrial run, which is locally regular but faster than sinus, cannot build the reference."""
     n = len(wave)
     if n == 0:
         return np.zeros((0, len(PDEV_NAMES)), np.float32)
@@ -348,9 +351,45 @@ def pdev_features(wave, pre_local):
     coef = np.polyfit(x, seg.T, 1)                       # per-beat linear detrend
     seg = seg - (coef[0][:, None] * x + coef[1][:, None])
     reg = (pre_local >= 0.95) & (pre_local <= 1.05)
+    if ref == "slow" and reg.sum() >= 5:
+        slow = reg & (rr_pre >= np.quantile(rr_pre[reg], 0.75))
+        reg = slow if slow.sum() >= 5 else reg
     tmpl = np.median(seg[reg] if reg.sum() >= 5 else seg, axis=0)
     a = seg - seg.mean(1, keepdims=True)
     b = tmpl - tmpl.mean()
     corr = (a @ b) / (np.linalg.norm(a, axis=1) * np.linalg.norm(b) + 1e-8)
     resid = np.linalg.norm(seg - tmpl, axis=1) / (np.linalg.norm(tmpl) + 1e-6)
     return np.nan_to_num(np.column_stack([corr, resid])).astype(np.float32)
+
+
+# Round 6 (experiment A6): prematurity judged against the LOCAL RR dispersion, with ectopy filtering in the
+# spirit of Petrenas et al. 2015 (8-beat window, ectopic-beat filtering). In AF a short RR is typical of its
+# neighbourhood and the irregularity survives removal of short-long couplets; around an isolated PAC the
+# neighbourhood is regular once the couplet is removed.
+LDP_NAMES = ["ldp_z", "ldp_irr_filt", "ldp_couplets"]
+
+
+def ldp_features(rr_pre, k=8):
+    """One segment's rr_pre (beat order) -> [n, len(LDP_NAMES)]."""
+    rr = np.asarray(rr_pre, np.float64)
+    n = len(rr)
+    if n < 2 * k + 2:
+        return np.zeros((n, len(LDP_NAMES)), np.float32)
+    win = np.lib.stride_tricks.sliding_window_view
+    pad = np.pad(rr, k + 1, mode="edge")
+    nb = win(pad, 2 * k + 3)[:n]                   # beats i-k-1 .. i+k+1; centre index k+1
+    keep = np.ones(2 * k + 3, bool); keep[[k + 1, k + 2]] = False   # drop beat i and its follower
+    neigh = nb[:, keep]
+    med = np.median(neigh, 1)
+    mad = np.median(np.abs(neigh - med[:, None]), 1) + 0.02 * med
+    z = (med - rr) / mad
+    short = rr < 0.9 * np.median(win(pad, 2 * k + 3)[:n], 1)
+    couplet = short & (np.roll(rr, -1) > rr * 1.15)
+    couplet[-1] = False
+    bad = couplet | np.roll(couplet, 1)            # the short interval and its compensatory follower
+    d = np.abs(np.diff(rr, prepend=rr[0])) / np.maximum(rr, 1e-3)
+    d_ok = np.where(bad | np.roll(bad, 1), np.nan, d)
+    pd_ = np.pad(d_ok, k, mode="edge")
+    irr = np.nanmedian(np.where(np.isnan(win(pd_, 2 * k + 1)), np.nan, win(pd_, 2 * k + 1))[:n], 1)
+    cp = np.convolve(couplet.astype(float), np.ones(2 * k + 1) / (2 * k + 1), mode="same")
+    return np.nan_to_num(np.column_stack([np.clip(z, -20, 20), irr, cp])).astype(np.float32)
