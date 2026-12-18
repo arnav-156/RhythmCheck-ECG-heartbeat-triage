@@ -37,6 +37,9 @@ def _one(job):
     import wfdb
     z = np.load(ann_path, allow_pickle=False)
     rec = str(z["record"])
+    dst = Path(out_dir) / (rec.replace("/", "__") + ".npz")
+    if dst.exists():  # resume after a crash: predictions are deterministic and no metric has been computed yet
+        return rec
     r = wfdb.rdrecord(str(Path(sig_root) / rec))
     fs = float(r.fs)
     raw = r.p_signal[:, lead_index(r.sig_name)].astype(np.float64)
@@ -65,7 +68,9 @@ def _one(job):
         um = np.ones(len(det), bool); um[di] = False
         extra = np.bincount(pr2[um], minlength=5)
     o.update({"e2e": e2e, "e2e_extra": extra, "n_ref": len(s360), "n_det": len(det), "n_match": len(ri)})
-    np.savez_compressed(Path(out_dir) / (rec.replace("/", "__") + ".npz"), **o)
+    tmp = dst.with_suffix(".part.npz")
+    np.savez_compressed(tmp, **o)
+    tmp.replace(dst)  # atomic: a crash never leaves a truncated record file that resume would trust
     return rec
 
 
@@ -73,6 +78,8 @@ def _one(job):
 def load_records(out_dir):
     res = []
     for p in sorted(Path(out_dir).glob("*.npz")):
+        if p.name.endswith(".part.npz"):
+            continue
         z = np.load(p)
         res.append({k: (z[k].item() if z[k].ndim == 0 else z[k]) for k in z.files})
     return res
