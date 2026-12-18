@@ -15,5 +15,10 @@ Harness: `scripts/experiments_r6.py`. Results: `results/r6/cv_r6.json`. Rule out
 | 5 | D6_union | E | training on rows at the app detector's positions closes the fiducial gap | + CORE rows at detector positions | 0–2 | score 0.7645 (−0.0042); fails C1 (DS1 V recall −0.011, LONG-ref −0.012); LONG e2e false V 63.1/h (+9.8); NH e2e V recall −0.006 | **rejected** (constraint C1) |
 | 6 | selection | n/a | frozen rule (plan §5) | none | n/a | 0 of 4 accepted; no combination run (needs ≥ 2); A6 ablations not run (only if A6 accepted) | **S2 stays deployed** |
 
-Observation (not a decision input): NH e2e S precision is 0.000 for S2 and every candidate. Every S call on the
-NH strips is false, so C7's S part is trivially met there; this is a known S2 weakness, carried to the review.
+Observation (not a decision input), corrected the same day: NH e2e S precision is 0.000 for S2 and every
+candidate because NH S (`A`) labels are excluded as unreliable (A-NH, rounds 4-6 protocol), so no NH S call
+can count as a true positive. It is NOT evidence that every S call there is false (the first wording of this
+note said so, wrongly). C7's NH-S part is therefore vacuous and S precision is effectively checked on LONG
+only. No decision changes: no candidate was accepted, and a vacuous check can only have passed a candidate.
+
+| 7 | Track E attribution (`scripts/e2e_r6.py`) | E | where do e2e errors come from (S2 seed-0 full-CORE booster) | none | 0 | LONG V (64 095 refs): detector misses 715, fiducial loss 3 747, classifier loss 6 417, fiducial gain 541; false V: 1 737 extra detections, 3 720 fiducial, 2 180 classifier. NH false V calls are dominated by the noisy strata (N2: 9 400 extra-detection + 21 960 classifier false V vs 130 correct V). NH S rows use the excluded labels: descriptive only | diagnostic; feeds the critical review |
