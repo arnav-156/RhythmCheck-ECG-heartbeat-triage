@@ -6,9 +6,9 @@
   "auc_pre_local": 0.8069,
   "auc_pre_q75": 0.7421,
   "auc_rr_irreg": 0.643,
-  "auc_ldp_z": 0.8508,
-  "auc_ldp_irr_filt": 0.792,
-  "auc_ldp_couplets": 0.5143
+  "auc_ldp_z": 0.8479,
+  "auc_ldp_irr_filt": 0.8126,
+  "auc_ldp_couplets": 0.5052
  },
  "D-B": {
   "highS_records": [

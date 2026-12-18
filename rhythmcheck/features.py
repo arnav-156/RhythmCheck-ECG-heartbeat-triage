@@ -373,7 +373,8 @@ def ldp_features(rr_pre, k=8):
     """One segment's rr_pre (beat order) -> [n, len(LDP_NAMES)]."""
     rr = np.asarray(rr_pre, np.float64)
     n = len(rr)
-    if n < 2 * k + 2:
+    k = min(k, (n - 3) // 2)  # short segments: the neighbourhood shrinks to what the segment holds
+    if k < 2:
         return np.zeros((n, len(LDP_NAMES)), np.float32)
     win = np.lib.stride_tricks.sliding_window_view
     pad = np.pad(rr, k + 1, mode="edge")
