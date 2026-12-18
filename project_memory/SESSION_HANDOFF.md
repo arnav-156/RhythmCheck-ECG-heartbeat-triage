@@ -1,3 +1,21 @@
+# Session Handoff — round 4, 2026-12-18 (supersedes the 2026-12-17 note below)
+
+- All round-4 experiments are done and rejected. **Round-4 model = round-3 B4, unchanged.**
+  Commits: 8fb4345, b15c71f, e87a0dd.
+- L4 status:
+  - the first run is INVALID (timebase loader bug, amendment A-L4TIME), kept in
+    `results/final_r4_l4_INVALID_timebase.json`;
+  - the first fix had a sign/origin error (validity check failed, no model run);
+  - the corrected loader is being rebuilt.
+- Next:
+  1. `python -m scripts.benchmark_r4 check` must give detector Se ≥ 0.99.
+  2. Then run the **second and final** L4 run: `python -m scripts.final_eval_r4 l4`.
+  3. If the check fails, report L4 unusable and do NOT run again.
+- Then: reports (research/RESEARCH_REPORT_R4.md is drafted; still needed:
+  experiments/INDEPENDENT_TEST_REPORT_R4.md, README, MODEL_CARD, memory), commit, verify remote, push.
+
+---
+
 # Session Handoff — round 4 IN PROGRESS (2026-12-17)
 
 Read first: `ROUND4_PROTOCOL.md` (frozen rule + amendments A-NH, A-E2E, A-P2/V1), `PIPELINE_ERROR_ANALYSIS.md`,

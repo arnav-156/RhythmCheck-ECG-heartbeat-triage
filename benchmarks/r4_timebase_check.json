@@ -1,6 +1,6 @@
 {
- "detector_se": 0.4071093449985808,
- "detector_ppv": 0.35480819855596624,
- "valid": false,
- "cases_se_lt_0.9": 452
+ "detector_se": 0.9928680057432361,
+ "detector_ppv": 0.8655995363447986,
+ "valid": true,
+ "cases_se_lt_0.9": 7
 }

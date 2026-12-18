@@ -28,11 +28,11 @@
  "subjects": 473,
  "cases_excluded": [],
  "class_beats": {
-  "N": 596678,
+  "N": 596715,
   "S": 26941,
-  "V": 16233,
+  "V": 16234,
   "F": 0,
-  "Q": 18971
+  "Q": 18972
  },
  "class_subjects": {
   "N": 473,
@@ -40,10 +40,10 @@
   "V": 257,
   "Q": 425
  },
- "af_beats": 162768,
+ "af_beats": 162775,
  "af_subjects_ge100": 104,
  "bad_quality_beats": 18740,
- "beats_excluded_nan_or_outside": 44,
+ "beats_excluded_nan_or_outside": 5,
  "window_minutes": {
   "min": 4.3,
   "median": 22.0,
@@ -52,7 +52,7 @@
  "cases": {
   "12": {
    "subject": 491,
-   "minutes": 19.5,
+   "minutes": 18.7,
    "nan_fraction": 0.0
   },
   "13": {
@@ -112,7 +112,7 @@
   },
   "174": {
    "subject": 1243,
-   "minutes": 19.2,
+   "minutes": 19.1,
    "nan_fraction": 0.0
   },
   "178": {
@@ -162,7 +162,7 @@
   },
   "285": {
    "subject": 4240,
-   "minutes": 11.4,
+   "minutes": 11.3,
    "nan_fraction": 0.0
   },
   "337": {
@@ -172,7 +172,7 @@
   },
   "345": {
    "subject": 4813,
-   "minutes": 19.4,
+   "minutes": 19.3,
    "nan_fraction": 0.0
   },
   "347": {
@@ -602,7 +602,7 @@
   },
   "1622": {
    "subject": 4626,
-   "minutes": 12.7,
+   "minutes": 12.6,
    "nan_fraction": 0.0
   },
   "1623": {
@@ -717,7 +717,7 @@
   },
   "1903": {
    "subject": 1147,
-   "minutes": 11.4,
+   "minutes": 11.3,
    "nan_fraction": 0.0
   },
   "1914": {
@@ -727,7 +727,7 @@
   },
   "1915": {
    "subject": 1436,
-   "minutes": 14.6,
+   "minutes": 14.5,
    "nan_fraction": 0.0
   },
   "1957": {
@@ -747,7 +747,7 @@
   },
   "1996": {
    "subject": 1102,
-   "minutes": 12.9,
+   "minutes": 12.8,
    "nan_fraction": 0.0
   },
   "2008": {
@@ -912,7 +912,7 @@
   },
   "2399": {
    "subject": 5995,
-   "minutes": 18.9,
+   "minutes": 18.8,
    "nan_fraction": 0.0
   },
   "2400": {
@@ -922,7 +922,7 @@
   },
   "2424": {
    "subject": 5209,
-   "minutes": 12.6,
+   "minutes": 12.5,
    "nan_fraction": 0.0
   },
   "2428": {
@@ -1257,8 +1257,8 @@
   },
   "3170": {
    "subject": 275,
-   "minutes": 17.5,
-   "nan_fraction": 0.017
+   "minutes": 16.6,
+   "nan_fraction": 0.0179
   },
   "3187": {
    "subject": 5839,
@@ -1977,7 +1977,7 @@
   },
   "5065": {
    "subject": 2794,
-   "minutes": 16.0,
+   "minutes": 15.9,
    "nan_fraction": 0.0
   },
   "5072": {
@@ -2067,7 +2067,7 @@
   },
   "5243": {
    "subject": 725,
-   "minutes": 11.0,
+   "minutes": 10.9,
    "nan_fraction": 0.0
   },
   "5262": {
@@ -2222,7 +2222,7 @@
   },
   "5741": {
    "subject": 2811,
-   "minutes": 12.0,
+   "minutes": 11.9,
    "nan_fraction": 0.0003
   },
   "5743": {
@@ -2258,7 +2258,7 @@
   "5862": {
    "subject": 5505,
    "minutes": 22.0,
-   "nan_fraction": 0.0352
+   "nan_fraction": 0.0347
   },
   "5863": {
    "subject": 672,
