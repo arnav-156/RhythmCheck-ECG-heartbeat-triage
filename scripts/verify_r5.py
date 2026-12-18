@@ -37,7 +37,7 @@ def ram24h():
                       "peak_GB": round(getattr(mi, "peak_wset", mi.rss) / 1e9, 3)}))
 
 
-def main():
+def main(path=None):
     from rhythmcheck.pipeline import Predictor, analyze
     out = {}
     pred = Predictor.load(ROOT / "models")
@@ -74,8 +74,9 @@ def main():
     r = subprocess.run([sys.executable, "-W", "ignore", "-m", "scripts.verify_r5", "ram24h"], cwd=ROOT, capture_output=True, text=True)
     out["ram24h"] = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 else {"error": r.stderr[-500:]}
     out["ram_ok"] = out["ram24h"].get("peak_GB", 99) <= 2.0
-    (ROOT / "results" / "verify_r5.json").write_text(json.dumps(out, indent=1))
+    Path(path or ROOT / "results" / "verify_r5.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
+    return out
 
 
 if __name__ == "__main__":

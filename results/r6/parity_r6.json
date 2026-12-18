@@ -1,0 +1,22 @@
+{
+ "clean_venv_vs_dev": {
+  "same_keys": true,
+  "max_abs_diff": 6.471422597797982e-08,
+  "identical": false,
+  "mismatched_columns": [
+   "confidence",
+   "p_F",
+   "p_N",
+   "p_Q",
+   "p_S",
+   "p_V"
+  ]
+ },
+ "round5_code_vs_round6_code": {
+  "same_keys": true,
+  "max_abs_diff": 0.0,
+  "identical": true,
+  "mismatched_columns": []
+ },
+ "note": "demo/*.csv through analyze(); clean venv = fresh clone of 7148691 + requirements.txt (numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, lightgbm 4.7.0, scikit-learn 1.7.2, no torch): 65 passed, 3 skipped (2 torch, 1 round-3 results not in clone). Round-5 code = worktree of 165489f. Dev env: numpy 2.3.4, pandas 2.3.3, scipy 1.16.3, lightgbm 4.6.0. Clean-vs-dev differences are float noise (max 6.5e-8) in probabilities/confidence only; predicted labels and review flags identical."
+}
