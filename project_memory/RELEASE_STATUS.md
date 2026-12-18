@@ -1,3 +1,18 @@
+# Release Status — 2026-12-18 (round 5)
+
+| Check | Result |
+|---|---|
+| Tests | 56 passed, 1 skipped (main env) |
+| Clean training venv (fresh clone 5b28f2a) | S2 LightGBM reproduced exactly (max \|Δp\| 0.0) |
+| Serving | parity asserted in train_final_r5.py; 30-min 1.46 s; 24-h peak RAM 1.81 GB; corrupted inputs ok; deterministic (`results/verify_r5.json`) |
+| Deployed artifact | S2 (`models/lgbm.txt`, `predictor.json` meta round 5); round 3 archived byte-identical in `models/round3/` |
+| App | Results page shows the round-5 SHDB-AF table; checked in a local preview |
+| Data | No L5 data in git; only reservation, manifest, checksum and aggregate result JSONs |
+| Push | see the round-5 push record (below, once pushed) |
+| Live deployment | Not done — owner task (BLOCKERS.md) |
+
+---
+
 # Release Status — 2026-12-18 (round 4)
 
 | Check | Result |

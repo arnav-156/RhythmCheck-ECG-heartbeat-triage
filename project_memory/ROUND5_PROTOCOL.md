@@ -160,3 +160,10 @@ Everything is reported as produced. L5 is consumed afterwards.
   L5-AF only.
 - **Consequence:** round 5 has no new external beat-level (S/V) measurement. The L5-B targets (S and V
   recall, capture, decision-ECE) are "not measured", not "met" or "missed".
+
+## Final-run disclosure (after the L5-AF run)
+- **D-CI:** `scripts/final_eval_r5.py` computed point estimates only. It saved no per-record outputs, so
+  the pre-declared subject-bootstrap CIs (2000 resamples) were not produced.
+  - The benchmark is consumed and was not re-run to add them.
+  - The record-median AF false-S is reported as the only spread measure.
+- **L5-AF result** (as produced): S2 AF false-S 0.247 (round 3: 0.265). Target ≤ 0.20 **missed**.

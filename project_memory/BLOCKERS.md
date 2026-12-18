@@ -1,3 +1,14 @@
+# Blockers — 2026-12-18 (round 5)
+
+| Blocker | Owner | What unblocks it |
+|---|---|---|
+| Live demo URL | Author | Unchanged from round 3 (below) |
+| AI-use disclosure wording | Author | Rewrite in your own words |
+| No validated external S/V benchmark for the round-5 model | Research | A new beat-level set that passes the detector-validity gate (MGH/MF failed) |
+| AF false S (24.7 % on SHDB-AF; 25–37 % on 5 datasets) | Research | An S-preserving AF mechanism; AF3/AF3b reweighting breaks svdb S recall |
+
+---
+
 # Blockers — 2026-12-18 (round 4)
 
 | Blocker | Owner | What unblocks it |

@@ -1,0 +1,66 @@
+{
+ "protocol": "project_memory/ROUND5_PROTOCOL.md",
+ "validity_gate": {
+  "mghdb": {
+   "detector_se": 0.9775759961693228,
+   "detector_ppv": 0.9072847722380185,
+   "records_se_lt_0.9": 18,
+   "valid": false
+  },
+  "shdb": {
+   "detector_se": 0.9991650026140771,
+   "detector_ppv": 0.9952183552027298,
+   "records_se_lt_0.9": 0,
+   "valid": true
+  }
+ },
+ "L5AF_shdb": {
+  "records": 98,
+  "subjects": 93,
+  "beats": 10349722,
+  "af_beats": 2649463,
+  "models": {
+   "deployed": {
+    "af_false_S": 0.24723160882035342,
+    "af_V_call_rate": 0.02389352106445721,
+    "nonaf_S_call_rate": 0.049633395448127136,
+    "af_false_S_record_median": 0.2910407528120175
+   },
+   "round3": {
+    "af_false_S": 0.2646121119638206,
+    "af_V_call_rate": 0.022046731733940048,
+    "nonaf_S_call_rate": 0.04902211730800224,
+    "af_false_S_record_median": 0.30228036061516705
+   },
+   "round2": {
+    "af_false_S": 0.2748553197383772,
+    "af_V_call_rate": 0.02304844415641962,
+    "nonaf_S_call_rate": 0.04953119109370217,
+    "af_false_S_record_median": 0.31292118370934663
+   },
+   "B2r": {
+    "af_false_S": 0.2747575640799664,
+    "af_V_call_rate": 0.011841267456839367,
+    "nonaf_S_call_rate": 0.052416678451984534,
+    "af_false_S_record_median": 0.30955131755954735
+   }
+  },
+  "p_af_beat_auc": 0.9401736834294618,
+  "record_af_detection": {
+   "records_with_af": 77,
+   "se": 0.23376623376623376,
+   "sp": 1.0
+  },
+  "detector": {
+   "se": 0.9991659679361437,
+   "ppv": 0.9952182589635269
+  },
+  "end_to_end_deployed": {
+   "af_false_S": 0.2478967619948003
+  }
+ },
+ "targets": {
+  "af_false_S": false
+ },
+ "seconds": 15126
+}

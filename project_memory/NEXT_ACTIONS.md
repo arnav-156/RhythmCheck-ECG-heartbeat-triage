@@ -1,3 +1,21 @@
+# Next Actions — 2026-12-18 (after round 5)
+
+1. **Author:**
+   - deploy (BLOCKERS.md);
+   - rewrite the AI-use disclosure;
+   - review the round-5 app Results section.
+2. **Research** (round 6, only with a new reserved benchmark):
+   - **Benchmark.** Find a beat-level external set whose reference beats pass the detector-validity gate
+     before reserving it. MGH/MF failed (record-specific annotation offsets).
+   - **AF false-S.** It is still 0.247 on SHDB-AF. AF3/AF3b cut NH AF false-S to 0.18–0.20, but cost
+     svdb S recall (C2). They need an S-preserving mechanism, not a reweight.
+   - **Final eval script.** It must save per-record outputs, so that the pre-declared CIs can be computed
+     (D-CI lesson).
+   - **Unsolved, with no pre-registered follow-up:** sustained S (high-S 0.342), noisy-strip V precision,
+     and the V fiducial mismatch.
+
+---
+
 # Next Actions — 2026-12-18 (after round 4)
 
 1. **Author:** deploy (BLOCKERS.md), rewrite the AI-use disclosure.

@@ -53,3 +53,20 @@
 - **F beats.** F is learnable within a patient (within-208 F recall 0.91) but not across patients with these data (edb 0.19).
 - **AF development stratum.** The development AF stratum (DS1 AF beats) underestimated AF false S: 0.20 in development vs 0.30 on ltafdb.
 
+
+## Round 5 (2026-12-18, development unless stated)
+- **AF supervision vs S recall is a trade-off curve, not contamination.** NH weight 0 / 12 % / 25 % / AF2
+  gives svdb S recall 0.684 / 0.664 / 0.659 / 0.655 against NH AF false-S 0.283 / 0.202 / 0.182 / 0.180.
+  Keeping only AF strips recovers about a third of the S loss. The rest comes from AF-region N
+  supervision, which overlaps mildly premature, high-p_af S beats.
+- **The V fiducial mismatch is bimodal and per-record.** 43 % of V beats are served > 20 ms from the
+  training position (p90 139 ms). Training at detector positions (P3) recovers e2e V recall (+0.024)
+  but costs V precision (−0.09 to −0.10). This is the same signature as round 4's P2.
+- **Noise drives false V.** e2e V ppv is 0.55 Clean, 0.03 N1, 0.004 N2. Teaching noise as Q (N3) makes
+  the model call whole noisy strips Q (V recall N2 0.82 → 0.16). Strip context dominates beat
+  morphology.
+- **ATR and PDEV interact.** PDEV alone −0.0027; ATR alone +0.0042 (round 4); both +0.0056 (accepted).
+  P deviation is informative only when atrial organisation separates AF from ectopy. Sustained S is
+  not improved (high-S 0.342).
+- **MGH/MF fails a detector-vs-reference timing gate** (Se 0.978): record-specific offsets and T-wave
+  triggering in ICU/OR records. A label-free gate catches this before any label or prediction is read.

@@ -1,3 +1,20 @@
+# Current State — round 5 COMPLETE (2026-12-18)
+
+- **Model:** the round-5 model is S2, deployed in `models/`. The round-3 model is archived byte-identical
+  in `models/round3/`.
+- **S2** is B4 plus the ATR block (3 features) and the PDEV block (2 features); τ 0.95. It was accepted
+  under rule option 1.
+- **Development gain:** +0.0056 macro-F1; DS1 S recall 0.647 → 0.681.
+- **L5-B MGH/MF:** failed the validity gate (detector Se 0.978), so it is unusable and was not run. There
+  is no external S/V result this round.
+- **L5-AF SHDB-AF** (run once, consumed): AF false-S 0.247, against 0.265 for round 3. Target ≤ 0.20
+  missed.
+- **D-CI:** bootstrap CIs were not computed.
+- **Readiness:** engineering ready for a demo; the model is a research prototype. Deployment and the
+  AI-use disclosure remain owner tasks.
+
+---
+
 # Current State — round 4 COMPLETE (2026-12-18)
 
 - **Model:** round-4 model = round-3 model B4 (`models/` unchanged). No round-4 candidate passed the frozen

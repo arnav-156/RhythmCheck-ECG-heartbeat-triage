@@ -219,7 +219,7 @@ def _bench_r3(r, title, note):
     st.caption(note)
     names = [("B0_all_normal", "B0 · always 'normal'"), ("B2r", "B2 · linear model, RR + morphology"),
              ("round1", "RhythmCheck round 1"), ("round2", "RhythmCheck round 2"),
-             ("round3", "RhythmCheck round 3 (deployed)")]
+             ("round3", "RhythmCheck round 3 (deployed until round 5)")]
     rows = []
     for k, n in names:
         row = _row(n, r["models"][k])
@@ -255,7 +255,23 @@ def page_results():
         "*development* patients (MIT-BIH DS1 + the MIT-BIH Supraventricular Arrhythmia DB). "
         "The frozen model was then tested once on patients it never saw. Overall accuracy is shown "
         "last on purpose: calling every beat *normal* already scores 87–89 %.")
-    st.header("Round 3 (deployed model)")
+    if (res / "final_r5_l5.json").exists():
+        r5 = json.loads((res / "final_r5_l5.json").read_text())["L5AF_shdb"]
+        st.header("Round 5 (deployed model)")
+        st.markdown(
+            "Round 5 adds two P-wave/atrial blocks to the round-3 model (cross-validation gain on development "
+            "patients only). Its beat-level benchmark (MGH/MF) failed a pre-declared data-validity check and was "
+            "**not run**, so there is no new external S/V result. The rhythm-level benchmark below was run once.")
+        names = [("deployed", "RhythmCheck round 5 (deployed)"), ("round3", "RhythmCheck round 3"),
+                 ("round2", "RhythmCheck round 2"), ("B2r", "B2 · linear model, RR + morphology")]
+        st.subheader(f"SHDB-AF: {r5['records']} Holter records of about 24 h, {r5['subjects']} subjects")
+        st.table(pd.DataFrame([{"model": n, "AF beats falsely called S": f"{100*r5['models'][k]['af_false_S']:.1f} %",
+                                "AF beats called V": f"{100*r5['models'][k]['af_V_call_rate']:.1f} %",
+                                "non-AF beats called S": f"{100*r5['models'][k]['nonaf_S_call_rate']:.1f} %"}
+                               for k, n in names]).set_index("model"))
+        st.caption("Target: at most 20 % of AF beats called S. Missed. AF-conducted beats count as N (AAMI). "
+                   "No confidence intervals: they were pre-declared but not computed (disclosed).")
+    st.header("Round 3 (deployed until round 5)")
     st.markdown(
         "Two new benchmarks were reserved before any round-3 experiment and run once after the model was "
         "frozen. INCART and DS2 below were already used up by round 2, so the round-3 model was **not** "

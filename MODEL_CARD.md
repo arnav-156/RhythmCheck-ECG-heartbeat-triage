@@ -1,4 +1,19 @@
-# Limitations & Model Card (round 3 model; also the round-4 model — no round-4 candidate passed selection)
+# Limitations & Model Card (round 5 model, S2)
+
+> **Round 5 summary.** The deployed model is S2: the round-3 model plus two per-upload window blocks.
+> - **ATR:** atrial organisation.
+> - **PDEV:** P-region deviation from the record's own sinus-P template.
+>
+> **Development gain** (patient-grouped CV only): +0.006 macro-F1; DS1 S recall 64.7 → 68.1 %.
+>
+> **External results:**
+> - The beat-level benchmark (MGH/MF) failed its pre-declared data-validity check and was not run, so
+>   no new external S/V result exists. The round-4 and round-3 benchmark sections below were measured
+>   on the round-3 model.
+> - On SHDB-AF (98 Holter records, run once), 24.7 % of AF beats are falsely called S (round 3:
+>   26.5 %; target ≤ 20 % missed).
+>
+> The round-3 model is archived in `models/round3/`.
 
 > **RhythmCheck is a research demo, not a diagnostic tool.** It is not a medical device, has no
 > regulatory clearance and is not clinically validated. Do not use it to diagnose, treat, or rule out
@@ -19,14 +34,18 @@ flat lead, impulse spikes and irregular (AF-like) rhythm.
 
 A beat is flagged for review if:
 - the model predicts anything other than N, **or**
-- the shown confidence of the decided class is below τ = 0.94. τ was chosen on development patients
+- the shown confidence of the decided class is below τ = 0.95 (round 3: 0.94). τ was chosen on development patients
   so that ≥ 90 % of abnormal beats are flagged in every CV seed, and the user can change it.
 
 ## Model
-- **Classifier (round 3).**
+- **Classifier (round 3, extended in round 5).**
   - The class decision is the average of a LightGBM model and a small 1-D CNN (the round-2 CNN, unchanged).
   - The LightGBM adds 9 neighbour-beat RR/template context features.
   - Displayed probabilities come from vector scaling fit on development patients. This fixes calibration without changing the decisions.
+  - **Round 5:** the LightGBM also receives two window blocks, computed per upload:
+    - ATR (3 features): atrial organisation over 17 and 65 beats;
+    - PDEV (2 features): P-region correlation and residual against the median P of the record's
+      regular-RR beats.
 - **Inputs.** Per-beat waveform and RR, rhythm-context and record-normalised features, plus p(AF)
   from an RR-only rhythm model.
 - **Earlier models.** Round 1 and round 2 are kept in `models/round1` and `models/round2` for comparison.
@@ -39,8 +58,20 @@ A beat is flagged for review if:
 - **Not used for any decision:**
   - INCART: 32 patients, St Petersburg, lead II, 257 Hz.
   - MIT-BIH DS2: 22 patients.
+  - Round 5: SHDB-AF (final test only) and MGH/MF (reserved, failed its validity check, never run).
 
-## Performance on unseen patients — round 4 benchmark (same model; VitalDB Arrhythmia, 473 surgical patients)
+## Performance on unseen patients: round 5 (SHDB-AF, rhythm-level, run once)
+| | Round 5 (S2) | Round 3 | Round 2 | Target |
+|---|---|---|---|---|
+| Beats in AF falsely called S | **24.7 %** | 26.5 % | 27.5 % | ≤ 20 %: missed |
+| Beats in AF called V | 2.4 % | 2.2 % | 2.3 % | — |
+| Non-AF beats called S | 5.0 % | 4.9 % | 5.0 % | — |
+
+- **Data.** 98 records, 93 subjects, 2.65 M AF beats.
+- **Confidence intervals.** None: they were pre-declared but not computed (disclosed as D-CI).
+- **MGH/MF** (beat-level) is unusable: the detector against its reference beats reached only Se 97.8 %.
+
+## Performance on unseen patients — round 4 benchmark (round-3 model; VitalDB Arrhythmia, 473 surgical patients)
 - One valid run, on reference beats. A first run was invalid (loader timebase bug, disclosed in
   `experiments/INDEPENDENT_TEST_REPORT_R4.md`).
 - Labels are harmonised to AAMI: AF-conducted beats are N.

@@ -12,11 +12,33 @@ shows a calibrated confidence for each beat, raises a **needs human review** fla
 noise, flat lead, impulse spikes and irregular (AF-like) rhythm.
 
 ## Status in one paragraph
+**Round 5 (2026-12-18): new deployed model, small development-only gain.**
+- **Setup.** Two benchmarks were reserved before any round-5 experiment, and the selection rule was
+  frozen first ([protocol](project_memory/ROUND5_PROTOCOL.md)):
+  - MGH/MF (beat-level);
+  - SHDB-AF (rhythm-level).
+- **Candidates.** Five pre-registered candidates were tested; one passed. That one, **S2**, is now the
+  deployed model.
+  - **What it adds:** two P-wave/atrial blocks on top of the round-3 model.
+  - **Size of the gain** (development cross-validation only): +0.006 macro-F1; MIT-BIH DS1 S recall
+    64.7 → 68.1 %.
+  - **Archive:** the round-3 model is archived byte-identical in `models/round3/`.
+- **MGH/MF failed** a pre-declared, label-free data-validity check (beat-detector sensitivity
+  97.8 % < 99 %).
+  - Per the frozen rule it was reported unusable and **not run**.
+  - So there is **no new external S/V result** this round.
+- **SHDB-AF** (98 Holter records, 93 subjects), run once:
+  - **24.7 %** of beats in AF are falsely called S (round 3: 26.5 %);
+  - target ≤ 20 % **missed**.
+- **Reports:**
+  - [research/RESEARCH_REPORT_R5.md](research/RESEARCH_REPORT_R5.md);
+  - [experiments/INDEPENDENT_TEST_REPORT_R5.md](experiments/INDEPENDENT_TEST_REPORT_R5.md).
+
 **Round 4 (2026-12-18).**
 - **Setup.** A new benchmark was reserved before any round-4 work: VitalDB Arrhythmia, 473 surgical
   patients, lead II, intraoperative, Korea.
 - **Experiments.** Eight controlled experiments ran on development data. None passed the frozen
-  selection rule, so **the deployed model is still the round-3 model**. Files are unchanged.
+  selection rule, so the round-4 model stayed the round-3 model. Files were unchanged.
 - **Single valid run on the new benchmark:**
   - V recall **91.2 %**, which meets the target;
   - S recall outside AF only **47.9 %**;
@@ -30,9 +52,9 @@ noise, flat lead, impulse spikes and irregular (AF-like) rhythm.
   - noise-driven false V;
   - AF read as prematurity.
 
-The round-3 summary below still describes the deployed model's earlier benchmarks.
+The round-3 summary below describes the benchmarks of the model that round 5 builds on.
 
-**Round 3 (deployed model).** Two new benchmarks were reserved before any round-3 experiment. Each was
+**Round 3 (deployed until round 5).** Two new benchmarks were reserved before any round-3 experiment. Each was
 run once after the model was frozen.
 - **European ST-T database** (79 subjects, chest and MLIII leads the model never saw):
   - S recall **80.0 %**, V recall **93.0 %**;
@@ -81,7 +103,7 @@ patients sit in both training and test, and the model looks near-perfect. We mea
 | MIT-BIH DS2 | 22 | standard benchmark. Inspected in round 1, so it is a *previously inspected holdout*. Not used for any round-2 decision; this is its 3rd look |
 
 ## Approach
-This section describes the round-2 design. Round 3 adds the changes listed under [Round 3](#round-3-deployed-model): context features, decoupled calibration and τ = 0.94.
+This section describes the round-2 design. Round 3 adds the changes listed under [Round 3](#round-3-deployed-until-round-5): context features, decoupled calibration and τ = 0.94. Round 5 adds the ATR and PDEV window blocks (τ = 0.95).
 
 ```
 ECG (any fs) → resample 360 Hz → 0.5–40 Hz band-pass → QRS detector (Pan-Tompkins-style)
@@ -123,7 +145,7 @@ round-2 result: mean macro-F1 over the DS1 and svdb strata, with constraints V r
 S precision ≥ 0.20 and ECE ≤ 0.05; ties ≤ 0.01 are broken by S recall on high-S-prevalence
 patients. Report: [experiments/EXPERIMENT_REPORT_R2.md](experiments/EXPERIMENT_REPORT_R2.md).
 
-## Round 3 (deployed model)
+## Round 3 (deployed until round 5)
 **Development changes**, all selected by a rule frozen before experiments
 ([ROUND3_PROTOCOL](project_memory/ROUND3_PROTOCOL.md), [report](experiments/EXPERIMENT_REPORT_R3.md)):
 - **Decision and display decoupled.**
@@ -304,7 +326,7 @@ See the **Limitations / model card** tab in the app ([MODEL_CARD.md](MODEL_CARD.
 | `app.py` | Streamlit web app (analyze, results, model card) |
 | `rhythmcheck/` | library: `data`, `dsp` (filter, detector, signal quality), `features` (incl. rhythm context), `model`, `pipeline`, `io`, `metrics` |
 | `scripts/` | download, caches, round-2 experiments/ensembles/final training/evaluation, AF model, noise test, trap demo; round-1 scripts kept |
-| `models/` | deployed round-3 model (LightGBM text, CNN numpy weights, AF model, vector calibrator, τ); `models/round2/`, `models/round1/` previous models |
+| `models/` | deployed round-5 model (LightGBM text with ATR/PDEV blocks, CNN numpy weights, AF model, vector calibrator, τ); `models/round3/`, `models/round2/`, `models/round1/` previous models |
 | `demo/` | 60 s excerpts of DS2 records with reference labels |
 | `results/` | dev-CV tables (`cv_r2.json`, `cv_r3.json`), final evaluations (`final_r2_*.json`, `final_r3_*.json`), figures; round 1 files kept |
 | `research/`, `planning/`, `experiments/`, `verification/`, `project_memory/` | research reports, protocol and decision log, task ledger, experiment and verification records, persistent memory |

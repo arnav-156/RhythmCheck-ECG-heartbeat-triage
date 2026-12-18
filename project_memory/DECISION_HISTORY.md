@@ -63,3 +63,8 @@
     the mechanism S2 was designed for (high-S −0.006).
   - Most of it is the ATR block: round 4's AF1 (ATR only) scored +0.0042. The PDEV-only ablation
     isolates PDEV's share.
+
+- **R5-D5:** The final L5-AF run was done once. S2 AF false-S was 0.247 (target ≤ 0.20 missed); it is
+  reported as produced.
+  - D-CI: the pre-declared bootstrap CIs were not computed, and the consumed benchmark was not re-run.
+  - The app's Results page and the docs now name round 5 as deployed.
