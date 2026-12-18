@@ -1,3 +1,24 @@
+# Session Handoff — round 4 IN PROGRESS (2026-12-17)
+
+Read first: `ROUND4_PROTOCOL.md` (frozen rule + amendments A-NH, A-E2E, A-P2/V1), `PIPELINE_ERROR_ANALYSIS.md`,
+`EXPERIMENT_LEDGER.md` (round-4 section), `results/cv_r4.json`.
+
+Done:
+- Audit: HEAD 42e2140 clean, 49 tests pass, model SHA-256 recorded.
+- Clean-env LightGBM reproduction is exact (max |dp| 0.0).
+- L4 reserved and committed (c74d190, bb8f176). **No model has been run on L4.**
+- E0/E1/E2 analyses.
+- Experiment framework (`scripts/experiments_r4.py`) reproduces round-3 OOF exactly.
+
+In flight / next:
+- L4 `.vital` download: `python -m scripts.benchmark_r4 download` (resumable). Then run `manifest` and
+  commit `benchmarks/r4_manifest.json` (aggregates only).
+- Experiments: AF1 (CORE done), P2 (align + CNN retrain), V1 (REC2), P1 (SQI), CAL1/CAL2. For each, run
+  `cv`, `ext`, `f208` in `scripts.experiments_r4`, then the selection rule.
+- Never load L4 in development. A model runs on L4 only after the round-4 model is committed.
+
+---
+
 # Session Handoff — 2026-12-17 (round 3 complete)
 
 **Round-3 commits:**

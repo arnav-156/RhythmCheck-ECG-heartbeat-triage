@@ -239,3 +239,94 @@ def ctxrr_features(feat):
     columns are the only ones that read p_corr, so zeros for it change nothing here."""
     c = context_features(feat[:, 0], feat[:, 4], feat[:, FEATURE_NAMES.index("tmpl_corr")], np.zeros(len(feat)))
     return c[:, [CTX_NAMES.index(n) for n in CTXRR_NAMES]]
+
+
+# Round 4 (experiment AF1): rhythm-level atrial organisation from the pre-QRS part of each window.
+# In sinus rhythm (with or without isolated ectopy) consecutive atrial segments repeat (P waves);
+# in AF they do not (fibrillatory activity). Medians over neighbouring beats make these rhythm-state
+# features, not single-beat P features (round-3 A1, rejected).
+ATR_NAMES = ["atr_org8", "atr_org32", "atr_resid8"]
+ATR_LO, ATR_HI = 0, PRE - int(0.06 * FS)  # -250 .. -60 ms before R
+
+
+def atrial_features(wave):
+    """One segment's windows in beat order -> [n, len(ATR_NAMES)]."""
+    n = len(wave)
+    if n < 3:
+        return np.zeros((n, len(ATR_NAMES)), np.float32)
+    a = wave[:, ATR_LO:ATR_HI].astype(np.float64)
+    t = np.arange(a.shape[1]) - (a.shape[1] - 1) / 2
+    a = a - a.mean(1, keepdims=True)
+    a = a - np.outer(a @ t / (t @ t), t)  # remove linear baseline per beat
+    s = np.sqrt((a ** 2).sum(1)) + 1e-9
+    z = a / s[:, None]
+    c = np.empty(n)
+    c[1:] = (z[1:] * z[:-1]).sum(1)  # correlation with the previous beat's atrial segment
+    c[0] = c[1]
+    resid = np.empty(n)
+    resid[1:] = np.sqrt(((a[1:] - a[:-1]) ** 2).sum(1)) / np.sqrt(s[1:] * s[:-1])
+    resid[0] = resid[1]
+    f = np.column_stack([median_filter(c, 17, mode="nearest"), median_filter(c, 65, mode="nearest"),
+                         median_filter(resid, 17, mode="nearest")])
+    return np.nan_to_num(f).astype(np.float32)
+
+
+# Round 4 (experiment V1): the record template from non-premature beats only. In V-dense segments
+# (bigeminy, runs) the all-beat median template is itself V-like and hides V beats (dev: NH units with
+# V template correlation 0.93-0.99). Premature beats (pre_local < 0.95) are left out of the template.
+REC2_NAMES = ["t2_corr", "t2_dist", "t2_qrs_corr", "t2_ptp_ratio", "t2_width_ratio"]
+
+
+def rec2_features(wave, pre_local):
+    """One segment's windows (as returned by extract) and pre_local -> [n, len(REC2_NAMES)]."""
+    n = len(wave)
+    if n == 0:
+        return np.zeros((0, len(REC2_NAMES)), np.float32)
+    keep = pre_local >= 0.95
+    tmpl = np.median(wave[keep] if keep.sum() >= 3 else wave, axis=0)
+    lo, hi = PRE - int(0.06 * FS), PRE + int(0.08 * FS)
+    q, tq = wave[:, lo:hi], tmpl[lo:hi]
+
+    def corr(a, b):
+        a = a - a.mean(1, keepdims=True)
+        b = b - b.mean()
+        return (a @ b) / (np.linalg.norm(a, axis=1) * np.linalg.norm(b) + 1e-8)
+    width = _qrs_width(q)
+    f = np.column_stack([corr(wave, tmpl), np.sqrt(((wave - tmpl) ** 2).mean(1)), corr(q, tq),
+                         (q.max(1) - q.min(1)) / (tq.max() - tq.min() + 1e-6),
+                         width / (_qrs_width(tq[None])[0] + 1e-6)])
+    return np.nan_to_num(f).astype(np.float32)
+
+
+# Round 4 (experiment S1): rhythm episodes from change points of the RR series. Sustained supraventricular
+# runs start and stop abruptly; sinus rate changes are gradual. Each beat gets features of its episode.
+EPI_NAMES = ["ep_rate", "ep_len", "ep_onset", "ep_offset"]
+
+
+def episode_features(rr_pre, k=8, jump=np.log(1.15)):
+    """One segment's rr_pre (beat order) -> [n, len(EPI_NAMES)]."""
+    n = len(rr_pre)
+    if n < 2 * k + 2:
+        return np.zeros((n, len(EPI_NAMES)), np.float32)
+    lr = np.log(np.maximum(rr_pre.astype(np.float64), 1e-3))
+    win = np.lib.stride_tricks.sliding_window_view
+    pad = np.pad(lr, k, mode="edge")
+    before = np.median(win(pad, k)[:n], 1)              # beats i-k .. i-1
+    after = np.median(win(pad, k)[k: k + n], 1)          # beats i .. i+k-1
+    dj = np.abs(after - before)
+    cand = np.flatnonzero((dj > jump) & (dj >= np.maximum(np.roll(dj, 1), np.roll(dj, -1))))
+    bounds = []
+    for c in cand:  # keep change points >= k beats apart (strongest first wins by order of position)
+        if not bounds or c - bounds[-1] >= k:
+            bounds.append(c)
+        elif dj[c] > dj[bounds[-1]]:
+            bounds[-1] = c
+    edges = [0] + bounds + [n]
+    q75 = np.quantile(rr_pre, 0.75) + 1e-6
+    f = np.zeros((n, len(EPI_NAMES)), np.float32)
+    for a, b in zip(edges[:-1], edges[1:]):
+        f[a:b, 0] = np.median(rr_pre[a:b]) / q75
+        f[a:b, 1] = np.log1p(b - a)
+        f[a:b, 2] = dj[a] if a > 0 else 0.0
+        f[a:b, 3] = dj[b] if b < n else 0.0
+    return f

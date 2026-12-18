@@ -23,6 +23,7 @@ import numpy as np
 
 ARR = "https://physionet.org/files/vitaldb-arrhythmia/1.0.0/"
 VDB = "https://physionet.org/files/vitaldb/1.0.0/"
+VDB_S3 = "https://physionet-open.s3.amazonaws.com/vitaldb/1.0.0/"  # PhysioNet's own redirect target
 ROOT_A, ROOT_V, CACHE = Path("data/vitaldb_arr"), Path("data/vitaldb"), Path("data/cache/l4")
 FS, MARGIN, TRACK = 500, 60.0, "SNUADC/ECG_II"
 # Protocol mapping: Normal -> N, Supraventricular -> S, Ventricular -> V, Unclassifiable -> Q (no F class)
@@ -86,8 +87,15 @@ def download():
     missing = [n for n in names if n not in sv]
     print("cases", len(names), "vital files not on PhysioNet:", missing, flush=True)
     done = Counter()
+
+    def one(n):
+        try:
+            return fetch(VDB_S3 + n, ROOT_V / n, sv[n])
+        except Exception as e:  # keep going; a rerun resumes (finished files are checksum-skipped)
+            print("FAILED", n, e, flush=True)
+            return "failed"
     with ThreadPoolExecutor(6) as ex:
-        for i, r in enumerate(ex.map(lambda n: fetch(VDB + n, ROOT_V / n, sv[n]), [n for n in names if n in sv])):
+        for i, r in enumerate(ex.map(one, [n for n in names if n in sv])):
             done[r] += 1
             if i % 25 == 0:
                 print(i, dict(done), flush=True)
@@ -116,21 +124,33 @@ def fill_nan(x, fs):
     return y, bad
 
 
+def map_beat(bt, rl):
+    """Amendment A-L4MAP: (harmonised class, published class, in AF) or None for an unmapped code.
+    AF = rhythm label AFIB/AFL (AF + flutter). AAMI: AF-conducted beats are N (VitalDB labels them S)."""
+    c = CODE.get(bt.lower())
+    if c is None:
+        return None
+    is_af = rl.upper() == "AFIB/AFL"
+    return (0 if is_af and c == 1 else c), c, is_af
+
+
 def build_case(case, subj):
     import vitaldb
     rows = read_ann(case)
-    t, code, af, badq, other = [], [], [], [], Counter()
+    t, code, raw, af, badq, other = [], [], [], [], [], Counter()
     for r in rows:
         bt = (r.get("beat_type") or "").strip()
         rl = (r.get("rhythm_label") or "").strip()
         if not bt or rl.lower() == "noise":
             continue
-        c = CODE.get(bt.lower())
-        if c is None:
+        m = map_beat(bt, rl)
+        if m is None:
             other[bt] += 1
             continue
+        c, c_raw, is_af = m
+        raw.append(c_raw)
         t.append(float(r["time_second"])); code.append(c)
-        af.append("atrial fibrillation" in rl.lower())
+        af.append(is_af)
         badq.append(str(r.get("bad_signal_quality", "")).strip().lower() in ("1", "true", "yes"))
     vf = vitaldb.VitalFile(str(ROOT_V / "vital_files" / f"{case:04d}.vital"), [TRACK])
     if TRACK not in vf.get_track_names():
@@ -148,7 +168,7 @@ def build_case(case, subj):
     nanfrac = np.array([nan[max(0, i - FS):i + FS].mean() if ok else 1.0 for i, ok in zip(s, inside)])
     keep = inside & (nanfrac <= 0.10)
     np.savez_compressed(CACHE / f"{case}.npz", sig=seg, fs=FS, samples=s[keep], y=np.asarray(code)[keep],
-                        af=np.asarray(af)[keep], badq=np.asarray(badq)[keep], subject=subj, case=case, w0=w0)
+                        af=np.asarray(af)[keep], y_raw=np.asarray(raw)[keep], badq=np.asarray(badq)[keep], subject=subj, case=case, w0=w0)
     info = {"case": case, "subject": subj, "minutes": round(len(seg) / FS / 60, 1), "beats": int(keep.sum()),
             "excluded_nan_or_outside": int((~keep).sum()), "nan_fraction": round(float(nan.mean()), 4)}
     return (np.asarray(code)[keep], np.asarray(af)[keep], np.asarray(badq)[keep]), info, other
@@ -179,6 +199,7 @@ def manifest():
     subjects = {i["subject"] for i in infos}
     out = {
         "benchmark": "L4 VitalDB Arrhythmia 1.0.0 + VitalDB 1.0.0 SNUADC/ECG_II (500 Hz)",
+        "label_mapping": "amendment A-L4MAP: AF = AFIB/AFL; S inside AFIB/AFL -> N (AAMI); y_raw keeps published codes",
         "columns": columns, "code_map": CODE, "unmapped_codes": dict(other_codes),
         "cases_included": len(infos), "subjects": len(subjects), "cases_excluded": excluded,
         "class_beats": dict(zip(CLASSES, cls_beats.tolist())),

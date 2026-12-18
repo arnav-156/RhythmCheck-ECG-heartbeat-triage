@@ -145,3 +145,55 @@ Alexandari A et al. ICML 2020.
   - Detector Se/+P on NH counts every annotated beat (N, A, V) as a true QRS, reported by quality
     class (Clean, N1, N2).
   - C4 per-stratum decision-ECE applies to DS1, svdb and NH (N/V beats only).
+- **2026-12-17, A-E2E (before any candidate was trained).** End-to-end classification on CORE would need
+  out-of-fold models applied to detected beats, but CNN fold models were never saved (only OOF on
+  reference beats), and the deployed model is in-sample on CORE. So:
+  - **C7 is measured on NH (Clean + N1) and LONG**, which are external to CORE: candidate = its LightGBM
+    fitted on all 100 CORE patients (seeds 0–2) + the C2 CNN, exactly as it would be deployed.
+  - On CORE only the detector itself (Se/+P, label-free of the classifier) is reported.
+  - NH / LONG validation metrics of every candidate are computed the same way (full-CORE fit).
+- **2026-12-17, A-P2/V1 (after E0–E2 analyses, before any candidate ran).** E0/E2 findings (dev only) change
+  two planned hypotheses:
+  - **P2 (new, pipeline):** the classifier is trained on reference beats refined ±50 ms around the
+    annotation, but served on detector fiducials. On CORE, 43 % of V beats (7 % of N) get a detector
+    fiducial > 20 ms from the training fiducial; on LONG record 15814 e2e V recall falls 0.68 → 0.34 and
+    beats off by > 20 ms have e2e V recall 0.19. Hypothesis: a canonical fiducial (`dsp.align_beats`:
+    QRS-envelope maximum within ±100 ms, then ±50 ms refine), applied to annotations in training and to
+    detections in serving, removes the mismatch (CORE V mismatch 43 % → 0.1 %, label-free check) and
+    restores e2e V recall. Change: re-extract CORE with aligned reference beats, retrain the LightGBM
+    (B4 config) and the C2 CNN (same architecture, seeds, folds); serve detector → align_beats.
+    Accept by rule 3 (mean V recall) or rule 1, with e2e V recall on NH/LONG reported as primary evidence.
+  - **V1 (replaces rolling-template V1):** LONG shows no drift-related V loss in reference mode (6 of 7
+    records ≥ 0.82; 15814's loss is e2e, explained by P2). NH V misses instead have template correlation
+    0.93–0.99 with their own segment median: in V-dense segments the median template is V-like.
+    Hypothesis: a template built only from non-premature beats (pre_local ≥ 0.95) stays N-like and
+    restores record-relative V separation. Change: 5 template features recomputed against that template
+    (new block REC2).
+
+## Amendment A-L4MAP (2026-12-17, before any model was run on L4)
+This came out of building the cache, and only from the label vocabulary and the beat-type × rhythm
+cross-table. No model output was used.
+
+Problems found:
+- The AF rule above (`"atrial fibrillation"` in the rhythm label) matched nothing. The dataset's AF label is
+  the string `AFIB/AFL`: AF and flutter, not separated. There are 162,777 beat rows with that label, in 111
+  cases.
+- **Labelling convention differs from AAMI/MIT-BIH.** Inside `AFIB/AFL` episodes, 157,262 of 160,777
+  typed beats are labelled `S`. VitalDB calls AF-conducted beats supraventricular. AAMI EC57 and the
+  training data (MIT-BIH, svdb) label them N. Taking the labels as published would make L4 "S recall"
+  mostly an AF-detection score. That is the "rhythm-level label silently treated as beat-level" case
+  the directive forbids.
+
+Harmonised mapping (primary, applied in `scripts/benchmark_r4.py`):
+- AF = rhythm label `AFIB/AFL`. AF and flutter are pooled. MIT-BIH flutter beats are N as well.
+- A beat typed `S` inside an `AFIB/AFL` episode becomes **N**. V and Unclassifiable beats inside AF keep
+  their type.
+- All other mappings are unchanged. S inside `SVTA`, `Patterned Atrial Ectopy`, `WAP/MAT`, `SND` and `AVB`
+  stays S. That matches MIT-BIH, where SVTA and ectopic beats are S, and is an accepted residual
+  ambiguity for `SND`/`WAP/MAT`.
+
+Consequences:
+- L4 S metrics are computed on beats outside AF. "L4 AF false-S" is the fraction of harmonised N beats
+  inside `AFIB/AFL` that the model calls S, the same definition as on ltafdb and NH.
+- Secondary, reported but not used for any target: S recall/ppv with the labels as published.
+- Eligibility is re-run under this mapping. The pre-declared L4 targets are unchanged.

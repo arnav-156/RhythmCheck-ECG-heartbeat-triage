@@ -148,3 +148,36 @@ def impulse_rate(raw, fs):
     d = np.abs(x[1:-1] - (x[:-2] + x[2:]) / 2) / (hi - lo + 1e-12)
     peak = (d > 1.0) & (d >= np.roll(d, 1)) & (d >= np.roll(d, -1))
     return float(peak.sum() / (len(x) / fs / 60))
+
+
+def beat_noise(sig, r, win_s=2.5):
+    """Per-beat signal-quality value (round 4, P1): noise_index of the win_s block holding each beat.
+    Higher = noisier. Label-free; NaN blocks (too little non-QRS signal) count as clean."""
+    if len(r) < 3:
+        return np.full(len(r), np.inf)
+    v = noise_index(sig, r, win_s)
+    k = np.minimum(np.asarray(r) // int(win_s * FS), len(v) - 1)
+    return np.nan_to_num(v[k], nan=0.0)
+
+
+def qrs_envelope(sig):
+    """The detector's QRS envelope: smoothed |derivative| of the 5-20 Hz band."""
+    sos = ss.butter(2, [5.0, 20.0], btype="bandpass", fs=FS, output="sos")
+    x = ss.sosfiltfilt(sos, sig)
+    return np.convolve(np.abs(np.gradient(x)), np.ones(int(0.15 * FS)) / int(0.15 * FS), mode="same")
+
+
+def align_beats(sig, idx, env=None, search=0.10):
+    """Round 4 (P2): canonical beat fiducial, independent of where the index came from. Move to the
+    QRS-envelope maximum within +-search s, then to the largest deviation within +-50 ms
+    (refine_peaks). Applied identically to reference annotations (training) and detections (serving)."""
+    idx = np.asarray(idx, dtype=np.int64)
+    if len(idx) == 0:
+        return idx
+    e = qrs_envelope(sig) if env is None else env
+    w, n = int(search * FS), len(sig)
+    out = np.empty(len(idx), np.int64)
+    for k, i in enumerate(idx):
+        a, b = max(0, i - w), min(n, i + w + 1)
+        out[k] = a + int(np.argmax(e[a:b]))
+    return refine_peaks(sig, out)

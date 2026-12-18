@@ -1,3 +1,17 @@
+# Current State — round 4 IN PROGRESS (2026-12-17)
+
+- The round-3 model is still deployed (`models/`, unchanged, SHA-256 in `project_memory/SESSION_HANDOFF.md`
+  history and `verification/`).
+- Round-4 benchmark L4 is VitalDB Arrhythmia: 482 cases / 473 subjects, reserved and unseen.
+- New development strata:
+  - NH (Noise Holter DB): reproduces the external failures in development (AF false-S 0.28–0.31,
+    V recall 0.69);
+  - LONG (ltdb).
+- Main mechanism found: a train/serve fiducial mismatch. 43 % of V beats are served misaligned
+  (`PIPELINE_ERROR_ANALYSIS.md`).
+
+---
+
 # Current State — 2026-12-17 (end of round 3)
 
 **Scientific status: INCOMPLETE.**
