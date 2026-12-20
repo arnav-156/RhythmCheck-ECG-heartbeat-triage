@@ -110,4 +110,10 @@ what makes "fewer false S" distinguishable from "S erased". Counted sources: COR
 Not pursued. The audit produced no new testable idea, and nothing about round 6's reasons for failure has changed.
 
 ## 10. Amendments
-(none yet)
+- **2026-12-20, A-FIT (before any gate was scored).** Seen: distributions of the measurements on clean and injected CORE
+  cells. The fit needs genuine *attenuated* ECG as a counter-example, otherwise an amplitude limit alone would satisfy it. CORE
+  recordings are therefore also injected with the readable signal scaled to 5, 10 and 15 % plus 10 uV white noise over the same 3
+  min. Limits of G1: amplitude = 0.1 % quantile of clean CORE cells with beats; shape limits = the least strict values that
+  keep at most 1 % of attenuated-ECG cells. Limits of G2: 0.1 % quantiles of clean CORE.
+- **2026-12-20, CinC 2011** is not used at all (announced as development data in the reservation; the protocol's development
+  list does not need it).

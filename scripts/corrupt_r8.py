@@ -8,6 +8,7 @@ import numpy as np
 
 # no_ecg: the heart signal is removed completely, so every detection inside is an artefact
 NO_ECG = ("off_flat", "off_lsb", "off_white20", "off_white50", "off_residue", "off_hum", "off_drift", "rail")
+LOW = ("low_5", "low_10", "low_15")
 KEEPS_ECG = ("step", "clip", "em_0dB", "em_-6dB", "gain_fade")
 
 
@@ -57,6 +58,8 @@ def corrupt(raw, fs, kind, a, b, rng):
         y = s + e * (p / np.sqrt(8)) / (e.std() + 1e-9) * 10 ** (-float(kind[3:-2]) / 20)
     elif kind == "gain_fade":
         y = lvl + (x[a:b] - lvl) * np.linspace(1, 0.02, n)
+    elif kind.startswith("low_"):  # readable ECG at a few percent of its size (poor contact), not a failure to remove
+        y = lvl + (x[a:b] - lvl) * float(kind[4:]) / 100 + rng.normal(0, 0.01, n)
     else:
         raise ValueError(kind)
     x[a:b] = y
