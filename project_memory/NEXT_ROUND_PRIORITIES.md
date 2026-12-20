@@ -1,33 +1,33 @@
-# Next round priorities (written at the end of round 6, 2026-12-19)
+# Next round priorities (written at the end of round 7, 2026-12-20)
 
-Evidence: `research/ROUND6_CRITICAL_REVIEW.md` and `experiments/INDEPENDENT_TEST_REPORT_R6.md`.
+Evidence: `research/ROUND7_CRITICAL_REVIEW.md`, `experiments/INDEPENDENT_TEST_REPORT_R7.md`.
 
-## Before any experiment
-1. **Fix the selection rule's measurement gaps.** Freeze these before results.
-   - Drop or replace C7's NH S-precision term. NH S labels are excluded under A-NH, so the term is vacuous.
-   - Pre-declare the false-V/h split: on N/S beats, on Q beats, on extra detections.
-   - State whether each target needs the point estimate or the CI lower bound.
-2. **Reserve a new external benchmark.** L6 is consumed: Icentia sample and CPSC 2021.
-   - A different Icentia subject sample is not independent in kind (same device and population). Say so if
-     it is used.
+## Ranked
+1. **Lead-off check (no learning).**
+   - **Why:** after the electrodes come off, S2 calls about 40 % of residual "beats" V: 65.6 against 5.4 false V/h on
+     nsrdb. The noise index calls such stretches clean.
+   - **How:** compare event amplitude with the recording's own QRS amplitude; mark events far below it as "no signal",
+     flagged and never shown as a confident normal. Set the limit on CORE, NH and LONG.
+   - **Guard:** real low-amplitude V beats must survive. nsrdb is consumed and cannot confirm it.
+2. **Event validator with a threshold fixed on ambulatory noise.**
+   - **Why:** −16 % at no recall cost; synthetic noise set the threshold too strictly.
+   - **Condition:** the threshold comes from data other than the evaluation set, and the post-hoc value 0.10 is not used.
+3. **Training data with AF and beat labels.**
+   - **Why:** AF false-S is 25–30 % in four populations, mostly in *stable* AF. CORE has AF in 2 of 100 records.
+   - **Do not** add further AF features to CORE. Count the usable training beats *before* planning a candidate.
+4. **Detector sensitivity for V.** 3.1 % of V beats are missed in clean CORE; no classifier can recover them.
+5. **An external V benchmark with many patients.** Ten patients cannot show a lower bound of 0.80.
 
-## Experiments, ranked
-1. **Pre-classification signal-quality gating of detections.**
-   - **Why:** on Icentia, 257 false V/h come from extra detections and 176/h from Q stretches, against 21
-     true V/h.
-   - **Hard constraints:**
-     - clean-CORE V recall;
-     - V recall inside noisy windows, reported separately ("noisy ⇒ Q" must not hide real V).
-2. **AF transition handling.** Smooth AF context across onset and offset.
-   - **Why:** false-S is 0.45 (Icentia) and 0.69 (CPSC) within 10 beats of a transition.
-   - **Constraint:** S recall in non-AF windows next to AF.
-   - **Not allowed:** an "AF ⇒ N" rule.
-3. **Residual-based pre-screens for new features.** Use the AUC on S2's OOF residual, not the univariate
-   AUC. A6 showed a univariate gain that S2 already captured.
+## Process rules learned
+- Every harness path that recomputes features must first return S2's own numbers with nothing changed.
+- If an amendment removes time or beats, report the figure without it as well.
+- `NOISE_LIMIT` strata are relative to the whole recording: check absolute amplitude too.
 
 ## Engineering
-- **24-h RAM:** peak is 1.84 GB against a 2 GB limit. Any new per-beat array needs a memory check first.
-- **Owner tasks (still open):**
-  - Streamlit Community Cloud deployment;
-  - rewriting the AI-use disclosure;
-  - emptying the Recycle Bin from the round-5 cleanup.
+- 24-h peak memory is 1.84 GB against 2 GB.
+
+## Owner tasks (still open)
+- Streamlit Community Cloud deployment and the README link.
+- Rewriting the AI-use disclosure.
+- Emptying the Recycle Bin (about 9 GB from the round-5 cleanup).
+- Deciding whether to merge `round7` into `main`.

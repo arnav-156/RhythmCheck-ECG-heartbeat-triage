@@ -1,3 +1,17 @@
+# Release Status — 2026-12-20 (round 7)
+
+| Item | Status |
+|---|---|
+| Deployed model | S2 unchanged; files byte-identical to the round-5 release 165489f |
+| Serving code | one added function (`features.side_features`), not called; output bit-identical to `main` 44236f3 on all demos |
+| Tests | 75 passed, 1 skipped (dev environment); fresh clone with clean venv at 2d4ede5: all pass, 3 skipped |
+| Refit | model file byte-identical (lightgbm 4.6.0); predictions identical (4.7.0) |
+| Runtime / RAM | 30-min 1.95 s under load; 24-h peak 1.84 GB (limit 2 GB) |
+| Branch | `round7`; not merged into `main`. Recommendation: merge, it adds evidence and tests and changes no prediction |
+| Deployment | not deployed (owner task) |
+
+---
+
 # Release Status — 2026-12-18 (round 5)
 
 ## Round 6 (2026-12-19)

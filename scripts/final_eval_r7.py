@@ -63,22 +63,27 @@ def beats_part(part, z, t, c):
     lab = np.full(len(det), -1); lab[di] = c[ri]
     blk = lambda p: z["noise"][np.minimum(p // int(BLOCK * data.FS), len(z["noise"]) - 1)]
     nd, nr, nb = blk(det), blk(ref), z["noise"]
-    annotated, hours = np.ones(len(det), bool), float(z["hours"])
+    nd[di] = nr[ri]  # A-N2: the reference beat's block decides, so a match never sits in two strata
+    annotated, ann_b, hours = np.ones(len(det), bool), np.ones(len(nb), bool), float(z["hours"])
     if part == "L7-N":  # amendment A-N1
         edges = np.concatenate([[-np.inf], ref, [np.inf]])
-        k = np.searchsorted(edges, det, "right")
-        annotated = (edges[np.minimum(k, len(edges) - 1)] - edges[k - 1] <= 3 * data.FS) | (lab >= 0)
+        def inside(p):
+            k = np.searchsorted(edges, p, "right")
+            return edges[np.minimum(k, len(edges) - 1)] - edges[k - 1] <= 3 * data.FS
+        annotated = inside(det) | (lab >= 0)
+        ann_b = inside((np.arange(len(nb)) + 0.5) * BLOCK * data.FS)  # strata hours: labelled time only, as their counts
         g = np.diff(ref)
         hours = float(g[g <= 3 * data.FS].sum() / data.FS / 3600)
     row = lambda md, mr, h: {**E.v_summary(lab[md], isv[md], (mr & (c == 2)).sum(), h), "V_reviewed": int((md & (lab == 2) & z["review"]).sum()),
                              "S_ref": int((mr & (c == 1)).sum()), "S_called": int((md & (lab == 1) & (z["cls"] == 1)).sum()), "S_reviewed": int((md & (lab == 1) & z["review"]).sum()),
                              "reviewed": int((md & z["review"]).sum()), "events": int(md.sum())}
     out = {"all": row(annotated, np.ones(len(ref), bool), hours), "unannotated_events": int((~annotated).sum()), "unannotated_V_calls": int((isv & ~annotated).sum()),
+           "unannotated_V_by_noise": {nm: int((isv & ~annotated & (nd > lo if lo else nd >= 0) & (nd <= hi)).sum()) for nm, lo, hi in STRATA},
            "recorded_hours": float(z["hours"]), "V_calls_all_hours_false": int((isv & (lab != 2)).sum()), "V_detected": int((lab == 2).sum())}
     for nm, lo, hi in STRATA:
         f = lambda v: (v > lo if lo else v >= 0) & (v <= hi)
-        out[nm] = row(annotated & f(nd), f(nr), float(f(nb).sum() * BLOCK / 3600))
-    out["unmeasured"] = row(annotated & np.isnan(nd), np.isnan(nr), float(np.isnan(nb).sum() * BLOCK / 3600))
+        out[nm] = row(annotated & f(nd), f(nr), float((f(nb) & ann_b).sum() * BLOCK / 3600))
+    out["unmeasured"] = row(annotated & np.isnan(nd), np.isnan(nr), float((np.isnan(nb) & ann_b).sum() * BLOCK / 3600))
     return out
 
 

@@ -12,6 +12,23 @@ shows a calibrated confidence for each beat, raises a **needs human review** fla
 noise, flat lead, impulse spikes and irregular (AF-like) rhythm.
 
 ## Status in one paragraph
+**Round 7 (2026-12-20): no new model; S2 misses all three targets on a third external benchmark.**
+- **Question:** can noisy detections and AF transitions be handled without losing real abnormal beats?
+- **Candidates.** Four, under a rule frozen first ([plan](research/EXPERIMENT_PLAN_R7.md)). **None passed**, so **S2
+  stays deployed**, unchanged.
+  - Two "is this a heartbeat?" filters cut false V by 16 % and 13 % on noisy development recordings at almost no
+    recall cost. The rule asked for 20 %.
+  - Two AF-context features changed nothing near AF boundaries.
+- **External test of S2**, run once, end to end (95 % patient-bootstrap CIs):
+  - CPSC 2020 (10 patients): V recall **91.5 %**, but with a CI of **58.3–97.2** (target: lower bound ≥ 80 %); **216**
+    false V calls per hour;
+  - IRIDIA-AF (60 patients): **25.5 %** of beats in AF falsely called S (21.9–29.5; target ≤ 20 %), **63 %** within 10
+    beats of an AF boundary;
+  - nsrdb (18 healthy people): 5.4 false V per hour where labels exist, **65.6 over all recorded time**. The
+    difference is mostly signal recorded after the electrodes came off, which S2 reads as beats.
+- **Reports:** [independent test](experiments/INDEPENDENT_TEST_REPORT_R7.md),
+  [critical review](research/ROUND7_CRITICAL_REVIEW.md), [ledger](project_memory/EXPERIMENT_LEDGER_R7.md).
+
 **Round 6 (2026-12-19): no new model; first beat-level test of S2 on a new population.**
 - **Setup.** A benchmark was reserved and checksum-locked before any round-6 experiment
   ([protocol](project_memory/ROUND6_PROTOCOL.md)):
@@ -350,7 +367,7 @@ See the **Limitations / model card** tab in the app ([MODEL_CARD.md](MODEL_CARD.
 | `app.py` | Streamlit web app (analyze, results, model card) |
 | `rhythmcheck/` | library: `data`, `dsp` (filter, detector, signal quality), `features` (incl. rhythm context), `model`, `pipeline`, `io`, `metrics` |
 | `scripts/` | download, caches, round-2 experiments/ensembles/final training/evaluation, AF model, noise test, trap demo; round-1 scripts kept |
-| `models/` | deployed round-5 model, kept through round 6 (LightGBM text with ATR/PDEV blocks, CNN numpy weights, AF model, vector calibrator, τ); `models/round3/`, `models/round2/`, `models/round1/` previous models |
+| `models/` | deployed round-5 model, kept through round 7 (LightGBM text with ATR/PDEV blocks, CNN numpy weights, AF model, vector calibrator, τ); `models/round3/`, `models/round2/`, `models/round1/` previous models |
 | `demo/` | 60 s excerpts of DS2 records with reference labels |
 | `results/` | dev-CV tables (`cv_r2.json`, `cv_r3.json`), final evaluations (`final_r2_*.json`, `final_r3_*.json`), figures; round 1 files kept |
 | `research/`, `planning/`, `experiments/`, `verification/`, `project_memory/` | research reports, protocol and decision log, task ledger, experiment and verification records, persistent memory |

@@ -158,3 +158,11 @@ Full comparison of 9 candidates: `research/DATASET_RESERVATION_R4.md`. Protocol:
   4. label-free validity gate (detector Se ≥ 0.99);
   5. one final run after the round-5 pick is committed.
 - No VitalDB, MGH/MF or SHDB-AF waveform may be used in development.
+
+## Round-7 reservation (2026-12-20): L7, consumed
+- L7-V = CPSC 2020 training set (10 patients; V and S positions only; licence not stated). L7-N = nsrdb (18 subjects).
+  L7-AF = IRIDIA-AF, 60 random patients, first day (CC BY 4.0).
+- Files: `benchmarks/r7_reservation.json` (checksums), `r7_validity.json` (gate, all three parts passed), `r7_manifest.json`
+  (label counts). Report: `research/DATASET_RESERVATION_R7.md`.
+- Run once on 2026-12-20 with S2. Not to be used for a new test or for selection.
+- Rejected: sddb (incomplete beat audit), and others in `research/DATASET_RESEARCH_R7.md`.

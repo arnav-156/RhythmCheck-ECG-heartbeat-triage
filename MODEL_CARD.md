@@ -1,4 +1,18 @@
-# Limitations & Model Card (round 5 model, S2; still deployed after round 6)
+# Limitations & Model Card (round 5 model, S2; still deployed after round 7)
+
+> **Round 7 summary.** No candidate passed the frozen rule, so the model is unchanged. S2 **missed all three** external
+> targets, run once, end to end:
+> - **V recall** (CPSC 2020, 10 patients): 91.5 %, CI 58.3–97.2. One patient with 3,325 V beats: 42.7 %.
+> - **False V calls:** 216 per hour (CPSC 2020), 173 in clean signal and over 1,000 in noise.
+> - **Beats in AF called S** (IRIDIA-AF, 50 patients with AF): 25.5 % (21.9–29.5), and 63.3 % within 10 beats of an AF
+>   start or end.
+>
+> **Known defect: removed electrodes.** When a lead comes off during a recording, the detector finds "beats" in the
+> residual signal and S2 calls about 40 % of them V. The app warns that part of the recording is flat, but does not mark
+> these beats. In healthy people (nsrdb) this raises false V from 5.4 to 65.6 per hour. Cut such stretches from a
+> recording before upload.
+>
+> Report: `experiments/INDEPENDENT_TEST_REPORT_R7.md`.
 
 > **Round 6 summary.** No candidate passed the frozen rule, so the model is unchanged.
 >

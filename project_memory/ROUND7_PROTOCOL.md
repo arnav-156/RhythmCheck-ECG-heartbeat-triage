@@ -112,3 +112,7 @@ Any later change is added here with its date, reason and what had already been s
   `dsp.noise_index`; clean ≤ 0.025 (the deployed `NOISE_LIMIT`), moderate 0.025–0.05, heavy > 0.05. A reference
   beat takes the stratum of its own block, so beats the detector missed are included. Blocks with too little signal
   between QRS complexes to measure are counted as `unmeasured`.
+- **2026-12-20, analysis fix (after the L7 run, before any L7 metric was seen).** The report script stopped on an
+  assertion: a detection and the reference beat it matches can lie in neighbouring noise blocks, so one beat was counted
+  in two strata. As A-N2 says, the reference beat's block decides; the matched detection now takes it. Saved model
+  outputs were not recomputed. Pooled figures cannot change.

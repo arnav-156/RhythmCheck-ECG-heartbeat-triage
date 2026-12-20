@@ -1,0 +1,8595 @@
+{
+ "L7-V": {
+  "summary": {
+   "all": {
+    "V_recall": {
+     "est": 0.9149967071220246,
+     "lo": 0.5833468950319242,
+     "hi": 0.9722534616617612,
+     "patients": 8
+    },
+    "V_precision": {
+     "est": 0.42449968355121015,
+     "lo": 0.1165580565118654,
+     "hi": 0.6124112780024686,
+     "patients": 10
+    },
+    "false_V_per_h": {
+     "est": 216.01825341953668,
+     "lo": 95.10309733709556,
+     "hi": 375.8266065183258,
+     "patients": 10
+    },
+    "V_capture": {
+     "est": 0.9713990027283846,
+     "lo": 0.960857816571076,
+     "hi": 0.9842526000112809,
+     "patients": 8
+    },
+    "S_recall": {
+     "est": 0.8257270820341289,
+     "lo": 0.5965040361455973,
+     "hi": 0.9745947109857829,
+     "patients": 10
+    },
+    "S_capture": {
+     "est": 0.9903622654345484,
+     "lo": 0.9646061065519455,
+     "hi": 0.9982885355710684,
+     "patients": 10
+    },
+    "reviewed_share": {
+     "est": 0.31587877911718043,
+     "lo": 0.17654867403469843,
+     "hi": 0.4423415471948592,
+     "patients": 10
+    },
+    "missed_true_V": 3614,
+    "counts": {
+     "true_V": 38902,
+     "false_on_N": 0,
+     "false_on_S": 1658,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 51082,
+     "excluded_label": 0,
+     "ref_V": 42516,
+     "S_ref": 17639,
+     "hours": 244.14603472222223,
+     "events": 1079088
+    },
+    "per_h": {
+     "false_on_N": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 10
+     },
+     "false_on_S": {
+      "est": 6.791017523124608,
+      "lo": 0.21961757852440864,
+      "hi": 18.439224247312193,
+      "patients": 10
+     },
+     "false_on_F": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 10
+     },
+     "false_on_Q": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 10
+     },
+     "false_on_extra": {
+      "est": 209.22723589641205,
+      "lo": 88.60131091549023,
+      "hi": 368.9946646268477,
+      "patients": 10
+     }
+    }
+   },
+   "clean": {
+    "V_recall": {
+     "est": 0.916396144433901,
+     "lo": 0.5898607261198876,
+     "hi": 0.9727460012835143,
+     "patients": 8
+    },
+    "V_precision": {
+     "est": 0.4757139338630854,
+     "lo": 0.14126270890056752,
+     "hi": 0.6835623953629174,
+     "patients": 10
+    },
+    "false_V_per_h": {
+     "est": 172.87522818682382,
+     "lo": 66.78293201037341,
+     "hi": 322.1492678634008,
+     "patients": 10
+    },
+    "V_capture": {
+     "est": 0.9712580532387755,
+     "lo": 0.9612003276818124,
+     "hi": 0.984882291965696,
+     "patients": 8
+    },
+    "S_recall": {
+     "est": 0.8305312317571512,
+     "lo": 0.6005382967094821,
+     "hi": 0.9789449129904532,
+     "patients": 10
+    },
+    "S_capture": {
+     "est": 0.9911266783420899,
+     "lo": 0.9656042338155347,
+     "hi": 0.9985309124550715,
+     "patients": 10
+    },
+    "reviewed_share": {
+     "est": 0.2900866011501235,
+     "lo": 0.1524672610302507,
+     "hi": 0.41991831099276133,
+     "patients": 10
+    },
+    "missed_true_V": 3348,
+    "counts": {
+     "true_V": 36698,
+     "false_on_N": 0,
+     "false_on_S": 1602,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 38843,
+     "excluded_label": 0,
+     "ref_V": 40046,
+     "S_ref": 17130,
+     "hours": 233.95486111111111,
+     "events": 1009109
+    },
+    "per_h": {
+     "false_on_N": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 10
+     },
+     "false_on_S": {
+      "est": 6.847474732483415,
+      "lo": 0.2067537746059092,
+      "hi": 18.907370742836363,
+      "patients": 10
+     },
+     "false_on_F": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 10
+     },
+     "false_on_Q": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 10
+     },
+     "false_on_extra": {
+      "est": 166.0277534543404,
+      "lo": 62.94355188131248,
+      "hi": 316.102129593673,
+      "patients": 10
+     }
+    }
+   },
+   "moderate": {
+    "V_recall": {
+     "est": 0.8854748603351955,
+     "lo": 0.5044642857142857,
+     "hi": 0.9675951403918042,
+     "patients": 6
+    },
+    "V_precision": {
+     "est": 0.1781232440531935,
+     "lo": 0.028477422695881625,
+     "hi": 0.2725459369873642,
+     "patients": 9
+    },
+    "false_V_per_h": {
+     "est": 1023.7718729747245,
+     "lo": 733.1052313595308,
+     "hi": 1346.6501846849533,
+     "patients": 9
+    },
+    "V_capture": {
+     "est": 0.9725325884543762,
+     "lo": 0.9427083333333334,
+     "hi": 0.9834562621536217,
+     "patients": 6
+    },
+    "S_recall": {
+     "est": 0.6680497925311203,
+     "lo": 0.29030917171098003,
+     "hi": 0.8503184713375797,
+     "patients": 6
+    },
+    "S_capture": {
+     "est": 0.9688796680497925,
+     "lo": 0.9408212058212059,
+     "hi": 1.0,
+     "patients": 6
+    },
+    "reviewed_share": {
+     "est": 0.6491946877649053,
+     "lo": 0.6025711867981878,
+     "hi": 0.688443410841056,
+     "patients": 9
+    },
+    "missed_true_V": 246,
+    "counts": {
+     "true_V": 1902,
+     "false_on_N": 0,
+     "false_on_S": 52,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 8724,
+     "excluded_label": 0,
+     "ref_V": 2148,
+     "S_ref": 482,
+     "hours": 8.572222222222223,
+     "events": 56624
+    },
+    "per_h": {
+     "false_on_N": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 9
+     },
+     "false_on_S": {
+      "est": 6.066104990278678,
+      "lo": 0.0,
+      "hi": 11.998582115500328,
+      "patients": 9
+     },
+     "false_on_F": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 9
+     },
+     "false_on_Q": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 9
+     },
+     "false_on_extra": {
+      "est": 1017.7057679844459,
+      "lo": 728.4397174518436,
+      "hi": 1338.5670589125582,
+      "patients": 9
+     }
+    }
+   },
+   "heavy": {
+    "V_recall": {
+     "est": 0.937888198757764,
+     "lo": 0.5774241603466955,
+     "hi": 0.9715977443609024,
+     "patients": 5
+    },
+    "V_precision": {
+     "est": 0.07903690133472913,
+     "lo": 0.008375085669608505,
+     "hi": 0.1148224452048006,
+     "patients": 9
+    },
+    "false_V_per_h": {
+     "est": 2175.766423357664,
+     "lo": 1839.85642182179,
+     "hi": 2551.865034313893,
+     "patients": 9
+    },
+    "V_capture": {
+     "est": 0.9813664596273292,
+     "lo": 0.979469632164243,
+     "hi": 1.0,
+     "patients": 5
+    },
+    "S_recall": {
+     "est": 0.5925925925925926,
+     "lo": 0.0,
+     "hi": 0.9553571428571429,
+     "patients": 4
+    },
+    "S_capture": {
+     "est": 0.8888888888888888,
+     "lo": 0.8666666666666667,
+     "hi": 1.0,
+     "patients": 4
+    },
+    "reviewed_share": {
+     "est": 0.8515162860351928,
+     "lo": 0.8265695648128931,
+     "hi": 0.8749277900359491,
+     "patients": 9
+    },
+    "missed_true_V": 20,
+    "counts": {
+     "true_V": 302,
+     "false_on_N": 0,
+     "false_on_S": 4,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 3515,
+     "excluded_label": 0,
+     "ref_V": 322,
+     "S_ref": 27,
+     "hours": 1.617361111111111,
+     "events": 13355
+    },
+    "per_h": {
+     "false_on_N": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 9
+     },
+     "false_on_S": {
+      "est": 2.473164448261056,
+      "lo": 0.0,
+      "hi": 5.383177570093458,
+      "patients": 9
+     },
+     "false_on_F": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 9
+     },
+     "false_on_Q": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 9
+     },
+     "false_on_extra": {
+      "est": 2173.293258909403,
+      "lo": 1839.85642182179,
+      "hi": 2546.483594854639,
+      "patients": 9
+     }
+    }
+   },
+   "unmeasured": {
+    "V_recall": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "V_precision": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "false_V_per_h": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "V_capture": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "S_recall": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "S_capture": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "reviewed_share": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "missed_true_V": 0,
+    "counts": {
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "excluded_label": 0,
+     "ref_V": 0,
+     "S_ref": 0,
+     "hours": 0.0,
+     "events": 0
+    },
+    "per_h": {
+     "false_on_N": {
+      "est": "NOT_MEASURABLE",
+      "lo": "NOT_MEASURABLE",
+      "hi": "NOT_MEASURABLE",
+      "patients": 0
+     },
+     "false_on_S": {
+      "est": "NOT_MEASURABLE",
+      "lo": "NOT_MEASURABLE",
+      "hi": "NOT_MEASURABLE",
+      "patients": 0
+     },
+     "false_on_F": {
+      "est": "NOT_MEASURABLE",
+      "lo": "NOT_MEASURABLE",
+      "hi": "NOT_MEASURABLE",
+      "patients": 0
+     },
+     "false_on_Q": {
+      "est": "NOT_MEASURABLE",
+      "lo": "NOT_MEASURABLE",
+      "hi": "NOT_MEASURABLE",
+      "patients": 0
+     },
+     "false_on_extra": {
+      "est": "NOT_MEASURABLE",
+      "lo": "NOT_MEASURABLE",
+      "hi": "NOT_MEASURABLE",
+      "patients": 0
+     }
+    }
+   },
+   "false_V_per_recorded_h": {
+    "est": 216.01825341953668,
+    "lo": 95.10309733709556,
+    "hi": 375.8266065183258,
+    "patients": 10
+   },
+   "note": "false_on_extra = V calls on no label: normal beats are not labelled, so beats and extra detections cannot be separated (split NOT_MEASURABLE)"
+  },
+  "per_patient": {
+   "A01": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1889,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 25.885883333333332,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 72.97413712622001,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 72.97413712622001,
+     "V_reviewed": 0,
+     "S_ref": 25,
+     "S_called": 25,
+     "S_reviewed": 25,
+     "reviewed": 4642,
+     "events": 111709
+    },
+    "unannotated_events": 0,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 25.885883333333332,
+    "V_calls_all_hours_false": 1889,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1136,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 25.26388888888889,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 44.96536558548653,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 44.96536558548653,
+     "V_reviewed": 0,
+     "S_ref": 23,
+     "S_called": 23,
+     "S_reviewed": 23,
+     "reviewed": 3061,
+     "events": 108179
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 647,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.5895833333333333,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 1097.3851590106008,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 1097.3851590106008,
+     "V_reviewed": 0,
+     "S_ref": 2,
+     "S_called": 2,
+     "S_reviewed": 2,
+     "reviewed": 1400,
+     "events": 3304
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 106,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.03194444444444444,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 3318.2608695652175,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 3318.2608695652175,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 181,
+     "events": 226
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "A02": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 3940,
+     "false_on_N": 0,
+     "false_on_S": 1,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 17841,
+     "ref_V": 4425,
+     "missed_or_relabelled_V": 485,
+     "hours": 22.829166666666666,
+     "V_recall": 0.8903954802259887,
+     "V_precision": 0.18088329813607565,
+     "false_V_per_h": 781.5440773863844,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.043803613798138345,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 781.5002737725863,
+     "V_reviewed": 4355,
+     "S_ref": 15,
+     "S_called": 9,
+     "S_reviewed": 14,
+     "reviewed": 65945,
+     "events": 120382
+    },
+    "unannotated_events": 0,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 22.829166666666666,
+    "V_calls_all_hours_false": 17842,
+    "V_detected": 4408,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 3888,
+     "false_on_N": 0,
+     "false_on_S": 1,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 16946,
+     "ref_V": 4362,
+     "missed_or_relabelled_V": 474,
+     "hours": 22.544444444444444,
+     "V_recall": 0.8913342503438789,
+     "V_precision": 0.18660907127429804,
+     "false_V_per_h": 751.71513060621,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.04435682602267127,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 751.6707737801873,
+     "V_reviewed": 4294,
+     "S_ref": 15,
+     "S_called": 9,
+     "S_reviewed": 14,
+     "reviewed": 64160,
+     "events": 118054
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 50,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 800,
+     "ref_V": 60,
+     "missed_or_relabelled_V": 10,
+     "hours": 0.2625,
+     "V_recall": 0.8333333333333334,
+     "V_precision": 0.058823529411764705,
+     "false_V_per_h": 3047.6190476190477,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 3047.6190476190477,
+     "V_reviewed": 58,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 1613,
+     "events": 2131
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 2,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 95,
+     "ref_V": 3,
+     "missed_or_relabelled_V": 1,
+     "hours": 0.022222222222222223,
+     "V_recall": 0.6666666666666666,
+     "V_precision": 0.020618556701030927,
+     "false_V_per_h": 4275.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 4275.0,
+     "V_reviewed": 3,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 172,
+     "events": 197
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "A03": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 375,
+     "false_on_N": 0,
+     "false_on_S": 24,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 5935,
+     "ref_V": 392,
+     "missed_or_relabelled_V": 17,
+     "hours": 24.701431944444444,
+     "V_recall": 0.9566326530612245,
+     "V_precision": 0.05920429428481212,
+     "false_V_per_h": 241.2410751490959,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.9716035918070652,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 240.26947155728882,
+     "V_reviewed": 388,
+     "S_ref": 39,
+     "S_called": 14,
+     "S_reviewed": 39,
+     "reviewed": 76119,
+     "events": 141268
+    },
+    "unannotated_events": 0,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 24.701431944444444,
+    "V_calls_all_hours_false": 5959,
+    "V_detected": 388,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 358,
+     "false_on_N": 0,
+     "false_on_S": 24,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 4608,
+     "ref_V": 374,
+     "missed_or_relabelled_V": 16,
+     "hours": 23.514583333333334,
+     "V_recall": 0.9572192513368984,
+     "V_precision": 0.07174348697394789,
+     "false_V_per_h": 196.98414104722247,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 1.0206432178612563,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 195.96349782936122,
+     "V_reviewed": 370,
+     "S_ref": 39,
+     "S_called": 14,
+     "S_reviewed": 39,
+     "reviewed": 70433,
+     "events": 132992
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 15,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1027,
+     "ref_V": 16,
+     "missed_or_relabelled_V": 1,
+     "hours": 1.0451388888888888,
+     "V_recall": 0.9375,
+     "V_precision": 0.014395393474088292,
+     "false_V_per_h": 982.6445182724253,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 982.6445182724253,
+     "V_reviewed": 16,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 4739,
+     "events": 7163
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 2,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 300,
+     "ref_V": 2,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.14166666666666666,
+     "V_recall": 1.0,
+     "V_precision": 0.006622516556291391,
+     "false_V_per_h": 2117.6470588235293,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 2117.6470588235293,
+     "V_reviewed": 2,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 947,
+     "events": 1113
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "A04": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 18190,
+     "false_on_N": 0,
+     "false_on_S": 1351,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 3386,
+     "ref_V": 19047,
+     "missed_or_relabelled_V": 857,
+     "hours": 24.514166666666668,
+     "V_recall": 0.9550060376962252,
+     "V_precision": 0.7933877088149344,
+     "false_V_per_h": 193.23520413366418,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 55.11099024373661,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 138.12421388992757,
+     "V_reviewed": 18267,
+     "S_ref": 3354,
+     "S_called": 1992,
+     "S_reviewed": 3351,
+     "reviewed": 34524,
+     "events": 104674
+    },
+    "unannotated_events": 0,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 24.514166666666668,
+    "V_calls_all_hours_false": 4737,
+    "V_detected": 18267,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 17888,
+     "false_on_N": 0,
+     "false_on_S": 1339,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 2521,
+     "ref_V": 18716,
+     "missed_or_relabelled_V": 828,
+     "hours": 24.0875,
+     "V_recall": 0.9557597777302842,
+     "V_precision": 0.8225124149347066,
+     "false_V_per_h": 160.24909185262067,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 55.588998443175925,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 104.66009340944474,
+     "V_reviewed": 17956,
+     "S_ref": 3330,
+     "S_called": 1981,
+     "S_reviewed": 3327,
+     "reviewed": 32249,
+     "events": 101774
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 295,
+     "false_on_N": 0,
+     "false_on_S": 11,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 697,
+     "ref_V": 324,
+     "missed_or_relabelled_V": 29,
+     "hours": 0.38263888888888886,
+     "V_recall": 0.9104938271604939,
+     "V_precision": 0.29411764705882354,
+     "false_V_per_h": 1850.3085299455536,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 28.747731397459166,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 1821.5607985480945,
+     "V_reviewed": 304,
+     "S_ref": 23,
+     "S_called": 11,
+     "S_reviewed": 23,
+     "reviewed": 1947,
+     "events": 2535
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 7,
+     "false_on_N": 0,
+     "false_on_S": 1,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 168,
+     "ref_V": 7,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.04375,
+     "V_recall": 1.0,
+     "V_precision": 0.03977272727272727,
+     "false_V_per_h": 3862.857142857143,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 22.857142857142858,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 3840.0000000000005,
+     "V_reviewed": 7,
+     "S_ref": 1,
+     "S_called": 0,
+     "S_reviewed": 1,
+     "reviewed": 328,
+     "events": 365
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "A05": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 1,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 25,
+     "ref_V": 1,
+     "missed_or_relabelled_V": 0,
+     "hours": 23.573698611111112,
+     "V_recall": 1.0,
+     "V_precision": 0.038461538461538464,
+     "false_V_per_h": 1.060503929078682,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 1.060503929078682,
+     "V_reviewed": 1,
+     "S_ref": 24,
+     "S_called": 24,
+     "S_reviewed": 24,
+     "reviewed": 3024,
+     "events": 94679
+    },
+    "unannotated_events": 0,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 23.573698611111112,
+    "V_calls_all_hours_false": 25,
+    "V_detected": 1,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 1,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 25,
+     "ref_V": 1,
+     "missed_or_relabelled_V": 0,
+     "hours": 23.573611111111113,
+     "V_recall": 1.0,
+     "V_precision": 0.038461538461538464,
+     "false_V_per_h": 1.0605078654333353,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 1.0605078654333353,
+     "V_reviewed": 1,
+     "S_ref": 24,
+     "S_called": 24,
+     "S_reviewed": 24,
+     "reviewed": 3024,
+     "events": 94679
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "A06": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1450,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 24.588631944444444,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 58.97034057348657,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 58.97034057348657,
+     "V_reviewed": 0,
+     "S_ref": 6,
+     "S_called": 6,
+     "S_reviewed": 6,
+     "reviewed": 6705,
+     "events": 81537
+    },
+    "unannotated_events": 0,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 24.588631944444444,
+    "V_calls_all_hours_false": 1450,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1241,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 24.06111111111111,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 51.577003001616255,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 51.577003001616255,
+     "V_reviewed": 0,
+     "S_ref": 5,
+     "S_called": 5,
+     "S_reviewed": 5,
+     "reviewed": 4771,
+     "events": 78541
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 196,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.5138888888888888,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 381.4054054054054,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 381.4054054054054,
+     "V_reviewed": 0,
+     "S_ref": 1,
+     "S_called": 1,
+     "S_reviewed": 1,
+     "reviewed": 1834,
+     "events": 2890
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 13,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.013194444444444444,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 985.2631578947369,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 985.2631578947369,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 100,
+     "events": 106
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "A07": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 14828,
+     "false_on_N": 0,
+     "false_on_S": 225,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 12140,
+     "ref_V": 15162,
+     "missed_or_relabelled_V": 334,
+     "hours": 23.10972222222222,
+     "V_recall": 0.9779712438992217,
+     "V_precision": 0.5452873901371676,
+     "false_V_per_h": 535.0561932808463,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 9.736162028968087,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 525.3200312518782,
+     "V_reviewed": 14863,
+     "S_ref": 3471,
+     "S_called": 2082,
+     "S_reviewed": 3342,
+     "reviewed": 46823,
+     "events": 110458
+    },
+    "unannotated_events": 0,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 23.10972222222222,
+    "V_calls_all_hours_false": 12365,
+    "V_detected": 14864,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 13149,
+     "false_on_N": 0,
+     "false_on_S": 192,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 7256,
+     "ref_V": 13432,
+     "missed_or_relabelled_V": 283,
+     "hours": 20.115277777777777,
+     "V_recall": 0.9789309112567004,
+     "V_precision": 0.6383939408651745,
+     "false_V_per_h": 370.26582890285164,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 9.544983774079956,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 360.72084512877166,
+     "V_reviewed": 13163,
+     "S_ref": 3320,
+     "S_called": 2039,
+     "S_reviewed": 3200,
+     "reviewed": 31937,
+     "events": 89746
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 1399,
+     "false_on_N": 0,
+     "false_on_S": 30,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 2946,
+     "ref_V": 1440,
+     "missed_or_relabelled_V": 41,
+     "hours": 2.15,
+     "V_recall": 0.9715277777777778,
+     "V_precision": 0.3197714285714286,
+     "false_V_per_h": 1384.1860465116279,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 13.953488372093023,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 1370.2325581395348,
+     "V_reviewed": 1416,
+     "S_ref": 136,
+     "S_called": 37,
+     "S_reviewed": 129,
+     "reviewed": 8846,
+     "events": 13707
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 280,
+     "false_on_N": 0,
+     "false_on_S": 3,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1938,
+     "ref_V": 290,
+     "missed_or_relabelled_V": 10,
+     "hours": 0.8444444444444444,
+     "V_recall": 0.9655172413793104,
+     "V_precision": 0.1260693381359748,
+     "false_V_per_h": 2298.5526315789475,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 3.5526315789473686,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 2295.0,
+     "V_reviewed": 284,
+     "S_ref": 15,
+     "S_called": 6,
+     "S_reviewed": 13,
+     "reviewed": 6040,
+     "events": 7005
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "A08": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 1421,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 6070,
+     "ref_V": 3325,
+     "missed_or_relabelled_V": 1904,
+     "hours": 25.461111111111112,
+     "V_recall": 0.42736842105263156,
+     "V_precision": 0.1896942998264584,
+     "false_V_per_h": 238.40279293039492,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 238.40279293039492,
+     "V_reviewed": 3263,
+     "S_ref": 2,
+     "S_called": 1,
+     "S_reviewed": 2,
+     "reviewed": 73233,
+     "events": 132418
+    },
+    "unannotated_events": 0,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 25.461111111111112,
+    "V_calls_all_hours_false": 6070,
+    "V_detected": 3311,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 1273,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 3498,
+     "ref_V": 3007,
+     "missed_or_relabelled_V": 1734,
+     "hours": 22.81111111111111,
+     "V_recall": 0.4233455271034253,
+     "V_precision": 0.2668203730874031,
+     "false_V_per_h": 153.346322454944,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 153.346322454944,
+     "V_reviewed": 2958,
+     "S_ref": 2,
+     "S_called": 1,
+     "S_reviewed": 2,
+     "reviewed": 59872,
+     "events": 112883
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 137,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1798,
+     "ref_V": 298,
+     "missed_or_relabelled_V": 161,
+     "hours": 2.229861111111111,
+     "V_recall": 0.4597315436241611,
+     "V_precision": 0.07080103359173126,
+     "false_V_per_h": 806.3282466521333,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 806.3282466521333,
+     "V_reviewed": 285,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 10471,
+     "events": 16005
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 11,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 774,
+     "ref_V": 20,
+     "missed_or_relabelled_V": 9,
+     "hours": 0.4201388888888889,
+     "V_recall": 0.55,
+     "V_precision": 0.014012738853503185,
+     "false_V_per_h": 1842.2479338842975,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 1842.2479338842975,
+     "V_reviewed": 20,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 2890,
+     "events": 3530
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "A09": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 2,
+     "false_on_N": 0,
+     "false_on_S": 4,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1081,
+     "ref_V": 2,
+     "missed_or_relabelled_V": 0,
+     "hours": 25.83972222222222,
+     "V_recall": 1.0,
+     "V_precision": 0.0018399264029438822,
+     "false_V_per_h": 41.98961547144255,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.1548004257011707,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 41.83481504574138,
+     "V_reviewed": 2,
+     "S_ref": 1460,
+     "S_called": 1365,
+     "S_reviewed": 1449,
+     "reviewed": 7940,
+     "events": 92622
+    },
+    "unannotated_events": 0,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 25.83972222222222,
+    "V_calls_all_hours_false": 1085,
+    "V_detected": 2,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 2,
+     "false_on_N": 0,
+     "false_on_S": 4,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 786,
+     "ref_V": 2,
+     "missed_or_relabelled_V": 0,
+     "hours": 25.197222222222223,
+     "V_recall": 1.0,
+     "V_precision": 0.0025252525252525255,
+     "false_V_per_h": 31.3526623305038,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.1587476573696395,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 31.193914673134163,
+     "V_reviewed": 2,
+     "S_ref": 1448,
+     "S_called": 1355,
+     "S_reviewed": 1438,
+     "reviewed": 5615,
+     "events": 88584
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 255,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.6006944444444444,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 424.50867052023125,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 424.50867052023125,
+     "V_reviewed": 0,
+     "S_ref": 11,
+     "S_called": 9,
+     "S_reviewed": 10,
+     "reviewed": 2035,
+     "events": 3699
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 40,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.041666666666666664,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 960.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 960.0,
+     "V_reviewed": 0,
+     "S_ref": 1,
+     "S_called": 1,
+     "S_reviewed": 1,
+     "reviewed": 290,
+     "events": 339
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "A10": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 145,
+     "false_on_N": 0,
+     "false_on_S": 53,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1265,
+     "ref_V": 162,
+     "missed_or_relabelled_V": 17,
+     "hours": 23.6425,
+     "V_recall": 0.8950617283950617,
+     "V_precision": 0.09911141490088858,
+     "false_V_per_h": 55.7470656656445,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 2.241725705826372,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 53.50533995981813,
+     "V_reviewed": 161,
+     "S_ref": 9243,
+     "S_called": 9047,
+     "S_reviewed": 9217,
+     "reviewed": 21906,
+     "events": 89341
+    },
+    "unannotated_events": 0,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 23.6425,
+    "V_calls_all_hours_false": 1318,
+    "V_detected": 162,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 139,
+     "false_on_N": 0,
+     "false_on_S": 42,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 826,
+     "ref_V": 152,
+     "missed_or_relabelled_V": 13,
+     "hours": 22.78611111111111,
+     "V_recall": 0.9144736842105263,
+     "V_precision": 0.13803376365441908,
+     "false_V_per_h": 38.09338047055955,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 1.8432280872851396,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 36.25015238327441,
+     "V_reviewed": 151,
+     "S_ref": 8924,
+     "S_called": 8776,
+     "S_reviewed": 8906,
+     "reviewed": 17607,
+     "events": 83677
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 6,
+     "false_on_N": 0,
+     "false_on_S": 11,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 358,
+     "ref_V": 10,
+     "missed_or_relabelled_V": 4,
+     "hours": 0.7979166666666667,
+     "V_recall": 0.6,
+     "V_precision": 0.016,
+     "false_V_per_h": 462.45430809399477,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 13.785900783289817,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 448.66840731070494,
+     "V_reviewed": 10,
+     "S_ref": 309,
+     "S_called": 262,
+     "S_reviewed": 302,
+     "reviewed": 3875,
+     "events": 5190
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 81,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.058333333333333334,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 1388.5714285714284,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 1388.5714285714284,
+     "V_reviewed": 0,
+     "S_ref": 10,
+     "S_called": 9,
+     "S_reviewed": 9,
+     "reviewed": 424,
+     "events": 474
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   }
+  }
+ },
+ "L7-N": {
+  "summary": {
+   "all": {
+    "V_recall": {
+     "est": 0.6923076923076923,
+     "lo": 0.2207729468599034,
+     "hi": 0.8333333333333334,
+     "patients": 5
+    },
+    "V_precision": {
+     "est": 0.008624820316243412,
+     "lo": 0.0004780000584388428,
+     "hi": 0.32998281786941536,
+     "patients": 18
+    },
+    "false_V_per_h": {
+     "est": 5.409855533092369,
+     "lo": 0.16696122176423506,
+     "hi": 15.791944388283579,
+     "patients": 18
+    },
+    "V_capture": {
+     "est": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "patients": 5
+    },
+    "S_recall": {
+     "est": 0.9247311827956989,
+     "lo": 0.8297742605085625,
+     "hi": 0.978494623655914,
+     "patients": 15
+    },
+    "S_capture": {
+     "est": 0.967741935483871,
+     "lo": 0.9032258064516129,
+     "hi": 1.0,
+     "patients": 15
+    },
+    "reviewed_share": {
+     "est": 0.08255761963244053,
+     "lo": 0.053352199032106765,
+     "hi": 0.1163308032934587,
+     "patients": 18
+    },
+    "missed_true_V": 8,
+    "counts": {
+     "true_V": 18,
+     "false_on_N": 667,
+     "false_on_S": 1,
+     "false_on_F": 2,
+     "false_on_Q": 0,
+     "false_on_extra": 1399,
+     "excluded_label": 0,
+     "ref_V": 26,
+     "S_ref": 93,
+     "hours": 382.4501388888889,
+     "events": 1731094
+    },
+    "per_h": {
+     "false_on_N": {
+      "est": 1.7440181926402174,
+      "lo": 0.04173398798611317,
+      "hi": 5.081373016976666,
+      "patients": 18
+     },
+     "false_on_S": {
+      "est": 0.002614719928995828,
+      "lo": 0.0,
+      "hi": 0.007971775451081645,
+      "patients": 18
+     },
+     "false_on_F": {
+      "est": 0.005229439857991656,
+      "lo": 0.0,
+      "hi": 0.015779283072654054,
+      "patients": 18
+     },
+     "false_on_Q": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 18
+     },
+     "false_on_extra": {
+      "est": 3.6579931806651635,
+      "lo": 0.10463340588171377,
+      "hi": 10.708536750123503,
+      "patients": 18
+     }
+    }
+   },
+   "clean": {
+    "V_recall": {
+     "est": 0.6923076923076923,
+     "lo": 0.2207729468599034,
+     "hi": 0.8333333333333334,
+     "patients": 5
+    },
+    "V_precision": {
+     "est": 0.010532475131655939,
+     "lo": 0.000585086329106582,
+     "hi": 0.3461864406779659,
+     "patients": 17
+    },
+    "false_V_per_h": {
+     "est": 4.427361554042015,
+     "lo": 0.15453477091385123,
+     "hi": 12.862724271298461,
+     "patients": 18
+    },
+    "V_capture": {
+     "est": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "patients": 5
+    },
+    "S_recall": {
+     "est": 0.9247311827956989,
+     "lo": 0.8297742605085625,
+     "hi": 0.978494623655914,
+     "patients": 15
+    },
+    "S_capture": {
+     "est": 0.967741935483871,
+     "lo": 0.9032258064516129,
+     "hi": 1.0,
+     "patients": 15
+    },
+    "reviewed_share": {
+     "est": 0.08165979734090242,
+     "lo": 0.052560013214248184,
+     "hi": 0.11547759871733423,
+     "patients": 18
+    },
+    "missed_true_V": 8,
+    "counts": {
+     "true_V": 18,
+     "false_on_N": 535,
+     "false_on_S": 1,
+     "false_on_F": 2,
+     "false_on_Q": 0,
+     "false_on_extra": 1153,
+     "excluded_label": 0,
+     "ref_V": 26,
+     "S_ref": 93,
+     "hours": 381.94305555555553,
+     "events": 1727729
+    },
+    "per_h": {
+     "false_on_N": {
+      "est": 1.400732366299514,
+      "lo": 0.04147131643937783,
+      "hi": 4.058822957763987,
+      "patients": 18
+     },
+     "false_on_S": {
+      "est": 0.002618191338877596,
+      "lo": 0.0,
+      "hi": 0.007979233675366697,
+      "patients": 18
+     },
+     "false_on_F": {
+      "est": 0.005236382677755192,
+      "lo": 0.0,
+      "hi": 0.015799638740589612,
+      "patients": 18
+     },
+     "false_on_Q": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 18
+     },
+     "false_on_extra": {
+      "est": 3.0187746137258684,
+      "lo": 0.09209761359518183,
+      "hi": 8.815669717764862,
+      "patients": 18
+     }
+    }
+   },
+   "moderate": {
+    "V_recall": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "V_precision": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "patients": 5
+    },
+    "false_V_per_h": {
+     "est": 228.14310051107324,
+     "lo": 6.36936612471702,
+     "hi": 663.3161141004252,
+     "patients": 16
+    },
+    "V_capture": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "S_recall": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "S_capture": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "reviewed_share": {
+     "est": 0.404,
+     "lo": 0.34188475392271583,
+     "hi": 0.47410608905695345,
+     "patients": 16
+    },
+    "missed_true_V": 0,
+    "counts": {
+     "true_V": 0,
+     "false_on_N": 30,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 63,
+     "excluded_label": 0,
+     "ref_V": 0,
+     "S_ref": 0,
+     "hours": 0.4076388888888889,
+     "events": 2500
+    },
+    "per_h": {
+     "false_on_N": {
+      "est": 73.59454855195912,
+      "lo": 0.0,
+      "hi": 219.08751642575552,
+      "patients": 16
+     },
+     "false_on_S": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 16
+     },
+     "false_on_F": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 16
+     },
+     "false_on_Q": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 16
+     },
+     "false_on_extra": {
+      "est": 154.54855195911415,
+      "lo": 5.114550734444162,
+      "hi": 444.60316147937687,
+      "patients": 16
+     }
+    }
+   },
+   "heavy": {
+    "V_recall": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "V_precision": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "patients": 1
+    },
+    "false_V_per_h": {
+     "est": 3017.647058823529,
+     "lo": 0.0,
+     "hi": 3193.8986872249898,
+     "patients": 6
+    },
+    "V_capture": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "S_recall": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "S_capture": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "reviewed_share": {
+     "est": 0.9468208092485549,
+     "lo": 0.3333333333333333,
+     "hi": 0.9649122807017544,
+     "patients": 6
+    },
+    "missed_true_V": 0,
+    "counts": {
+     "true_V": 0,
+     "false_on_N": 102,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 183,
+     "excluded_label": 0,
+     "ref_V": 0,
+     "S_ref": 0,
+     "hours": 0.09444444444444446,
+     "events": 865
+    },
+    "per_h": {
+     "false_on_N": {
+      "est": 1079.9999999999998,
+      "lo": 0.0,
+      "hi": 1143.0795301647333,
+      "patients": 6
+     },
+     "false_on_S": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 6
+     },
+     "false_on_F": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 6
+     },
+     "false_on_Q": {
+      "est": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "patients": 6
+     },
+     "false_on_extra": {
+      "est": 1937.6470588235293,
+      "lo": 0.0,
+      "hi": 2050.819157060256,
+      "patients": 6
+     }
+    }
+   },
+   "unmeasured": {
+    "V_recall": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "V_precision": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "false_V_per_h": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "V_capture": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "S_recall": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "S_capture": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "reviewed_share": {
+     "est": "NOT_MEASURABLE",
+     "lo": "NOT_MEASURABLE",
+     "hi": "NOT_MEASURABLE",
+     "patients": 0
+    },
+    "missed_true_V": 0,
+    "counts": {
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "excluded_label": 0,
+     "ref_V": 0,
+     "S_ref": 0,
+     "hours": 0.0,
+     "events": 0
+    },
+    "per_h": {
+     "false_on_N": {
+      "est": "NOT_MEASURABLE",
+      "lo": "NOT_MEASURABLE",
+      "hi": "NOT_MEASURABLE",
+      "patients": 0
+     },
+     "false_on_S": {
+      "est": "NOT_MEASURABLE",
+      "lo": "NOT_MEASURABLE",
+      "hi": "NOT_MEASURABLE",
+      "patients": 0
+     },
+     "false_on_F": {
+      "est": "NOT_MEASURABLE",
+      "lo": "NOT_MEASURABLE",
+      "hi": "NOT_MEASURABLE",
+      "patients": 0
+     },
+     "false_on_Q": {
+      "est": "NOT_MEASURABLE",
+      "lo": "NOT_MEASURABLE",
+      "hi": "NOT_MEASURABLE",
+      "patients": 0
+     },
+     "false_on_extra": {
+      "est": "NOT_MEASURABLE",
+      "lo": "NOT_MEASURABLE",
+      "hi": "NOT_MEASURABLE",
+      "patients": 0
+     }
+    }
+   },
+   "false_V_per_recorded_h": {
+    "est": 65.61014263074486,
+    "lo": 30.685302909518917,
+    "hi": 103.35409497287995,
+    "patients": 18
+   }
+  },
+  "per_patient": {
+   "16265": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 13,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 2,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 16,
+     "missed_or_relabelled_V": 3,
+     "hours": 22.191653549382718,
+     "V_recall": 0.8125,
+     "V_precision": 0.8666666666666667,
+     "false_V_per_h": 0.09012397366196409,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.09012397366196409,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 16,
+     "S_ref": 5,
+     "S_called": 5,
+     "S_reviewed": 5,
+     "reviewed": 25514,
+     "events": 100243
+    },
+    "unannotated_events": 238,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 25.45777777777778,
+    "V_calls_all_hours_false": 2,
+    "V_detected": 16,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 13,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 2,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 16,
+     "missed_or_relabelled_V": 3,
+     "hours": 22.19236111111111,
+     "V_recall": 0.8125,
+     "V_precision": 0.8666666666666667,
+     "false_V_per_h": 0.09012110022843195,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.09012110022843195,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 16,
+     "S_ref": 5,
+     "S_called": 5,
+     "S_reviewed": 5,
+     "reviewed": 25514,
+     "events": 100243
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "16272": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 637,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1343,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 22.377002314814813,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 88.48370179991136,
+     "false_on_N_per_h": 28.466726286133095,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 60.016975513778256,
+     "V_reviewed": 0,
+     "S_ref": 1,
+     "S_called": 1,
+     "S_reviewed": 1,
+     "reviewed": 6998,
+     "events": 88703
+    },
+    "unannotated_events": 11164,
+    "unannotated_V_calls": 3941,
+    "unannotated_V_by_noise": {
+     "clean": 3512,
+     "moderate": 147,
+     "heavy": 282
+    },
+    "recorded_hours": 25.0,
+    "V_calls_all_hours_false": 5921,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 506,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1102,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 22.23402777777778,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 72.32157916107067,
+     "false_on_N_per_h": 22.75790986038667,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 49.563669300684005,
+     "V_reviewed": 0,
+     "S_ref": 1,
+     "S_called": 1,
+     "S_reviewed": 1,
+     "reviewed": 6034,
+     "events": 87589
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 29,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 58,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.04861111111111111,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 1789.7142857142858,
+     "false_on_N_per_h": 596.5714285714286,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 1193.142857142857,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 169,
+     "events": 291
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 102,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 183,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.08819444444444445,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 3231.4960629921256,
+     "false_on_N_per_h": 1156.535433070866,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 2074.9606299212596,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 795,
+     "events": 823
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "16273": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 20.652350308641978,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.04842063905828432,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.04842063905828432,
+     "V_reviewed": 0,
+     "S_ref": 5,
+     "S_called": 5,
+     "S_reviewed": 5,
+     "reviewed": 13292,
+     "events": 89860
+    },
+    "unannotated_events": 25,
+    "unannotated_V_calls": 13,
+    "unannotated_V_by_noise": {
+     "clean": 13,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 24.64,
+    "V_calls_all_hours_false": 14,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 20.641666666666666,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.04844570044408559,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.04844570044408559,
+     "V_reviewed": 0,
+     "S_ref": 5,
+     "S_called": 5,
+     "S_reviewed": 5,
+     "reviewed": 13248,
+     "events": 89795
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.009722222222222222,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 39,
+     "events": 60
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0006944444444444445,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 5,
+     "events": 5
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "16420": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 1,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 3,
+     "ref_V": 2,
+     "missed_or_relabelled_V": 1,
+     "hours": 21.59559722222222,
+     "V_recall": 0.5,
+     "V_precision": 0.25,
+     "false_V_per_h": 0.1389172047028619,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.1389172047028619,
+     "V_reviewed": 2,
+     "S_ref": 4,
+     "S_called": 3,
+     "S_reviewed": 4,
+     "reviewed": 3970,
+     "events": 102126
+    },
+    "unannotated_events": 4415,
+    "unannotated_V_calls": 1801,
+    "unannotated_V_by_noise": {
+     "clean": 1800,
+     "moderate": 1,
+     "heavy": 0
+    },
+    "recorded_hours": 23.982222222222223,
+    "V_calls_all_hours_false": 1804,
+    "V_detected": 2,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 1,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 3,
+     "ref_V": 2,
+     "missed_or_relabelled_V": 1,
+     "hours": 21.571527777777778,
+     "V_recall": 0.5,
+     "V_precision": 0.25,
+     "false_V_per_h": 0.1390722080932299,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.1390722080932299,
+     "V_reviewed": 2,
+     "S_ref": 4,
+     "S_called": 3,
+     "S_reviewed": 4,
+     "reviewed": 3920,
+     "events": 101971
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.022916666666666665,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 42,
+     "events": 141
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0020833333333333333,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 8,
+     "events": 14
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "16483": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 1,
+     "false_on_S": 1,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 5,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 21.137490740740738,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.3311651361960428,
+     "false_on_N_per_h": 0.04730930517086326,
+     "false_on_S_per_h": 0.04730930517086326,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.2365465258543163,
+     "V_reviewed": 0,
+     "S_ref": 4,
+     "S_called": 3,
+     "S_reviewed": 4,
+     "reviewed": 1260,
+     "events": 104358
+    },
+    "unannotated_events": 6,
+    "unannotated_V_calls": 1,
+    "unannotated_V_by_noise": {
+     "clean": 1,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 25.955555555555556,
+    "V_calls_all_hours_false": 8,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 1,
+     "false_on_S": 1,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 5,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 21.113888888888887,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.33153532429943433,
+     "false_on_N_per_h": 0.04736218918563347,
+     "false_on_S_per_h": 0.04736218918563347,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.23681094592816737,
+     "V_reviewed": 0,
+     "S_ref": 4,
+     "S_called": 3,
+     "S_reviewed": 4,
+     "reviewed": 1204,
+     "events": 104211
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.022916666666666665,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 46,
+     "events": 136
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.001388888888888889,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 10,
+     "events": 11
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "16539": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 2,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 23.519232253086418,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.08503678940189643,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.08503678940189643,
+     "V_reviewed": 0,
+     "S_ref": 17,
+     "S_called": 17,
+     "S_reviewed": 17,
+     "reviewed": 23642,
+     "events": 108320
+    },
+    "unannotated_events": 1225,
+    "unannotated_V_calls": 357,
+    "unannotated_V_by_noise": {
+     "clean": 357,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 24.58222222222222,
+    "V_calls_all_hours_false": 359,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 2,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 23.472916666666666,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.08520457974616136,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.08520457974616136,
+     "V_reviewed": 0,
+     "S_ref": 17,
+     "S_called": 17,
+     "S_reviewed": 17,
+     "reviewed": 23578,
+     "events": 108059
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.04513888888888889,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 64,
+     "events": 253
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.001388888888888889,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 8
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "16773": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 1,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 21.705850308641974,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.09214105743665427,
+     "false_on_N_per_h": 0.04607052871832713,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.04607052871832713,
+     "V_reviewed": 0,
+     "S_ref": 27,
+     "S_called": 26,
+     "S_reviewed": 27,
+     "reviewed": 13337,
+     "events": 81991
+    },
+    "unannotated_events": 19,
+    "unannotated_V_calls": 2,
+    "unannotated_V_by_noise": {
+     "clean": 2,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 23.973333333333333,
+    "V_calls_all_hours_false": 4,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 1,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 21.666666666666668,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.0923076923076923,
+     "false_on_N_per_h": 0.04615384615384615,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.04615384615384615,
+     "V_reviewed": 0,
+     "S_ref": 27,
+     "S_called": 26,
+     "S_reviewed": 27,
+     "reviewed": 13199,
+     "events": 81746
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.03958333333333333,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 138,
+     "events": 245
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "16786": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 2,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 3,
+     "missed_or_relabelled_V": 1,
+     "hours": 23.34297299382716,
+     "V_recall": 0.6666666666666666,
+     "V_precision": 1.0,
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 3,
+     "S_ref": 5,
+     "S_called": 5,
+     "S_reviewed": 5,
+     "reviewed": 5126,
+     "events": 101619
+    },
+    "unannotated_events": 48,
+    "unannotated_V_calls": 8,
+    "unannotated_V_by_noise": {
+     "clean": 8,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 24.488888888888887,
+    "V_calls_all_hours_false": 8,
+    "V_detected": 3,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 2,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 3,
+     "missed_or_relabelled_V": 1,
+     "hours": 23.34236111111111,
+     "V_recall": 0.6666666666666666,
+     "V_precision": 1.0,
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 3,
+     "S_ref": 5,
+     "S_called": 5,
+     "S_reviewed": 5,
+     "reviewed": 5126,
+     "events": 101619
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "16795": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 1,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 20.75555632716049,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.09635973945843225,
+     "false_on_N_per_h": 0.048179869729216125,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.048179869729216125,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 6162,
+     "events": 86897
+    },
+    "unannotated_events": 4460,
+    "unannotated_V_calls": 1638,
+    "unannotated_V_by_noise": {
+     "clean": 1638,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 23.58222222222222,
+    "V_calls_all_hours_false": 1640,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 1,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 20.747222222222224,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.09639844691391082,
+     "false_on_N_per_h": 0.04819922345695541,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.04819922345695541,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 6134,
+     "events": 86845
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.008333333333333333,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 28,
+     "events": 52
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "17052": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 1,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 2,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 21.17801774691358,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.14165631721775335,
+     "false_on_N_per_h": 0.047218772405917785,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.09443754481183557,
+     "V_reviewed": 0,
+     "S_ref": 2,
+     "S_called": 2,
+     "S_reviewed": 2,
+     "reviewed": 6219,
+     "events": 87473
+    },
+    "unannotated_events": 2959,
+    "unannotated_V_calls": 945,
+    "unannotated_V_by_noise": {
+     "clean": 945,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 23.133333333333333,
+    "V_calls_all_hours_false": 948,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 1,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 2,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 21.164583333333333,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.1417462348656364,
+     "false_on_N_per_h": 0.04724874495521213,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.09449748991042425,
+     "V_reviewed": 0,
+     "S_ref": 2,
+     "S_called": 2,
+     "S_reviewed": 2,
+     "reviewed": 6189,
+     "events": 87402
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.011111111111111112,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 30,
+     "events": 71
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "17453": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 5,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 20.6865262345679,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.24170321992702803,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.24170321992702803,
+     "V_reviewed": 0,
+     "S_ref": 3,
+     "S_called": 3,
+     "S_reviewed": 3,
+     "reviewed": 5403,
+     "events": 100712
+    },
+    "unannotated_events": 16,
+    "unannotated_V_calls": 0,
+    "unannotated_V_by_noise": {
+     "clean": 0,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 24.38222222222222,
+    "V_calls_all_hours_false": 5,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 4,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 20.664583333333333,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.19356789998991833,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.19356789998991833,
+     "V_reviewed": 0,
+     "S_ref": 3,
+     "S_called": 3,
+     "S_reviewed": 3,
+     "reviewed": 5344,
+     "events": 100581
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.022222222222222223,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 45.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 45.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 59,
+     "events": 131
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "18177": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 10,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 8,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 22.424885802469134,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.8026796728667432,
+     "false_on_N_per_h": 0.44593315159263514,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.3567465212741081,
+     "V_reviewed": 0,
+     "S_ref": 3,
+     "S_called": 2,
+     "S_reviewed": 2,
+     "reviewed": 8559,
+     "events": 115942
+    },
+    "unannotated_events": 3422,
+    "unannotated_V_calls": 1282,
+    "unannotated_V_by_noise": {
+     "clean": 1280,
+     "moderate": 2,
+     "heavy": 0
+    },
+    "recorded_hours": 25.955555555555556,
+    "V_calls_all_hours_false": 1300,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 9,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 7,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 22.405555555555555,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.7141086040168609,
+     "false_on_N_per_h": 0.4016860897594843,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.31242251425737666,
+     "V_reviewed": 0,
+     "S_ref": 3,
+     "S_called": 2,
+     "S_reviewed": 2,
+     "reviewed": 8506,
+     "events": 115807
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 1,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.020833333333333332,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 96.0,
+     "false_on_N_per_h": 48.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 48.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 53,
+     "events": 135
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "18184": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 2,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 20.88803549382716,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.09574859256587537,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.09574859256587537,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 4431,
+     "events": 102325
+    },
+    "unannotated_events": 289,
+    "unannotated_V_calls": 17,
+    "unannotated_V_by_noise": {
+     "clean": 2,
+     "moderate": 0,
+     "heavy": 15
+    },
+    "recorded_hours": 23.746666666666666,
+    "V_calls_all_hours_false": 19,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 20.85,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 4350,
+     "events": 102097
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 2,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0375,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 53.333333333333336,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 53.333333333333336,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 81,
+     "events": 228
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "19088": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 2,
+     "false_on_N": 6,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 11,
+     "ref_V": 2,
+     "missed_or_relabelled_V": 0,
+     "hours": 19.887091820987653,
+     "V_recall": 1.0,
+     "V_precision": 0.10526315789473684,
+     "false_V_per_h": 0.854825841456578,
+     "false_on_N_per_h": 0.3017032381611452,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.5531226032954328,
+     "V_reviewed": 2,
+     "S_ref": 2,
+     "S_called": 2,
+     "S_reviewed": 2,
+     "reviewed": 5500,
+     "events": 97981
+    },
+    "unannotated_events": 12631,
+    "unannotated_V_calls": 4550,
+    "unannotated_V_by_noise": {
+     "clean": 4550,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 23.8,
+    "V_calls_all_hours_false": 4567,
+    "V_detected": 2,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 2,
+     "false_on_N": 6,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 11,
+     "ref_V": 2,
+     "missed_or_relabelled_V": 0,
+     "hours": 19.87013888888889,
+     "V_recall": 1.0,
+     "V_precision": 0.10526315789473684,
+     "false_V_per_h": 0.8555551672316779,
+     "false_on_N_per_h": 0.3019606472582393,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.5535945199734387,
+     "V_reviewed": 2,
+     "S_ref": 2,
+     "S_called": 2,
+     "S_reviewed": 2,
+     "reviewed": 5466,
+     "events": 97879
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.015277777777777777,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 34,
+     "events": 102
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "19090": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 7,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 19.187013888888888,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.3648300897959775,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.3648300897959775,
+     "V_reviewed": 0,
+     "S_ref": 9,
+     "S_called": 6,
+     "S_reviewed": 7,
+     "reviewed": 1798,
+     "events": 81428
+    },
+    "unannotated_events": 7871,
+    "unannotated_V_calls": 2989,
+    "unannotated_V_by_noise": {
+     "clean": 2989,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 24.182222222222222,
+    "V_calls_all_hours_false": 2996,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 7,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 19.176388888888887,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.3650322300282466,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.3650322300282466,
+     "V_reviewed": 0,
+     "S_ref": 9,
+     "S_called": 6,
+     "S_reviewed": 7,
+     "reviewed": 1782,
+     "events": 81374
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.009722222222222222,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 16,
+     "events": 54
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "19093": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 1,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 3,
+     "missed_or_relabelled_V": 3,
+     "hours": 20.03915200617284,
+     "V_recall": 0.0,
+     "V_precision": 0.0,
+     "false_V_per_h": 0.04990231122015348,
+     "false_on_N_per_h": 0.04990231122015348,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 3,
+     "S_ref": 3,
+     "S_called": 3,
+     "S_reviewed": 3,
+     "reviewed": 4907,
+     "events": 75107
+    },
+    "unannotated_events": 135,
+    "unannotated_V_calls": 7,
+    "unannotated_V_by_noise": {
+     "clean": 7,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 23.233333333333334,
+    "V_calls_all_hours_false": 8,
+    "V_detected": 3,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 1,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 3,
+     "missed_or_relabelled_V": 3,
+     "hours": 20.039583333333333,
+     "V_recall": 0.0,
+     "V_precision": 0.0,
+     "false_V_per_h": 0.0499012371348373,
+     "false_on_N_per_h": 0.0499012371348373,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 3,
+     "S_ref": 3,
+     "S_called": 3,
+     "S_reviewed": 3,
+     "reviewed": 4907,
+     "events": 75104
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0006944444444444445,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 3
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "19140": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 2,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 2,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 19.97209336419753,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.20027945629227326,
+     "false_on_N_per_h": 0.10013972814613663,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.10013972814613663,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 1843,
+     "events": 96606
+    },
+    "unannotated_events": 13320,
+    "unannotated_V_calls": 6232,
+    "unannotated_V_by_noise": {
+     "clean": 6232,
+     "moderate": 0,
+     "heavy": 0
+    },
+    "recorded_hours": 24.173333333333332,
+    "V_calls_all_hours_false": 6236,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 2,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 19.965972222222224,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.1502556432819728,
+     "false_on_N_per_h": 0.10017042885464852,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.05008521442732426,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 1833,
+     "events": 96556
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 1,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.007638888888888889,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 130.9090909090909,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 130.9090909090909,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 10,
+     "events": 50
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   },
+   "19830": {
+    "all": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 7,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 6,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 20.90961651234568,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.6217235018310547,
+     "false_on_N_per_h": 0.33477419329364483,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.28694930853740985,
+     "V_reviewed": 0,
+     "S_ref": 3,
+     "S_called": 3,
+     "S_reviewed": 3,
+     "reviewed": 4954,
+     "events": 109403
+    },
+    "unannotated_events": 7800,
+    "unannotated_V_calls": 2852,
+    "unannotated_V_by_noise": {
+     "clean": 2833,
+     "moderate": 16,
+     "heavy": 3
+    },
+    "recorded_hours": 23.224444444444444,
+    "V_calls_all_hours_false": 2865,
+    "V_detected": 0,
+    "clean": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 7,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 6,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 20.823611111111113,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": 0.0,
+     "false_V_per_h": 0.6242913359567798,
+     "false_on_N_per_h": 0.3361568732074968,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.28813446274928295,
+     "V_reviewed": 0,
+     "S_ref": 3,
+     "S_called": 3,
+     "S_reviewed": 3,
+     "reviewed": 4752,
+     "events": 108851
+    },
+    "moderate": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.08541666666666667,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 201,
+     "events": 548
+    },
+    "heavy": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0006944444444444445,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": 0.0,
+     "false_on_N_per_h": 0.0,
+     "false_on_S_per_h": 0.0,
+     "false_on_F_per_h": 0.0,
+     "false_on_Q_per_h": 0.0,
+     "false_on_extra_per_h": 0.0,
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 1,
+     "events": 4
+    },
+    "unmeasured": {
+     "excluded_label": 0,
+     "true_V": 0,
+     "false_on_N": 0,
+     "false_on_S": 0,
+     "false_on_F": 0,
+     "false_on_Q": 0,
+     "false_on_extra": 0,
+     "ref_V": 0,
+     "missed_or_relabelled_V": 0,
+     "hours": 0.0,
+     "V_recall": "NOT_MEASURABLE",
+     "V_precision": "NOT_MEASURABLE",
+     "false_V_per_h": "NOT_MEASURABLE",
+     "false_on_N_per_h": "NOT_MEASURABLE",
+     "false_on_S_per_h": "NOT_MEASURABLE",
+     "false_on_F_per_h": "NOT_MEASURABLE",
+     "false_on_Q_per_h": "NOT_MEASURABLE",
+     "false_on_extra_per_h": "NOT_MEASURABLE",
+     "V_reviewed": 0,
+     "S_ref": 0,
+     "S_called": 0,
+     "S_reviewed": 0,
+     "reviewed": 0,
+     "events": 0
+    }
+   }
+  }
+ },
+ "L7-AF": {
+  "summary": {
+   "V_in_AF": {
+    "est": 0.04818103912744862,
+    "lo": 0.027626773566585,
+    "hi": 0.07375072964771197,
+    "patients": 50,
+    "beats": 2080611
+   },
+   "AF_all": {
+    "est": 0.25514332088026065,
+    "lo": 0.2188367582662159,
+    "hi": 0.29501309393810843,
+    "patients": 50,
+    "beats": 2080611
+   },
+   "AF_near10": {
+    "est": 0.632919254658385,
+    "lo": 0.5839930232558139,
+    "hi": 0.6810810810810811,
+    "patients": 50,
+    "beats": 1610
+   },
+   "AF_onset10": {
+    "est": 0.6535714285714286,
+    "lo": 0.597182092555332,
+    "hi": 0.7081188200395516,
+    "patients": 48,
+    "beats": 840
+   },
+   "AF_end10": {
+    "est": 0.6103896103896104,
+    "lo": 0.5442271505376344,
+    "hi": 0.6733333333333333,
+    "patients": 40,
+    "beats": 770
+   },
+   "AF_10-80": {
+    "est": 0.39124815361890697,
+    "lo": 0.33742745605555147,
+    "hi": 0.4402751716206128,
+    "patients": 50,
+    "beats": 10832
+   },
+   "AF_stable80": {
+    "est": 0.25413638827387897,
+    "lo": 0.2175935545878318,
+    "hi": 0.29378840799503364,
+    "patients": 50,
+    "beats": 2068169
+   },
+   "AF_episode<30": {
+    "est": "NOT_MEASURABLE",
+    "lo": "NOT_MEASURABLE",
+    "hi": "NOT_MEASURABLE",
+    "patients": 0,
+    "beats": 0
+   },
+   "AF_episode30-1000": {
+    "est": 0.40721732157177226,
+    "lo": 0.3016409813586365,
+    "hi": 0.4674881658347594,
+    "patients": 9,
+    "beats": 6235
+   },
+   "AF_episode>=1000": {
+    "est": 0.2546862285333035,
+    "lo": 0.21812251668502827,
+    "hi": 0.2942857634581473,
+    "patients": 48,
+    "beats": 2074376
+   },
+   "nonAF_near10": {
+    "est": 0.11190631099544568,
+    "lo": 0.087203834657724,
+    "hi": 0.14031033883475363,
+    "patients": 50,
+    "beats": 1537
+   },
+   "nonAF_stable80": {
+    "est": 0.049754669489786,
+    "lo": 0.037678059641771004,
+    "hi": 0.06390003669796492,
+    "patients": 60,
+    "beats": 4628450
+   },
+   "reviewed": {
+    "est": 0.28813830200409696,
+    "lo": 0.24872280179405432,
+    "hi": 0.3289485240341153,
+    "patients": 60,
+    "beats": 6720134
+   },
+   "AF_all burden<10%": {
+    "est": 0.1524738981235854,
+    "lo": 0.08484285869961661,
+    "hi": 0.26000673390656537,
+    "patients": 9
+   },
+   "AF_all burden10-50%": {
+    "est": 0.30608890874252664,
+    "lo": 0.2543546880855409,
+    "hi": 0.35679015499450434,
+    "patients": 27
+   },
+   "AF_all burden>=50%": {
+    "est": 0.22686288643980643,
+    "lo": 0.17636536036526496,
+    "hi": 0.27839426449742344,
+    "patients": 14
+   }
+  },
+  "per_patient": {
+   "record_001": {
+    "episodes": 2,
+    "burden": 0.5117800301796543,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9152592420578003,
+    "AF_hours_beats": 71901,
+    "V_in_AF": [
+     2015,
+     71901
+    ],
+    "AF_all": [
+     4189,
+     71901
+    ],
+    "AF_near10": [
+     29,
+     40
+    ],
+    "AF_onset10": [
+     16,
+     20
+    ],
+    "AF_end10": [
+     13,
+     20
+    ],
+    "AF_10-80": [
+     74,
+     280
+    ],
+    "AF_stable80": [
+     4086,
+     71581
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     4189,
+     71901
+    ],
+    "nonAF_near10": [
+     7,
+     40
+    ],
+    "nonAF_stable80": [
+     2692,
+     68271
+    ],
+    "reviewed": [
+     56111,
+     140492
+    ]
+   },
+   "record_002": {
+    "episodes": 1,
+    "burden": 0.06124377939485042,
+    "hours": 22.07888888888889,
+    "median_paf_AF": 0.9737147092819214,
+    "AF_hours_beats": 5378,
+    "V_in_AF": [
+     54,
+     5378
+    ],
+    "AF_all": [
+     1273,
+     5378
+    ],
+    "AF_near10": [
+     11,
+     20
+    ],
+    "AF_onset10": [
+     6,
+     10
+    ],
+    "AF_end10": [
+     5,
+     10
+    ],
+    "AF_10-80": [
+     53,
+     140
+    ],
+    "AF_stable80": [
+     1209,
+     5218
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     1273,
+     5378
+    ],
+    "nonAF_near10": [
+     4,
+     20
+    ],
+    "nonAF_stable80": [
+     3858,
+     82275
+    ],
+    "reviewed": [
+     6835,
+     87813
+    ]
+   },
+   "record_004": {
+    "episodes": 1,
+    "burden": 0.10203768455897666,
+    "hours": 22.0775,
+    "median_paf_AF": 0.9680584669113159,
+    "AF_hours_beats": 9309,
+    "V_in_AF": [
+     94,
+     9309
+    ],
+    "AF_all": [
+     1797,
+     9309
+    ],
+    "AF_near10": [
+     7,
+     10
+    ],
+    "AF_onset10": [
+     7,
+     10
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     28,
+     70
+    ],
+    "AF_stable80": [
+     1762,
+     9229
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     1797,
+     9309
+    ],
+    "nonAF_near10": [
+     3,
+     10
+    ],
+    "nonAF_stable80": [
+     6034,
+     81842
+    ],
+    "reviewed": [
+     15953,
+     91231
+    ]
+   },
+   "record_010": {
+    "episodes": 1,
+    "burden": 0.05508355686243701,
+    "hours": 23.998055555555556,
+    "median_paf_AF": 0.9778934717178345,
+    "AF_hours_beats": 4908,
+    "V_in_AF": [
+     32,
+     4908
+    ],
+    "AF_all": [
+     261,
+     4908
+    ],
+    "AF_near10": [
+     9,
+     10
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     9,
+     10
+    ],
+    "AF_10-80": [
+     17,
+     70
+    ],
+    "AF_stable80": [
+     235,
+     4828
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     261,
+     4908
+    ],
+    "nonAF_near10": [
+     0,
+     10
+    ],
+    "nonAF_stable80": [
+     249,
+     84113
+    ],
+    "reviewed": [
+     3672,
+     89101
+    ]
+   },
+   "record_012": {
+    "episodes": 1,
+    "burden": 0.525563683577174,
+    "hours": 23.998055555555556,
+    "median_paf_AF": 0.9821383357048035,
+    "AF_hours_beats": 66385,
+    "V_in_AF": [
+     5011,
+     66385
+    ],
+    "AF_all": [
+     15718,
+     66385
+    ],
+    "AF_near10": [
+     8,
+     10
+    ],
+    "AF_onset10": [
+     8,
+     10
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     34,
+     70
+    ],
+    "AF_stable80": [
+     15676,
+     66305
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     15718,
+     66385
+    ],
+    "nonAF_near10": [
+     3,
+     10
+    ],
+    "nonAF_stable80": [
+     2648,
+     59847
+    ],
+    "reviewed": [
+     53117,
+     126312
+    ]
+   },
+   "record_019": {
+    "episodes": 2,
+    "burden": 0.22467241545428268,
+    "hours": 23.095180555555554,
+    "median_paf_AF": 0.47004884481430054,
+    "AF_hours_beats": 18655,
+    "V_in_AF": [
+     1095,
+     18655
+    ],
+    "AF_all": [
+     3336,
+     18655
+    ],
+    "AF_near10": [
+     11,
+     40
+    ],
+    "AF_onset10": [
+     7,
+     20
+    ],
+    "AF_end10": [
+     4,
+     20
+    ],
+    "AF_10-80": [
+     70,
+     280
+    ],
+    "AF_stable80": [
+     3255,
+     18335
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     3336,
+     18655
+    ],
+    "nonAF_near10": [
+     7,
+     31
+    ],
+    "nonAF_stable80": [
+     14152,
+     64136
+    ],
+    "reviewed": [
+     37048,
+     83032
+    ]
+   },
+   "record_020": {
+    "episodes": 0,
+    "burden": 0.0,
+    "hours": 23.99972222222222,
+    "median_paf_AF": null,
+    "AF_hours_beats": 0,
+    "V_in_AF": [
+     0,
+     0
+    ],
+    "AF_all": [
+     0,
+     0
+    ],
+    "AF_near10": [
+     0,
+     0
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     0,
+     0
+    ],
+    "AF_stable80": [
+     0,
+     0
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     0,
+     0
+    ],
+    "nonAF_stable80": [
+     485,
+     84273
+    ],
+    "reviewed": [
+     770,
+     84273
+    ]
+   },
+   "record_021": {
+    "episodes": 1,
+    "burden": 0.22033335546849062,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.3792688250541687,
+    "AF_hours_beats": 23226,
+    "V_in_AF": [
+     469,
+     23226
+    ],
+    "AF_all": [
+     5078,
+     23226
+    ],
+    "AF_near10": [
+     15,
+     20
+    ],
+    "AF_onset10": [
+     9,
+     10
+    ],
+    "AF_end10": [
+     6,
+     10
+    ],
+    "AF_10-80": [
+     28,
+     140
+    ],
+    "AF_stable80": [
+     5035,
+     23066
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     5078,
+     23226
+    ],
+    "nonAF_near10": [
+     1,
+     20
+    ],
+    "nonAF_stable80": [
+     879,
+     82027
+    ],
+    "reviewed": [
+     18620,
+     105413
+    ]
+   },
+   "record_025": {
+    "episodes": 1,
+    "burden": 0.1292283663826338,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9776277542114258,
+    "AF_hours_beats": 13073,
+    "V_in_AF": [
+     44,
+     13073
+    ],
+    "AF_all": [
+     5173,
+     13073
+    ],
+    "AF_near10": [
+     10,
+     20
+    ],
+    "AF_onset10": [
+     2,
+     10
+    ],
+    "AF_end10": [
+     8,
+     10
+    ],
+    "AF_10-80": [
+     80,
+     140
+    ],
+    "AF_stable80": [
+     5083,
+     12913
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     5173,
+     13073
+    ],
+    "nonAF_near10": [
+     0,
+     20
+    ],
+    "nonAF_stable80": [
+     1837,
+     87929
+    ],
+    "reviewed": [
+     14461,
+     101162
+    ]
+   },
+   "record_028": {
+    "episodes": 1,
+    "burden": 0.15537462155727344,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.980777382850647,
+    "AF_hours_beats": 21144,
+    "V_in_AF": [
+     902,
+     21144
+    ],
+    "AF_all": [
+     1599,
+     21144
+    ],
+    "AF_near10": [
+     19,
+     20
+    ],
+    "AF_onset10": [
+     10,
+     10
+    ],
+    "AF_end10": [
+     9,
+     10
+    ],
+    "AF_10-80": [
+     32,
+     140
+    ],
+    "AF_stable80": [
+     1548,
+     20984
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     1599,
+     21144
+    ],
+    "nonAF_near10": [
+     1,
+     20
+    ],
+    "nonAF_stable80": [
+     3547,
+     114780
+    ],
+    "reviewed": [
+     67512,
+     136084
+    ]
+   },
+   "record_032": {
+    "episodes": 1,
+    "burden": 0.33560973534167304,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9826284646987915,
+    "AF_hours_beats": 31550,
+    "V_in_AF": [
+     4417,
+     31550
+    ],
+    "AF_all": [
+     8632,
+     31550
+    ],
+    "AF_near10": [
+     9,
+     10
+    ],
+    "AF_onset10": [
+     9,
+     10
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     30,
+     70
+    ],
+    "AF_stable80": [
+     8593,
+     31470
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     8632,
+     31550
+    ],
+    "nonAF_near10": [
+     2,
+     10
+    ],
+    "nonAF_stable80": [
+     3246,
+     62378
+    ],
+    "reviewed": [
+     37937,
+     94008
+    ]
+   },
+   "record_035": {
+    "episodes": 1,
+    "burden": 0.6211182496695976,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9889864921569824,
+    "AF_hours_beats": 81305,
+    "V_in_AF": [
+     1845,
+     81305
+    ],
+    "AF_all": [
+     21568,
+     81305
+    ],
+    "AF_near10": [
+     18,
+     20
+    ],
+    "AF_onset10": [
+     9,
+     10
+    ],
+    "AF_end10": [
+     9,
+     10
+    ],
+    "AF_10-80": [
+     57,
+     140
+    ],
+    "AF_stable80": [
+     21493,
+     81145
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     21568,
+     81305
+    ],
+    "nonAF_near10": [
+     1,
+     20
+    ],
+    "nonAF_stable80": [
+     598,
+     49436
+    ],
+    "reviewed": [
+     48467,
+     130901
+    ]
+   },
+   "record_039": {
+    "episodes": 1,
+    "burden": 0.2099715692393038,
+    "hours": 23.997777777777777,
+    "median_paf_AF": 0.9433895349502563,
+    "AF_hours_beats": 24224,
+    "V_in_AF": [
+     583,
+     24224
+    ],
+    "AF_all": [
+     13644,
+     24224
+    ],
+    "AF_near10": [
+     17,
+     20
+    ],
+    "AF_onset10": [
+     9,
+     10
+    ],
+    "AF_end10": [
+     8,
+     10
+    ],
+    "AF_10-80": [
+     97,
+     140
+    ],
+    "AF_stable80": [
+     13530,
+     24064
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     13644,
+     24224
+    ],
+    "nonAF_near10": [
+     9,
+     20
+    ],
+    "nonAF_stable80": [
+     9142,
+     90984
+    ],
+    "reviewed": [
+     37707,
+     115368
+    ]
+   },
+   "record_043": {
+    "episodes": 1,
+    "burden": 0.8821278548483886,
+    "hours": 23.997777777777777,
+    "median_paf_AF": 0.9907850027084351,
+    "AF_hours_beats": 124949,
+    "V_in_AF": [
+     6870,
+     124949
+    ],
+    "AF_all": [
+     9866,
+     124949
+    ],
+    "AF_near10": [
+     2,
+     10
+    ],
+    "AF_onset10": [
+     2,
+     10
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     13,
+     70
+    ],
+    "AF_stable80": [
+     9851,
+     124869
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     9866,
+     124949
+    ],
+    "nonAF_near10": [
+     1,
+     10
+    ],
+    "nonAF_stable80": [
+     2756,
+     16616
+    ],
+    "reviewed": [
+     62544,
+     141645
+    ]
+   },
+   "record_044": {
+    "episodes": 1,
+    "burden": 0.03665629549704015,
+    "hours": 23.999166666666667,
+    "median_paf_AF": 0.059903375804424286,
+    "AF_hours_beats": 4960,
+    "V_in_AF": [
+     260,
+     4960
+    ],
+    "AF_all": [
+     943,
+     4960
+    ],
+    "AF_near10": [
+     13,
+     20
+    ],
+    "AF_onset10": [
+     9,
+     10
+    ],
+    "AF_end10": [
+     4,
+     10
+    ],
+    "AF_10-80": [
+     31,
+     140
+    ],
+    "AF_stable80": [
+     899,
+     4800
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     943,
+     4960
+    ],
+    "nonAF_near10": [
+     0,
+     20
+    ],
+    "nonAF_stable80": [
+     2784,
+     130191
+    ],
+    "reviewed": [
+     26969,
+     135311
+    ]
+   },
+   "record_046": {
+    "episodes": 0,
+    "burden": 0.0,
+    "hours": 23.99972222222222,
+    "median_paf_AF": null,
+    "AF_hours_beats": 0,
+    "V_in_AF": [
+     0,
+     0
+    ],
+    "AF_all": [
+     0,
+     0
+    ],
+    "AF_near10": [
+     0,
+     0
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     0,
+     0
+    ],
+    "AF_stable80": [
+     0,
+     0
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     0,
+     0
+    ],
+    "nonAF_stable80": [
+     2610,
+     106677
+    ],
+    "reviewed": [
+     5501,
+     106677
+    ]
+   },
+   "record_048": {
+    "episodes": 11,
+    "burden": 0.16375756351516377,
+    "hours": 23.998333333333335,
+    "median_paf_AF": 0.990997850894928,
+    "AF_hours_beats": 17835,
+    "V_in_AF": [
+     144,
+     17835
+    ],
+    "AF_all": [
+     7178,
+     17835
+    ],
+    "AF_near10": [
+     147,
+     220
+    ],
+    "AF_onset10": [
+     77,
+     110
+    ],
+    "AF_end10": [
+     70,
+     110
+    ],
+    "AF_10-80": [
+     704,
+     1281
+    ],
+    "AF_stable80": [
+     6327,
+     16334
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     1147,
+     2523
+    ],
+    "AF_episode>=1000": [
+     6031,
+     15312
+    ],
+    "nonAF_near10": [
+     10,
+     219
+    ],
+    "nonAF_stable80": [
+     1596,
+     90104
+    ],
+    "reviewed": [
+     15678,
+     108911
+    ]
+   },
+   "record_053": {
+    "episodes": 1,
+    "burden": 0.20158707475559218,
+    "hours": 23.998055555555556,
+    "median_paf_AF": 0.9881824254989624,
+    "AF_hours_beats": 23981,
+    "V_in_AF": [
+     449,
+     23981
+    ],
+    "AF_all": [
+     8767,
+     23981
+    ],
+    "AF_near10": [
+     16,
+     20
+    ],
+    "AF_onset10": [
+     9,
+     10
+    ],
+    "AF_end10": [
+     7,
+     10
+    ],
+    "AF_10-80": [
+     74,
+     140
+    ],
+    "AF_stable80": [
+     8677,
+     23821
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     8767,
+     23981
+    ],
+    "nonAF_near10": [
+     2,
+     20
+    ],
+    "nonAF_stable80": [
+     6899,
+     94820
+    ],
+    "reviewed": [
+     32054,
+     118961
+    ]
+   },
+   "record_055": {
+    "episodes": 2,
+    "burden": 0.37189428385839557,
+    "hours": 19.8357125,
+    "median_paf_AF": 0.9790743589401245,
+    "AF_hours_beats": 36642,
+    "V_in_AF": [
+     49,
+     36642
+    ],
+    "AF_all": [
+     9873,
+     36642
+    ],
+    "AF_near10": [
+     35,
+     40
+    ],
+    "AF_onset10": [
+     17,
+     20
+    ],
+    "AF_end10": [
+     18,
+     20
+    ],
+    "AF_10-80": [
+     110,
+     280
+    ],
+    "AF_stable80": [
+     9728,
+     36322
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     9873,
+     36642
+    ],
+    "nonAF_near10": [
+     5,
+     40
+    ],
+    "nonAF_stable80": [
+     5170,
+     61566
+    ],
+    "reviewed": [
+     36866,
+     98528
+    ]
+   },
+   "record_057": {
+    "episodes": 1,
+    "burden": 0.597452666032744,
+    "hours": 23.84888888888889,
+    "median_paf_AF": 0.988415002822876,
+    "AF_hours_beats": 92362,
+    "V_in_AF": [
+     5420,
+     92362
+    ],
+    "AF_all": [
+     16214,
+     92362
+    ],
+    "AF_near10": [
+     18,
+     20
+    ],
+    "AF_onset10": [
+     9,
+     10
+    ],
+    "AF_end10": [
+     9,
+     10
+    ],
+    "AF_10-80": [
+     54,
+     140
+    ],
+    "AF_stable80": [
+     16142,
+     92202
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     16214,
+     92362
+    ],
+    "nonAF_near10": [
+     3,
+     20
+    ],
+    "nonAF_stable80": [
+     2767,
+     62071
+    ],
+    "reviewed": [
+     58557,
+     154593
+    ]
+   },
+   "record_058": {
+    "episodes": 1,
+    "burden": 0.2758021857378113,
+    "hours": 23.997222222222224,
+    "median_paf_AF": 0.29228270053863525,
+    "AF_hours_beats": 27634,
+    "V_in_AF": [
+     662,
+     27634
+    ],
+    "AF_all": [
+     14399,
+     27634
+    ],
+    "AF_near10": [
+     9,
+     20
+    ],
+    "AF_onset10": [
+     3,
+     10
+    ],
+    "AF_end10": [
+     6,
+     10
+    ],
+    "AF_10-80": [
+     61,
+     140
+    ],
+    "AF_stable80": [
+     14329,
+     27474
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     14399,
+     27634
+    ],
+    "nonAF_near10": [
+     4,
+     20
+    ],
+    "nonAF_stable80": [
+     9154,
+     72401
+    ],
+    "reviewed": [
+     47587,
+     100195
+    ]
+   },
+   "record_059": {
+    "episodes": 4,
+    "burden": 0.1502656374372929,
+    "hours": 23.9975,
+    "median_paf_AF": 0.980178713798523,
+    "AF_hours_beats": 16235,
+    "V_in_AF": [
+     341,
+     16235
+    ],
+    "AF_all": [
+     4588,
+     16235
+    ],
+    "AF_near10": [
+     36,
+     80
+    ],
+    "AF_onset10": [
+     15,
+     40
+    ],
+    "AF_end10": [
+     21,
+     40
+    ],
+    "AF_10-80": [
+     206,
+     553
+    ],
+    "AF_stable80": [
+     4346,
+     15602
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     71,
+     153
+    ],
+    "AF_episode>=1000": [
+     4517,
+     16082
+    ],
+    "nonAF_near10": [
+     17,
+     80
+    ],
+    "nonAF_stable80": [
+     9646,
+     91167
+    ],
+    "reviewed": [
+     27942,
+     108042
+    ]
+   },
+   "record_062": {
+    "episodes": 0,
+    "burden": 0.0,
+    "hours": 23.99972222222222,
+    "median_paf_AF": null,
+    "AF_hours_beats": 0,
+    "V_in_AF": [
+     0,
+     0
+    ],
+    "AF_all": [
+     0,
+     0
+    ],
+    "AF_near10": [
+     0,
+     0
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     0,
+     0
+    ],
+    "AF_stable80": [
+     0,
+     0
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     0,
+     0
+    ],
+    "nonAF_stable80": [
+     3660,
+     95562
+    ],
+    "reviewed": [
+     10794,
+     95562
+    ]
+   },
+   "record_063": {
+    "episodes": 2,
+    "burden": 0.6386270820151688,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9755901098251343,
+    "AF_hours_beats": 77719,
+    "V_in_AF": [
+     3517,
+     77719
+    ],
+    "AF_all": [
+     17549,
+     77719
+    ],
+    "AF_near10": [
+     33,
+     40
+    ],
+    "AF_onset10": [
+     17,
+     20
+    ],
+    "AF_end10": [
+     16,
+     20
+    ],
+    "AF_10-80": [
+     79,
+     280
+    ],
+    "AF_stable80": [
+     17437,
+     77399
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     17549,
+     77719
+    ],
+    "nonAF_near10": [
+     3,
+     40
+    ],
+    "nonAF_stable80": [
+     375,
+     43658
+    ],
+    "reviewed": [
+     41633,
+     121697
+    ]
+   },
+   "record_065": {
+    "episodes": 1,
+    "burden": 0.602586873221833,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9901337623596191,
+    "AF_hours_beats": 73283,
+    "V_in_AF": [
+     376,
+     73283
+    ],
+    "AF_all": [
+     23061,
+     73283
+    ],
+    "AF_near10": [
+     9,
+     10
+    ],
+    "AF_onset10": [
+     9,
+     10
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     30,
+     70
+    ],
+    "AF_stable80": [
+     23022,
+     73203
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     23061,
+     73283
+    ],
+    "nonAF_near10": [
+     0,
+     10
+    ],
+    "nonAF_stable80": [
+     2433,
+     48251
+    ],
+    "reviewed": [
+     48838,
+     121614
+    ]
+   },
+   "record_070": {
+    "episodes": 1,
+    "burden": 0.34226644200165823,
+    "hours": 23.997222222222224,
+    "median_paf_AF": 0.9900336265563965,
+    "AF_hours_beats": 38391,
+    "V_in_AF": [
+     178,
+     38391
+    ],
+    "AF_all": [
+     12017,
+     38391
+    ],
+    "AF_near10": [
+     9,
+     10
+    ],
+    "AF_onset10": [
+     9,
+     10
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     63,
+     70
+    ],
+    "AF_stable80": [
+     11945,
+     38311
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     12017,
+     38391
+    ],
+    "nonAF_near10": [
+     3,
+     10
+    ],
+    "nonAF_stable80": [
+     562,
+     73696
+    ],
+    "reviewed": [
+     29229,
+     112167
+    ]
+   },
+   "record_072": {
+    "episodes": 0,
+    "burden": 0.0,
+    "hours": 23.99972222222222,
+    "median_paf_AF": null,
+    "AF_hours_beats": 0,
+    "V_in_AF": [
+     0,
+     0
+    ],
+    "AF_all": [
+     0,
+     0
+    ],
+    "AF_near10": [
+     0,
+     0
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     0,
+     0
+    ],
+    "AF_stable80": [
+     0,
+     0
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     0,
+     0
+    ],
+    "nonAF_stable80": [
+     2420,
+     105540
+    ],
+    "reviewed": [
+     10376,
+     105540
+    ]
+   },
+   "record_074": {
+    "episodes": 1,
+    "burden": 0.33474537250207204,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9905360341072083,
+    "AF_hours_beats": 32715,
+    "V_in_AF": [
+     20,
+     32715
+    ],
+    "AF_all": [
+     11574,
+     32715
+    ],
+    "AF_near10": [
+     15,
+     20
+    ],
+    "AF_onset10": [
+     6,
+     10
+    ],
+    "AF_end10": [
+     9,
+     10
+    ],
+    "AF_10-80": [
+     67,
+     140
+    ],
+    "AF_stable80": [
+     11492,
+     32555
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     11574,
+     32715
+    ],
+    "nonAF_near10": [
+     2,
+     20
+    ],
+    "nonAF_stable80": [
+     522,
+     64856
+    ],
+    "reviewed": [
+     18044,
+     97731
+    ]
+   },
+   "record_075": {
+    "episodes": 1,
+    "burden": 0.7634187340598192,
+    "hours": 20.449808333333333,
+    "median_paf_AF": 0.9884411692619324,
+    "AF_hours_beats": 79023,
+    "V_in_AF": [
+     995,
+     79023
+    ],
+    "AF_all": [
+     30213,
+     79023
+    ],
+    "AF_near10": [
+     10,
+     20
+    ],
+    "AF_onset10": [
+     4,
+     10
+    ],
+    "AF_end10": [
+     6,
+     10
+    ],
+    "AF_10-80": [
+     52,
+     140
+    ],
+    "AF_stable80": [
+     30151,
+     78863
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     30213,
+     79023
+    ],
+    "nonAF_near10": [
+     1,
+     20
+    ],
+    "nonAF_stable80": [
+     5532,
+     24329
+    ],
+    "reviewed": [
+     60456,
+     103512
+    ]
+   },
+   "record_081": {
+    "episodes": 1,
+    "burden": 0.36542416814583156,
+    "hours": 23.11802638888889,
+    "median_paf_AF": 0.9834094047546387,
+    "AF_hours_beats": 38910,
+    "V_in_AF": [
+     566,
+     38910
+    ],
+    "AF_all": [
+     14801,
+     38910
+    ],
+    "AF_near10": [
+     8,
+     20
+    ],
+    "AF_onset10": [
+     8,
+     10
+    ],
+    "AF_end10": [
+     0,
+     10
+    ],
+    "AF_10-80": [
+     44,
+     140
+    ],
+    "AF_stable80": [
+     14749,
+     38750
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     14801,
+     38910
+    ],
+    "nonAF_near10": [
+     0,
+     11
+    ],
+    "nonAF_stable80": [
+     826,
+     67488
+    ],
+    "reviewed": [
+     27250,
+     106479
+    ]
+   },
+   "record_083": {
+    "episodes": 0,
+    "burden": 0.0,
+    "hours": 23.99972222222222,
+    "median_paf_AF": null,
+    "AF_hours_beats": 0,
+    "V_in_AF": [
+     0,
+     0
+    ],
+    "AF_all": [
+     0,
+     0
+    ],
+    "AF_near10": [
+     0,
+     0
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     0,
+     0
+    ],
+    "AF_stable80": [
+     0,
+     0
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     0,
+     0
+    ],
+    "nonAF_stable80": [
+     5355,
+     101414
+    ],
+    "reviewed": [
+     8301,
+     101414
+    ]
+   },
+   "record_087": {
+    "episodes": 2,
+    "burden": 0.3991759815914651,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9806240797042847,
+    "AF_hours_beats": 43889,
+    "V_in_AF": [
+     1303,
+     43889
+    ],
+    "AF_all": [
+     12365,
+     43889
+    ],
+    "AF_near10": [
+     17,
+     20
+    ],
+    "AF_onset10": [
+     8,
+     10
+    ],
+    "AF_end10": [
+     9,
+     10
+    ],
+    "AF_10-80": [
+     79,
+     140
+    ],
+    "AF_stable80": [
+     12269,
+     43729
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     12365,
+     43889
+    ],
+    "nonAF_near10": [
+     1,
+     20
+    ],
+    "nonAF_stable80": [
+     804,
+     65900
+    ],
+    "reviewed": [
+     39229,
+     109949
+    ]
+   },
+   "record_092": {
+    "episodes": 0,
+    "burden": 0.0,
+    "hours": 23.99972222222222,
+    "median_paf_AF": null,
+    "AF_hours_beats": 0,
+    "V_in_AF": [
+     0,
+     0
+    ],
+    "AF_all": [
+     0,
+     0
+    ],
+    "AF_near10": [
+     0,
+     0
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     0,
+     0
+    ],
+    "AF_stable80": [
+     0,
+     0
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     0,
+     0
+    ],
+    "nonAF_stable80": [
+     748,
+     93316
+    ],
+    "reviewed": [
+     2152,
+     93316
+    ]
+   },
+   "record_096": {
+    "episodes": 1,
+    "burden": 0.06477402768415608,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9897008538246155,
+    "AF_hours_beats": 8264,
+    "V_in_AF": [
+     3249,
+     8264
+    ],
+    "AF_all": [
+     795,
+     8264
+    ],
+    "AF_near10": [
+     8,
+     20
+    ],
+    "AF_onset10": [
+     0,
+     10
+    ],
+    "AF_end10": [
+     8,
+     10
+    ],
+    "AF_10-80": [
+     32,
+     140
+    ],
+    "AF_stable80": [
+     755,
+     8104
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     795,
+     8264
+    ],
+    "nonAF_near10": [
+     1,
+     20
+    ],
+    "nonAF_stable80": [
+     1309,
+     119158
+    ],
+    "reviewed": [
+     45669,
+     127582
+    ]
+   },
+   "record_098": {
+    "episodes": 1,
+    "burden": 0.21038906590642295,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.48033496737480164,
+    "AF_hours_beats": 25091,
+    "V_in_AF": [
+     60,
+     25091
+    ],
+    "AF_all": [
+     12226,
+     25091
+    ],
+    "AF_near10": [
+     15,
+     20
+    ],
+    "AF_onset10": [
+     9,
+     10
+    ],
+    "AF_end10": [
+     6,
+     10
+    ],
+    "AF_10-80": [
+     26,
+     140
+    ],
+    "AF_stable80": [
+     12185,
+     24931
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     12226,
+     25091
+    ],
+    "nonAF_near10": [
+     0,
+     20
+    ],
+    "nonAF_stable80": [
+     962,
+     94009
+    ],
+    "reviewed": [
+     27653,
+     119260
+    ]
+   },
+   "record_099": {
+    "episodes": 0,
+    "burden": 0.0,
+    "hours": 23.99972222222222,
+    "median_paf_AF": null,
+    "AF_hours_beats": 0,
+    "V_in_AF": [
+     0,
+     0
+    ],
+    "AF_all": [
+     0,
+     0
+    ],
+    "AF_near10": [
+     0,
+     0
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     0,
+     0
+    ],
+    "AF_stable80": [
+     0,
+     0
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     0,
+     0
+    ],
+    "nonAF_stable80": [
+     1547,
+     86602
+    ],
+    "reviewed": [
+     3264,
+     86602
+    ]
+   },
+   "record_100": {
+    "episodes": 5,
+    "burden": 0.4317139722636361,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.992121160030365,
+    "AF_hours_beats": 46041,
+    "V_in_AF": [
+     4981,
+     46041
+    ],
+    "AF_all": [
+     14159,
+     46041
+    ],
+    "AF_near10": [
+     53,
+     90
+    ],
+    "AF_onset10": [
+     23,
+     40
+    ],
+    "AF_end10": [
+     30,
+     50
+    ],
+    "AF_10-80": [
+     252,
+     619
+    ],
+    "AF_stable80": [
+     13854,
+     45332
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     276,
+     670
+    ],
+    "AF_episode>=1000": [
+     13883,
+     45371
+    ],
+    "nonAF_near10": [
+     14,
+     81
+    ],
+    "nonAF_stable80": [
+     5644,
+     60087
+    ],
+    "reviewed": [
+     42218,
+     106647
+    ]
+   },
+   "record_102": {
+    "episodes": 2,
+    "burden": 0.06429468830546453,
+    "hours": 23.996944444444445,
+    "median_paf_AF": 0.9913011789321899,
+    "AF_hours_beats": 9928,
+    "V_in_AF": [
+     15,
+     9928
+    ],
+    "AF_all": [
+     373,
+     9928
+    ],
+    "AF_near10": [
+     22,
+     40
+    ],
+    "AF_onset10": [
+     9,
+     20
+    ],
+    "AF_end10": [
+     13,
+     20
+    ],
+    "AF_10-80": [
+     25,
+     280
+    ],
+    "AF_stable80": [
+     326,
+     9608
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     373,
+     9928
+    ],
+    "nonAF_near10": [
+     4,
+     40
+    ],
+    "nonAF_stable80": [
+     3259,
+     144166
+    ],
+    "reviewed": [
+     21416,
+     154414
+    ]
+   },
+   "record_105": {
+    "episodes": 1,
+    "burden": 0.12497726032381298,
+    "hours": 23.998333333333335,
+    "median_paf_AF": 0.9842954277992249,
+    "AF_hours_beats": 10992,
+    "V_in_AF": [
+     88,
+     10992
+    ],
+    "AF_all": [
+     3249,
+     10992
+    ],
+    "AF_near10": [
+     12,
+     20
+    ],
+    "AF_onset10": [
+     4,
+     10
+    ],
+    "AF_end10": [
+     8,
+     10
+    ],
+    "AF_10-80": [
+     54,
+     140
+    ],
+    "AF_stable80": [
+     3183,
+     10832
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     3249,
+     10992
+    ],
+    "nonAF_near10": [
+     1,
+     20
+    ],
+    "nonAF_stable80": [
+     15038,
+     76800
+    ],
+    "reviewed": [
+     27426,
+     87952
+    ]
+   },
+   "record_106": {
+    "episodes": 2,
+    "burden": 0.042786637843129256,
+    "hours": 23.99861111111111,
+    "median_paf_AF": 0.9901652932167053,
+    "AF_hours_beats": 4196,
+    "V_in_AF": [
+     139,
+     4196
+    ],
+    "AF_all": [
+     1607,
+     4196
+    ],
+    "AF_near10": [
+     24,
+     40
+    ],
+    "AF_onset10": [
+     10,
+     20
+    ],
+    "AF_end10": [
+     14,
+     20
+    ],
+    "AF_10-80": [
+     165,
+     231
+    ],
+    "AF_stable80": [
+     1418,
+     3925
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     93,
+     111
+    ],
+    "AF_episode>=1000": [
+     1514,
+     4085
+    ],
+    "nonAF_near10": [
+     1,
+     40
+    ],
+    "nonAF_stable80": [
+     2075,
+     93552
+    ],
+    "reviewed": [
+     11791,
+     98068
+    ]
+   },
+   "record_109": {
+    "episodes": 1,
+    "burden": 0.2919358541304562,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9869300127029419,
+    "AF_hours_beats": 26706,
+    "V_in_AF": [
+     167,
+     26706
+    ],
+    "AF_all": [
+     10083,
+     26706
+    ],
+    "AF_near10": [
+     12,
+     20
+    ],
+    "AF_onset10": [
+     7,
+     10
+    ],
+    "AF_end10": [
+     5,
+     10
+    ],
+    "AF_10-80": [
+     58,
+     140
+    ],
+    "AF_stable80": [
+     10013,
+     26546
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     10083,
+     26706
+    ],
+    "nonAF_near10": [
+     7,
+     20
+    ],
+    "nonAF_stable80": [
+     11396,
+     64613
+    ],
+    "reviewed": [
+     34529,
+     91479
+    ]
+   },
+   "record_112": {
+    "episodes": 2,
+    "burden": 0.7057417875068377,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9753239154815674,
+    "AF_hours_beats": 73539,
+    "V_in_AF": [
+     238,
+     73539
+    ],
+    "AF_all": [
+     25140,
+     73539
+    ],
+    "AF_near10": [
+     20,
+     40
+    ],
+    "AF_onset10": [
+     14,
+     20
+    ],
+    "AF_end10": [
+     6,
+     20
+    ],
+    "AF_10-80": [
+     109,
+     280
+    ],
+    "AF_stable80": [
+     25011,
+     73219
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     25140,
+     73539
+    ],
+    "nonAF_near10": [
+     7,
+     31
+    ],
+    "nonAF_stable80": [
+     5614,
+     30421
+    ],
+    "reviewed": [
+     44471,
+     104201
+    ]
+   },
+   "record_113": {
+    "episodes": 1,
+    "burden": 0.47528461015171014,
+    "hours": 23.999166666666667,
+    "median_paf_AF": 0.9914458394050598,
+    "AF_hours_beats": 57989,
+    "V_in_AF": [
+     4382,
+     57989
+    ],
+    "AF_all": [
+     17861,
+     57989
+    ],
+    "AF_near10": [
+     9,
+     20
+    ],
+    "AF_onset10": [
+     6,
+     10
+    ],
+    "AF_end10": [
+     3,
+     10
+    ],
+    "AF_10-80": [
+     58,
+     140
+    ],
+    "AF_stable80": [
+     17794,
+     57829
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     17861,
+     57989
+    ],
+    "nonAF_near10": [
+     1,
+     11
+    ],
+    "nonAF_stable80": [
+     6298,
+     63939
+    ],
+    "reviewed": [
+     66458,
+     122009
+    ]
+   },
+   "record_114": {
+    "episodes": 1,
+    "burden": 0.1465822112271497,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9899806380271912,
+    "AF_hours_beats": 17657,
+    "V_in_AF": [
+     7255,
+     17657
+    ],
+    "AF_all": [
+     3806,
+     17657
+    ],
+    "AF_near10": [
+     8,
+     20
+    ],
+    "AF_onset10": [
+     7,
+     10
+    ],
+    "AF_end10": [
+     1,
+     10
+    ],
+    "AF_10-80": [
+     43,
+     140
+    ],
+    "AF_stable80": [
+     3755,
+     17497
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     3806,
+     17657
+    ],
+    "nonAF_near10": [
+     0,
+     11
+    ],
+    "nonAF_stable80": [
+     2297,
+     102720
+    ],
+    "reviewed": [
+     23408,
+     120458
+    ]
+   },
+   "record_116": {
+    "episodes": 1,
+    "burden": 0.723424408477744,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9901752471923828,
+    "AF_hours_beats": 113799,
+    "V_in_AF": [
+     1525,
+     113799
+    ],
+    "AF_all": [
+     32551,
+     113799
+    ],
+    "AF_near10": [
+     15,
+     20
+    ],
+    "AF_onset10": [
+     7,
+     10
+    ],
+    "AF_end10": [
+     8,
+     10
+    ],
+    "AF_10-80": [
+     37,
+     140
+    ],
+    "AF_stable80": [
+     32499,
+     113639
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     32551,
+     113799
+    ],
+    "nonAF_near10": [
+     3,
+     20
+    ],
+    "nonAF_stable80": [
+     1412,
+     43347
+    ],
+    "reviewed": [
+     64000,
+     157306
+    ]
+   },
+   "record_127": {
+    "episodes": 2,
+    "burden": 0.2611170147545674,
+    "hours": 22.078055555555554,
+    "median_paf_AF": 0.9912720918655396,
+    "AF_hours_beats": 25555,
+    "V_in_AF": [
+     174,
+     25555
+    ],
+    "AF_all": [
+     8602,
+     25555
+    ],
+    "AF_near10": [
+     36,
+     40
+    ],
+    "AF_onset10": [
+     18,
+     20
+    ],
+    "AF_end10": [
+     18,
+     20
+    ],
+    "AF_10-80": [
+     144,
+     280
+    ],
+    "AF_stable80": [
+     8422,
+     25235
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     8602,
+     25555
+    ],
+    "nonAF_near10": [
+     4,
+     40
+    ],
+    "nonAF_stable80": [
+     15034,
+     71993
+    ],
+    "reviewed": [
+     32352,
+     97868
+    ]
+   },
+   "record_131": {
+    "episodes": 6,
+    "burden": 0.4671870596485709,
+    "hours": 23.997777777777777,
+    "median_paf_AF": 0.6831802725791931,
+    "AF_hours_beats": 71282,
+    "V_in_AF": [
+     93,
+     71282
+    ],
+    "AF_all": [
+     7193,
+     71282
+    ],
+    "AF_near10": [
+     57,
+     110
+    ],
+    "AF_onset10": [
+     38,
+     60
+    ],
+    "AF_end10": [
+     19,
+     50
+    ],
+    "AF_10-80": [
+     158,
+     705
+    ],
+    "AF_stable80": [
+     6978,
+     70467
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     122,
+     395
+    ],
+    "AF_episode>=1000": [
+     7071,
+     70887
+    ],
+    "nonAF_near10": [
+     13,
+     110
+    ],
+    "nonAF_stable80": [
+     1610,
+     80680
+    ],
+    "reviewed": [
+     69880,
+     152577
+    ]
+   },
+   "record_132": {
+    "episodes": 1,
+    "burden": 0.12334512053128639,
+    "hours": 20.079444444444444,
+    "median_paf_AF": 0.9892989993095398,
+    "AF_hours_beats": 11441,
+    "V_in_AF": [
+     137,
+     11441
+    ],
+    "AF_all": [
+     4028,
+     11441
+    ],
+    "AF_near10": [
+     12,
+     20
+    ],
+    "AF_onset10": [
+     4,
+     10
+    ],
+    "AF_end10": [
+     8,
+     10
+    ],
+    "AF_10-80": [
+     71,
+     140
+    ],
+    "AF_stable80": [
+     3945,
+     11281
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     4028,
+     11441
+    ],
+    "nonAF_near10": [
+     2,
+     20
+    ],
+    "nonAF_stable80": [
+     1835,
+     81155
+    ],
+    "reviewed": [
+     12015,
+     92756
+    ]
+   },
+   "record_134": {
+    "episodes": 1,
+    "burden": 0.8123279043880719,
+    "hours": 23.99861111111111,
+    "median_paf_AF": 0.9911983013153076,
+    "AF_hours_beats": 110925,
+    "V_in_AF": [
+     25271,
+     110925
+    ],
+    "AF_all": [
+     16303,
+     110925
+    ],
+    "AF_near10": [
+     2,
+     20
+    ],
+    "AF_onset10": [
+     2,
+     10
+    ],
+    "AF_end10": [
+     0,
+     10
+    ],
+    "AF_10-80": [
+     29,
+     140
+    ],
+    "AF_stable80": [
+     16272,
+     110765
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     16303,
+     110925
+    ],
+    "nonAF_near10": [
+     0,
+     11
+    ],
+    "nonAF_stable80": [
+     516,
+     25546
+    ],
+    "reviewed": [
+     82263,
+     136552
+    ]
+   },
+   "record_138": {
+    "episodes": 1,
+    "burden": 0.006412280488693498,
+    "hours": 23.9975,
+    "median_paf_AF": 0.9240837097167969,
+    "AF_hours_beats": 528,
+    "V_in_AF": [
+     0,
+     528
+    ],
+    "AF_all": [
+     87,
+     528
+    ],
+    "AF_near10": [
+     11,
+     20
+    ],
+    "AF_onset10": [
+     7,
+     10
+    ],
+    "AF_end10": [
+     4,
+     10
+    ],
+    "AF_10-80": [
+     28,
+     140
+    ],
+    "AF_stable80": [
+     48,
+     368
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     87,
+     528
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     1,
+     20
+    ],
+    "nonAF_stable80": [
+     3126,
+     81654
+    ],
+    "reviewed": [
+     10137,
+     82342
+    ]
+   },
+   "record_142": {
+    "episodes": 0,
+    "burden": 0.0,
+    "hours": 23.99972222222222,
+    "median_paf_AF": null,
+    "AF_hours_beats": 0,
+    "V_in_AF": [
+     0,
+     0
+    ],
+    "AF_all": [
+     0,
+     0
+    ],
+    "AF_near10": [
+     0,
+     0
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     0,
+     0
+    ],
+    "AF_stable80": [
+     0,
+     0
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     0,
+     0
+    ],
+    "nonAF_stable80": [
+     736,
+     100213
+    ],
+    "reviewed": [
+     2327,
+     100213
+    ]
+   },
+   "record_143": {
+    "episodes": 0,
+    "burden": 0.0,
+    "hours": 23.99972222222222,
+    "median_paf_AF": null,
+    "AF_hours_beats": 0,
+    "V_in_AF": [
+     0,
+     0
+    ],
+    "AF_all": [
+     0,
+     0
+    ],
+    "AF_near10": [
+     0,
+     0
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     0,
+     0
+    ],
+    "AF_stable80": [
+     0,
+     0
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     0,
+     0
+    ],
+    "nonAF_stable80": [
+     2528,
+     110255
+    ],
+    "reviewed": [
+     22420,
+     110255
+    ]
+   },
+   "record_144": {
+    "episodes": 1,
+    "burden": 0.1878660169454322,
+    "hours": 23.997222222222224,
+    "median_paf_AF": 0.9813776612281799,
+    "AF_hours_beats": 21397,
+    "V_in_AF": [
+     168,
+     21397
+    ],
+    "AF_all": [
+     2928,
+     21397
+    ],
+    "AF_near10": [
+     9,
+     10
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     9,
+     10
+    ],
+    "AF_10-80": [
+     29,
+     70
+    ],
+    "AF_stable80": [
+     2890,
+     21317
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     2928,
+     21397
+    ],
+    "nonAF_near10": [
+     2,
+     10
+    ],
+    "nonAF_stable80": [
+     3088,
+     92418
+    ],
+    "reviewed": [
+     17455,
+     113895
+    ]
+   },
+   "record_145": {
+    "episodes": 5,
+    "burden": 0.5277265194769483,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9793515801429749,
+    "AF_hours_beats": 72926,
+    "V_in_AF": [
+     9164,
+     72926
+    ],
+    "AF_all": [
+     17330,
+     72926
+    ],
+    "AF_near10": [
+     62,
+     90
+    ],
+    "AF_onset10": [
+     27,
+     40
+    ],
+    "AF_end10": [
+     35,
+     50
+    ],
+    "AF_10-80": [
+     232,
+     630
+    ],
+    "AF_stable80": [
+     17036,
+     72206
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     199,
+     472
+    ],
+    "AF_episode>=1000": [
+     17131,
+     72454
+    ],
+    "nonAF_near10": [
+     11,
+     90
+    ],
+    "nonAF_stable80": [
+     7172,
+     64543
+    ],
+    "reviewed": [
+     69136,
+     138189
+    ]
+   },
+   "record_152": {
+    "episodes": 1,
+    "burden": 0.7928678499971049,
+    "hours": 22.18044027777778,
+    "median_paf_AF": 0.9773898124694824,
+    "AF_hours_beats": 123241,
+    "V_in_AF": [
+     247,
+     123241
+    ],
+    "AF_all": [
+     22695,
+     123241
+    ],
+    "AF_near10": [
+     6,
+     10
+    ],
+    "AF_onset10": [
+     6,
+     10
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     23,
+     70
+    ],
+    "AF_stable80": [
+     22666,
+     123161
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     22695,
+     123241
+    ],
+    "nonAF_near10": [
+     1,
+     10
+    ],
+    "nonAF_stable80": [
+     5283,
+     32116
+    ],
+    "reviewed": [
+     70763,
+     155437
+    ]
+   },
+   "record_158": {
+    "episodes": 5,
+    "burden": 0.020091915567187403,
+    "hours": 23.277147222222222,
+    "median_paf_AF": 0.970391035079956,
+    "AF_hours_beats": 2234,
+    "V_in_AF": [
+     92,
+     2234
+    ],
+    "AF_all": [
+     729,
+     2234
+    ],
+    "AF_near10": [
+     66,
+     100
+    ],
+    "AF_onset10": [
+     37,
+     50
+    ],
+    "AF_end10": [
+     29,
+     50
+    ],
+    "AF_10-80": [
+     313,
+     653
+    ],
+    "AF_stable80": [
+     350,
+     1481
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     347,
+     690
+    ],
+    "AF_episode>=1000": [
+     382,
+     1544
+    ],
+    "nonAF_near10": [
+     9,
+     91
+    ],
+    "nonAF_stable80": [
+     1671,
+     108234
+    ],
+    "reviewed": [
+     6652,
+     111189
+    ]
+   },
+   "record_162": {
+    "episodes": 1,
+    "burden": 0.4476312258552531,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9789823293685913,
+    "AF_hours_beats": 49709,
+    "V_in_AF": [
+     93,
+     49709
+    ],
+    "AF_all": [
+     20183,
+     49709
+    ],
+    "AF_near10": [
+     9,
+     10
+    ],
+    "AF_onset10": [
+     9,
+     10
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     47,
+     70
+    ],
+    "AF_stable80": [
+     20127,
+     49629
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     20183,
+     49709
+    ],
+    "nonAF_near10": [
+     0,
+     10
+    ],
+    "nonAF_stable80": [
+     1042,
+     61260
+    ],
+    "reviewed": [
+     32027,
+     111049
+    ]
+   },
+   "record_163": {
+    "episodes": 1,
+    "burden": 0.7773187109403205,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.991784930229187,
+    "AF_hours_beats": 96892,
+    "V_in_AF": [
+     4966,
+     96892
+    ],
+    "AF_all": [
+     33053,
+     96892
+    ],
+    "AF_near10": [
+     8,
+     10
+    ],
+    "AF_onset10": [
+     8,
+     10
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     19,
+     70
+    ],
+    "AF_stable80": [
+     33026,
+     96812
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     33053,
+     96892
+    ],
+    "nonAF_near10": [
+     0,
+     10
+    ],
+    "nonAF_stable80": [
+     1249,
+     27677
+    ],
+    "reviewed": [
+     66789,
+     124649
+    ]
+   },
+   "record_165": {
+    "episodes": 0,
+    "burden": 0.0,
+    "hours": 23.99972222222222,
+    "median_paf_AF": null,
+    "AF_hours_beats": 0,
+    "V_in_AF": [
+     0,
+     0
+    ],
+    "AF_all": [
+     0,
+     0
+    ],
+    "AF_near10": [
+     0,
+     0
+    ],
+    "AF_onset10": [
+     0,
+     0
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     0,
+     0
+    ],
+    "AF_stable80": [
+     0,
+     0
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     0,
+     0
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     0,
+     0
+    ],
+    "nonAF_stable80": [
+     567,
+     107490
+    ],
+    "reviewed": [
+     2906,
+     107490
+    ]
+   },
+   "record_166": {
+    "episodes": 1,
+    "burden": 0.008383639201074267,
+    "hours": 23.99972222222222,
+    "median_paf_AF": 0.9822108745574951,
+    "AF_hours_beats": 693,
+    "V_in_AF": [
+     31,
+     693
+    ],
+    "AF_all": [
+     197,
+     693
+    ],
+    "AF_near10": [
+     3,
+     10
+    ],
+    "AF_onset10": [
+     3,
+     10
+    ],
+    "AF_end10": [
+     0,
+     0
+    ],
+    "AF_10-80": [
+     19,
+     70
+    ],
+    "AF_stable80": [
+     175,
+     613
+    ],
+    "AF_episode<30": [
+     0,
+     0
+    ],
+    "AF_episode30-1000": [
+     197,
+     693
+    ],
+    "AF_episode>=1000": [
+     0,
+     0
+    ],
+    "nonAF_near10": [
+     0,
+     10
+    ],
+    "nonAF_stable80": [
+     11993,
+     81888
+    ],
+    "reviewed": [
+     18693,
+     82661
+    ]
+   }
+  }
+ },
+ "targets": {
+  "V_recall >= 0.80 (lower bound)": [
+   false,
+   {
+    "est": 0.9149967071220246,
+    "lo": 0.5833468950319242,
+    "hi": 0.9722534616617612,
+    "patients": 8
+   }
+  ],
+  "AF false-S <= 0.20 (upper bound)": [
+   false,
+   {
+    "est": 0.25514332088026065,
+    "lo": 0.2188367582662159,
+    "hi": 0.29501309393810843,
+    "patients": 50,
+    "beats": 2080611
+   }
+  ],
+  "AF false-S near boundary <= 0.25 (upper bound)": [
+   false,
+   {
+    "est": 0.632919254658385,
+    "lo": 0.5839930232558139,
+    "hi": 0.6810810810810811,
+    "patients": 50,
+    "beats": 1610
+   }
+  ],
+  "nsrdb false V/h against 10 (descriptive)": {
+   "est": 5.409855533092369,
+   "lo": 0.16696122176423506,
+   "hi": 15.791944388283579,
+   "patients": 18
+  }
+ }
+}
