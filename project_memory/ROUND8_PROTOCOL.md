@@ -135,4 +135,9 @@ Not pursued. The audit produced no new testable idea, and nothing about round 6'
   2. **L8-V uses the first hour and the last hour** of each record instead of 4 h each, because the publisher's server
      delivers about 0.1 MB/s. The number of people, which sets the width of the intervals, does not change.
   The run is a description of S2. It tests no hypothesis of this round and no pass or fail is attached to it.
+- **2026-12-20, A-OVL (positions only, before any L8-V class was read).** The first overlap test (runs of 12 identical beat intervals) failed
+  its positive control: s20021 and e0113 shared almost none, while very regular rhythms matched by chance. It was replaced by
+  the best correlation of beat-to-beat interval variation over 300 beats (`scripts/overlap_r8.py`). Nine of the ten declared
+  overlaps score 0.985 or more; s20301 scores 0.90, so the test can miss a case. Excluded: the ten declared records and any
+  other with 0.97 or more (one: s20051). 69 subjects remain.
 

@@ -93,16 +93,10 @@ def manifest():
     import wfdb
     r = wfdb.rdrecord("data/mitdb/100", physical=False)
     assert np.array_equal(read212(Path("data/mitdb/100.dat").read_bytes(), 2)[:r.sig_len], r.d_signal)
-    edb = {p.stem: np.diff(np.asarray(wfdb.rdann(str(p.with_suffix("")), "atr").sample)) for p in sorted(Path("data/edb").glob("*.atr"))}
-    key = lambda d: {d[i:i + 12].tobytes() for i in range(len(d) - 12)}
-    K = {k: key(v.astype(np.int64)) for k, v in edb.items()}
-    V = {}
-    for p in sorted(VD.glob("*.hea")):
-        rec = p.stem; h = lt_header(rec); s = np.diff(np.asarray(wfdb.rdann(str(VD / rec), "atr").sample)).astype(np.int64)
-        mine = key(s); hit = {k: len(mine & v) for k, v in K.items()}; k = max(hit, key=hit.get)
-        shared = hit[k] >= 50  # 12 successive identical intervals at 4 ms, fifty times over
-        V[rec] = {**h, "best_edb": k, "shared_interval_runs": hit[k], "used": not (h["edb"] or shared)}
-    print("edb overlap:", {r: (v["best_edb"], v["shared_interval_runs"], "header" if v["edb"] else "") for r, v in V.items() if v["edb"] or v["shared_interval_runs"] > 5})
+    ov = json.loads((BM / "r8_overlap.json").read_text())  # scripts/overlap_r8.py
+    V = {p.stem: {**lt_header(p.stem), "edb_r": ov[p.stem]["r"], "edb_best": ov[p.stem]["edb"]} for p in sorted(VD.glob("*.hea"))}
+    for v in V.values():
+        v["used"] = not v["edb"] and v["edb_r"] < 0.97
     files = sorted([*QD.rglob("*.*"), *VD.glob("*.*"), *CD.glob("*.*")])
     files = [p for p in files if p.is_file() and not p.name.endswith(".part")]
     o = {"L8-V": V, "L8-Q": sorted(p.name for p in QD.iterdir() if p.is_dir()), "L8-C": len([n for n in zipfile.ZipFile(CD / "training2017.zip").namelist() if n.endswith(".mat")]),
