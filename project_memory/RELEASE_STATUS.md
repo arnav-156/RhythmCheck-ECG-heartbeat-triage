@@ -4,7 +4,7 @@
 | Item | Status |
 |---|---|
 | Deployed model | S2 unchanged (no candidate passed); files byte-identical to round-5 release 165489f |
-| Branch | `round6` pushed to origin; remote ref verified equal to local 60b92fc. Not merged into `main` (owner decision) |
+| Branch | `round6` fast-forwarded into `main` on 2026-12-20 with the owner's approval |
 | Tests | 67 passed / 1 skipped (dev env); fresh clone + clean serving venv 65 passed / 3 skipped |
 | Parity | round-6 code output bit-identical to round 5 on all demos; clean venv: labels/review identical, probabilities within 6.5e-8 |
 | Runtime / RAM | 30-min 1.27 s; 24-h peak 1.84 GB (limit 2 GB) |
