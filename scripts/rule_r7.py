@@ -15,7 +15,7 @@ SEEDS = (0, 1, 2)
 def mean_rows(cand, tag):
     """Seed-mean per-patient counts, so that bootstraps act on patients only."""
     R = [cand[f"{tag}_{s}"]["rows"] for s in SEEDS]
-    return {k: {f: float(np.mean([r[k][f] for r in R])) for f, v in R[0][k].items() if isinstance(v, (int, float))} for k in R[0]}
+    return {k: {f: float(np.mean([r[k][f] for r in R])) for f in R[0][k] if all(isinstance(r[k][f], (int, float)) for r in R)} for k in R[0]}  # NOT_MEASURABLE rates are never averaged
 
 
 def drops(rows, base, num, den):
