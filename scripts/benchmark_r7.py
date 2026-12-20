@@ -128,7 +128,7 @@ def _gate_one(job):
 def gate():
     from concurrent.futures import ProcessPoolExecutor
     jobs = [(p, r) for p, rs in records().items() for r in rs]
-    with ProcessPoolExecutor(4) as ex:
+    with ProcessPoolExecutor(3) as ex:  # about 1 GB per 24-h recording
         rows = list(ex.map(_gate_one, jobs))
     G = lambda p: [r for r in rows if r["part"] == p]
     ok50 = lambda r: r["offset_median_ms"] is not None and abs(r["offset_median_ms"]) <= 50

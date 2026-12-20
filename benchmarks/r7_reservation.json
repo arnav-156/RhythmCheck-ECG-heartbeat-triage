@@ -1,0 +1,641 @@
+{
+ "created": "2026-12-20",
+ "note": "Reserved before any label was parsed. Published per-record S/V counts of CPSC 2020 were seen in a reader's documentation.",
+ "iridia_rule": "lowest record id per patient; numpy default_rng(7).permutation(patients)[:60]; first 24-h file",
+ "L7-V": {
+  "patients": 10,
+  "records": {
+   "A01": {
+    "fs": 400.0,
+    "hours": 25.886,
+    "nan_fraction": 0.0
+   },
+   "A02": {
+    "fs": 400.0,
+    "hours": 22.829,
+    "nan_fraction": 0.0
+   },
+   "A03": {
+    "fs": 400.0,
+    "hours": 24.701,
+    "nan_fraction": 0.0
+   },
+   "A04": {
+    "fs": 400.0,
+    "hours": 24.514,
+    "nan_fraction": 0.0
+   },
+   "A05": {
+    "fs": 400.0,
+    "hours": 23.574,
+    "nan_fraction": 0.0
+   },
+   "A06": {
+    "fs": 400.0,
+    "hours": 24.589,
+    "nan_fraction": 0.0
+   },
+   "A07": {
+    "fs": 400.0,
+    "hours": 23.11,
+    "nan_fraction": 0.0
+   },
+   "A08": {
+    "fs": 400.0,
+    "hours": 25.461,
+    "nan_fraction": 0.0
+   },
+   "A09": {
+    "fs": 400.0,
+    "hours": 25.84,
+    "nan_fraction": 0.0
+   },
+   "A10": {
+    "fs": 400.0,
+    "hours": 23.642,
+    "nan_fraction": 0.0
+   }
+  },
+  "sha256": {
+   "data/cpsc2020/TrainingSet.zip": "53f7afe2286d7333e18cfa26fb4719d122daee5132c9e46320940d3c1e76bbf3"
+  }
+ },
+ "L7-N": {
+  "patients": 18,
+  "records": {
+   "16265": {
+    "fs": 128.0,
+    "hours": 25.458,
+    "nan_fraction": 0.0
+   },
+   "16272": {
+    "fs": 128.0,
+    "hours": 25.0,
+    "nan_fraction": 0.0
+   },
+   "16273": {
+    "fs": 128.0,
+    "hours": 24.64,
+    "nan_fraction": 0.0
+   },
+   "16420": {
+    "fs": 128.0,
+    "hours": 23.982,
+    "nan_fraction": 0.0
+   },
+   "16483": {
+    "fs": 128.0,
+    "hours": 25.956,
+    "nan_fraction": 0.0
+   },
+   "16539": {
+    "fs": 128.0,
+    "hours": 24.582,
+    "nan_fraction": 0.0
+   },
+   "16773": {
+    "fs": 128.0,
+    "hours": 23.973,
+    "nan_fraction": 0.0
+   },
+   "16786": {
+    "fs": 128.0,
+    "hours": 24.489,
+    "nan_fraction": 0.0
+   },
+   "16795": {
+    "fs": 128.0,
+    "hours": 23.582,
+    "nan_fraction": 0.0
+   },
+   "17052": {
+    "fs": 128.0,
+    "hours": 23.133,
+    "nan_fraction": 0.0
+   },
+   "17453": {
+    "fs": 128.0,
+    "hours": 24.382,
+    "nan_fraction": 0.0
+   },
+   "18177": {
+    "fs": 128.0,
+    "hours": 25.956,
+    "nan_fraction": 0.0
+   },
+   "18184": {
+    "fs": 128.0,
+    "hours": 23.747,
+    "nan_fraction": 0.0
+   },
+   "19088": {
+    "fs": 128.0,
+    "hours": 23.8,
+    "nan_fraction": 0.0
+   },
+   "19090": {
+    "fs": 128.0,
+    "hours": 24.182,
+    "nan_fraction": 0.0
+   },
+   "19093": {
+    "fs": 128.0,
+    "hours": 23.233,
+    "nan_fraction": 0.0
+   },
+   "19140": {
+    "fs": 128.0,
+    "hours": 24.173,
+    "nan_fraction": 0.0
+   },
+   "19830": {
+    "fs": 128.0,
+    "hours": 23.224,
+    "nan_fraction": 0.0
+   }
+  },
+  "sha256": {
+   "data/nsrdb/16265.hea": "9ebd1511ce2f0adb75cb587f55c8160b582ca35cac82abac6317516631c20079",
+   "data/nsrdb/16265.dat": "7e4571cada2f59d583ba173b2bd7e7ade1184f6dffcbd378014319f94a21111b",
+   "data/nsrdb/16265.atr": "0c93d556b0d3a69a9e40e92a2e70381780b92425c76075c1e69a933aefb640ba",
+   "data/nsrdb/16272.hea": "7cb378fb8cd0116a9c8f3c7874de77d0bf7ebf09861165dbbbd9adc45ff69e7a",
+   "data/nsrdb/16272.dat": "3b727c63970a11cc5d19e97daf364da5ee78d0a1cf101d547e64e9d4e4a31f62",
+   "data/nsrdb/16272.atr": "eddec05b008f228196ed77d3868b01ffcde044a97276e34c7ff466af8db332a1",
+   "data/nsrdb/16273.hea": "021d5c56dc07197730426c18e9d7ce7a4fad45828b87a2eee9932519f582a677",
+   "data/nsrdb/16273.dat": "34f823e346659df517bc0478521985ef9060c4ad795f7b8769a3635edb6ef407",
+   "data/nsrdb/16273.atr": "1bdc0a0140dd27b9e87c7f2865d3a925a607d6bd652346ea85848551bbbe4370",
+   "data/nsrdb/16420.hea": "07af6282a8ca7d62487881ce8e82cf092032c0d0c6b47010745b7c106f7a382c",
+   "data/nsrdb/16420.dat": "3e26afe5840ed88d2e747bfddc0760744ed6fbb0c23244523e9f9e53861e462b",
+   "data/nsrdb/16420.atr": "a7c22e7864f81457cf4f5753b9f9344eb7cf6074a5721ea83ba2d150b22b7672",
+   "data/nsrdb/16483.hea": "f307294c75cd33f08f506035178ef22cb4dc67f843dd7c58b70577dba7133dd6",
+   "data/nsrdb/16483.dat": "0f2636fc1fb2f2179ab9bb13f5b6e9180eb518ea4cecd4ff99c32e0c10b5493d",
+   "data/nsrdb/16483.atr": "3ea8628005fae2fba885fc72f5d9c28aea4cc09e380cbb878357e905a4098a3f",
+   "data/nsrdb/16539.hea": "d871b825f21c3d405417891a7c842701b271d781d3a7cbf07a685de325c4f17e",
+   "data/nsrdb/16539.dat": "413ee3d67c1d1c4f4a5864d1a4264d90f940b94f5627d85b0a131a9a21dca6ca",
+   "data/nsrdb/16539.atr": "78bda45991dc3bcb675dc007f7f0618928178876f2686c843d03c75ce8de8e41",
+   "data/nsrdb/16773.hea": "5992a3db98b8aa2ad1fbfbe1b1b6a048e3ed19368529aecef8b8167516fd05a8",
+   "data/nsrdb/16773.dat": "1c316eb8a721453b6cc4e0b45a8bda3a38b231886d943698c3e9956faafc6019",
+   "data/nsrdb/16773.atr": "88e61bb9c2a40cf66afaa319575171a1c9356fe17e74160cc548af388945310b",
+   "data/nsrdb/16786.hea": "6c273415a916a5bf6ae963d3e5c96902534407fbb67f33e87144ebad0c4703ca",
+   "data/nsrdb/16786.dat": "c2697d93f40ef8620cd96015e5213bc601b9abd210eca76d1b3ec3b966a68446",
+   "data/nsrdb/16786.atr": "7ba88737952e81477cb79aa7d46813cc97f9d94a52b141769e336fe27c719651",
+   "data/nsrdb/16795.hea": "afcd893e3598e1c20a70db6f55b77d826e808776882ae1257f2ff733fb6df50d",
+   "data/nsrdb/16795.dat": "f4b6c913ee5a3cd07ec209dffc02f76759acad89b5f9c12283bc793b673380f2",
+   "data/nsrdb/16795.atr": "64280f92f08d2423dca1a36b3db64afb9f96ff98867e6dd725b4a8cf4d23b3a5",
+   "data/nsrdb/17052.hea": "c0e00ce89e333d1f188e8db2727f8364b2d8a5eeeecaa4de3008e1735a1dd16f",
+   "data/nsrdb/17052.dat": "61b467d7eb965aef789825196e1647bb773622d7ff5b5fb3efb7253db7d4a8a3",
+   "data/nsrdb/17052.atr": "1b9a73c73453a737b079e23523077791cf02b90828b2b3fb695580bff7646621",
+   "data/nsrdb/17453.hea": "4cc56b42f2ec570b8c5ddda425a5a4528cf516298f4b44cec94846eabe72965d",
+   "data/nsrdb/17453.dat": "1cb6b335960f42f57e9a690f9b84aadca5537ff0e0b4efec51056cd1f004dfd1",
+   "data/nsrdb/17453.atr": "e76fa34f87a052354ad7b3d423d876703ed81a4797932ccd7fb66fafd4cf2503",
+   "data/nsrdb/18177.hea": "9177153991de25c016024e6062a464519ad3147facc639eb1693da3179ad12fb",
+   "data/nsrdb/18177.dat": "f17f35482e240a3ec2fd71ce8ce1078bda188364bce1010af5a0b4daed1ab0d3",
+   "data/nsrdb/18177.atr": "efb2bceafd940c9cd37909926c85c74285b1021fa0157e34dd9741208a534903",
+   "data/nsrdb/18184.hea": "f6907ba298ad844859acb46db8a67637111111eeea69607b66c9636bffaea445",
+   "data/nsrdb/18184.dat": "89b4c0fe989bb5273429882e95da8fefc7b28e321787476dde7ca1c7cca5ef97",
+   "data/nsrdb/18184.atr": "9f7a68e345fbc20ff6335a48f20aa898cf9f824e019a1343c88b29fe1729362a",
+   "data/nsrdb/19088.hea": "f9ef354649a620d7fa1cb5b8b1fcb6f31a846615728da641d7ba9e4f26f82dee",
+   "data/nsrdb/19088.dat": "ec9fceb20f14c164309cc455b8e2adc9519adf5007af409da32b3a12b7ccf826",
+   "data/nsrdb/19088.atr": "a5a4eef0430ec2df0b7a261c104f2c45c0c9acd218857131dd5381499e521e29",
+   "data/nsrdb/19090.hea": "754d41e1eca65d887f6292914f4c2cef017adb6ce91c61bb8571ae46209f0f01",
+   "data/nsrdb/19090.dat": "d047e8f05d8e9a1caf5246a27572181366fd1e9c7b3bebdfbb99ae8c275d4d47",
+   "data/nsrdb/19090.atr": "4fdcab33256b8448c70590dd0314881c550de17027025db9d00e73b86ab2895a",
+   "data/nsrdb/19093.hea": "cabe74f5276a4b02f6487fa9e9b64be2d13482c19f32bcf40d8a3738f64593e7",
+   "data/nsrdb/19093.dat": "eb253453e986cbcc41b06af489830b4fe67f8c3eb58f52598b735e5cc13e1cf0",
+   "data/nsrdb/19093.atr": "e64a78d45d815a3078247c2e2c0937616279ce721f6628f877ec4c9165483de9",
+   "data/nsrdb/19140.hea": "558d8b5afe8cd66478056392d74fc8192c700e1bbf50f80d459d492a71af72d4",
+   "data/nsrdb/19140.dat": "ab124d7ae246c73a93fd660ae2685c19f2a4409d5079957aad39383808e6661a",
+   "data/nsrdb/19140.atr": "08f2fbdd5c3e506a277849618ad574e15cec4b462519149c632d3affd7bc6b62",
+   "data/nsrdb/19830.hea": "4b90f7101ac02ad661410a85d63a23c34454b9558f7d0474e72ee563b653fe36",
+   "data/nsrdb/19830.dat": "a2ee67d422042254f9dc1cb1b3c86565076e286d6bf062c4a8703b0a21938403",
+   "data/nsrdb/19830.atr": "896fa074e7c36bfb62fcccf81078395f2fb0b0ad8ce3a8f1b2d24a4baedcad34"
+  }
+ },
+ "L7-AF": {
+  "patients": 60,
+  "records": {
+   "record_001": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_002": {
+    "fs": 200.0,
+    "hours": 22.079,
+    "nan_fraction": 0.0
+   },
+   "record_004": {
+    "fs": 200.0,
+    "hours": 22.078,
+    "nan_fraction": 0.0
+   },
+   "record_010": {
+    "fs": 200.0,
+    "hours": 23.998,
+    "nan_fraction": 0.0
+   },
+   "record_012": {
+    "fs": 200.0,
+    "hours": 23.998,
+    "nan_fraction": 0.0
+   },
+   "record_019": {
+    "fs": 200.0,
+    "hours": 23.095,
+    "nan_fraction": 0.0
+   },
+   "record_020": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_021": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_025": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_028": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_032": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_035": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_039": {
+    "fs": 200.0,
+    "hours": 23.998,
+    "nan_fraction": 0.0
+   },
+   "record_043": {
+    "fs": 200.0,
+    "hours": 23.998,
+    "nan_fraction": 0.0
+   },
+   "record_044": {
+    "fs": 200.0,
+    "hours": 23.999,
+    "nan_fraction": 0.0
+   },
+   "record_046": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_048": {
+    "fs": 200.0,
+    "hours": 23.998,
+    "nan_fraction": 0.0
+   },
+   "record_053": {
+    "fs": 200.0,
+    "hours": 23.998,
+    "nan_fraction": 0.0
+   },
+   "record_055": {
+    "fs": 200.0,
+    "hours": 19.836,
+    "nan_fraction": 0.0
+   },
+   "record_057": {
+    "fs": 200.0,
+    "hours": 23.849,
+    "nan_fraction": 0.0
+   },
+   "record_058": {
+    "fs": 200.0,
+    "hours": 23.997,
+    "nan_fraction": 0.0
+   },
+   "record_059": {
+    "fs": 200.0,
+    "hours": 23.997,
+    "nan_fraction": 0.0
+   },
+   "record_062": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_063": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_065": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_070": {
+    "fs": 200.0,
+    "hours": 23.997,
+    "nan_fraction": 0.0
+   },
+   "record_072": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_074": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_075": {
+    "fs": 200.0,
+    "hours": 20.45,
+    "nan_fraction": 0.0
+   },
+   "record_081": {
+    "fs": 200.0,
+    "hours": 23.118,
+    "nan_fraction": 0.0
+   },
+   "record_083": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_087": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_092": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_096": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_098": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_099": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_100": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_102": {
+    "fs": 200.0,
+    "hours": 23.997,
+    "nan_fraction": 0.0
+   },
+   "record_105": {
+    "fs": 200.0,
+    "hours": 23.998,
+    "nan_fraction": 0.0
+   },
+   "record_106": {
+    "fs": 200.0,
+    "hours": 23.999,
+    "nan_fraction": 0.0
+   },
+   "record_109": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_112": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_113": {
+    "fs": 200.0,
+    "hours": 23.999,
+    "nan_fraction": 0.0
+   },
+   "record_114": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_116": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_127": {
+    "fs": 200.0,
+    "hours": 22.078,
+    "nan_fraction": 0.0
+   },
+   "record_131": {
+    "fs": 200.0,
+    "hours": 23.998,
+    "nan_fraction": 0.0
+   },
+   "record_132": {
+    "fs": 200.0,
+    "hours": 20.079,
+    "nan_fraction": 0.0
+   },
+   "record_134": {
+    "fs": 200.0,
+    "hours": 23.999,
+    "nan_fraction": 0.0
+   },
+   "record_138": {
+    "fs": 200.0,
+    "hours": 23.997,
+    "nan_fraction": 0.0
+   },
+   "record_142": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_143": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_144": {
+    "fs": 200.0,
+    "hours": 23.997,
+    "nan_fraction": 0.0
+   },
+   "record_145": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_152": {
+    "fs": 200.0,
+    "hours": 22.18,
+    "nan_fraction": 0.0
+   },
+   "record_158": {
+    "fs": 200.0,
+    "hours": 23.277,
+    "nan_fraction": 0.0
+   },
+   "record_162": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_163": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_165": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   },
+   "record_166": {
+    "fs": 200.0,
+    "hours": 24.0,
+    "nan_fraction": 0.0
+   }
+  },
+  "sha256": {
+   "data/iridia_af/records/record_001_ecg_00.h5": "3aed7628fcab2ed9278021ce07346f75d4619438636075fd8bac68aa1ccc7c12",
+   "data/iridia_af/records/record_001_ecg_labels.csv": "40abda3def0737bfc5b97cb276981cc0eaa2a5bdfecd0e2882cd5574fa8cc71f",
+   "data/iridia_af/records/record_002_ecg_00.h5": "1dc5116ac8a68ad31b630269ca543ea9eeedfe1a632372d2788fc8b1e3773af8",
+   "data/iridia_af/records/record_002_ecg_labels.csv": "ebeca91fed57f8ef9b1693528c69209e121da1dad70e2ea86c20dd7d13d25a92",
+   "data/iridia_af/records/record_004_ecg_00.h5": "fd7b36af2bf5018362c9de8393cb0e797dc871ee92ae596324ed1594e53e9ad3",
+   "data/iridia_af/records/record_004_ecg_labels.csv": "05ecc863b50c51abbb4870f51c12b4b6cb55426e117f5c2212dec64d6e566c5a",
+   "data/iridia_af/records/record_010_ecg_00.h5": "6135853c7dedca1904d14eddd57c2faf298affc20ba7a0605c67e9802820a856",
+   "data/iridia_af/records/record_010_ecg_labels.csv": "86061f1bcffde322cde3fb0d976bdde70d9f0ddefcecefec7b884df7f6f176a2",
+   "data/iridia_af/records/record_012_ecg_00.h5": "0bcdd5aefbca052e86f0bbd44bcbc6a22359ab3b488bbca34c6fa8254a34a51a",
+   "data/iridia_af/records/record_012_ecg_labels.csv": "fe9d3c3833f238fbfa500699a63d92c7098afd45044b48c1996860a684e84459",
+   "data/iridia_af/records/record_019_ecg_00.h5": "94dbcca4c4c2dc1c9e7738cc684558a9ffa9c76be60ab6d0124e6dc0a12857ee",
+   "data/iridia_af/records/record_019_ecg_labels.csv": "d1d4172de3c09222239af877f3f88af5916c263e08f9e404b7d795e45f9b21ee",
+   "data/iridia_af/records/record_020_ecg_00.h5": "5dc1f7e1465972f9896f3e7c1a93bc8b98cfd880fad55dc86b50be7fae8069b9",
+   "data/iridia_af/records/record_020_ecg_labels.csv": "44eb0a3c1e9044459a7f6012d2e5f4855155b5271fee1de7766575f2e70405a0",
+   "data/iridia_af/records/record_021_ecg_00.h5": "1e2517c83154b9c2996988a1571138fbc37293a0286a63555d07119d64bf6b9b",
+   "data/iridia_af/records/record_021_ecg_labels.csv": "8f0fc692bd11d928b861daad364679f5360152630ba60cc48c477c18411c398f",
+   "data/iridia_af/records/record_025_ecg_00.h5": "f573989418de08f01f30c679e7f9ebce7b8da4dd62d6b372f1d14cf3926bb0f1",
+   "data/iridia_af/records/record_025_ecg_labels.csv": "2fde87c012eb8300ffec6169eb6802998d920b84e59612d9189ea6d772b97e67",
+   "data/iridia_af/records/record_028_ecg_00.h5": "e7ebc6c2ce0d8fc530fbf4ac1e429ae653f015773e74c4dacbfda7843568d385",
+   "data/iridia_af/records/record_028_ecg_labels.csv": "9308cfae49b6791f836365ff949c7e0ad2ab5e68bfd47b823d1b47ceb0ffbed9",
+   "data/iridia_af/records/record_032_ecg_00.h5": "4e4ca759f38f6bbe4b27a9e1b2b600934bf08a5a885c700b3862cc2f3a9d4ba4",
+   "data/iridia_af/records/record_032_ecg_labels.csv": "dd3a1852f3eea9291117970dbebbcbef42783085a268808616941d0cde86b282",
+   "data/iridia_af/records/record_035_ecg_00.h5": "6df761792b96baf03991d2e5c29d1d2fa414049e39ff22e33284b08a59cb8241",
+   "data/iridia_af/records/record_035_ecg_labels.csv": "eb2788af98d9196d8e788cbecf38e2bea65429046065cd35cf44dbf3a177b76d",
+   "data/iridia_af/records/record_039_ecg_00.h5": "538e77bb645eabc2135d79812b9965b4bffd9cd02261b0d27308c9e9d9a7e2a1",
+   "data/iridia_af/records/record_039_ecg_labels.csv": "7f94a0099ab7054e5543d86bdd93de5ad3165028e04b3c518a86fde75edf031b",
+   "data/iridia_af/records/record_043_ecg_00.h5": "792173633e4dd70feb34e4fe78564876df0d426c688df58f511379a2954e4673",
+   "data/iridia_af/records/record_043_ecg_labels.csv": "eedd713581446b37a493e64cffce01694e207091035fd109eba3780529d8f869",
+   "data/iridia_af/records/record_044_ecg_00.h5": "2bb3b6e7beb711a38a05141e8e501559b1d68191827c1c3cca227b68f04142e5",
+   "data/iridia_af/records/record_044_ecg_labels.csv": "2acfd81c0f7a2abd2c8ed6d33c52efaa39d3aa8adc9f77df2d608ad1464b663a",
+   "data/iridia_af/records/record_046_ecg_00.h5": "27ef68b3ad53340cd8d301bbe4144a26c3199131a4222a8c228107d4edb21bbc",
+   "data/iridia_af/records/record_046_ecg_labels.csv": "fe01cecc5915f1ba608a2bac55af57f558d538ea44ed8a6765fff79d69809912",
+   "data/iridia_af/records/record_048_ecg_00.h5": "223ab6e85539cd8943c46e9171c689d92ce60685cd3b0946e88bc98b5d3053ef",
+   "data/iridia_af/records/record_048_ecg_labels.csv": "e1dbb8d3c392e613079e035537c9187952fd99db6d76871e2d2c8ab35254454d",
+   "data/iridia_af/records/record_053_ecg_00.h5": "1d5ccf5378529bb49ab38f41cdfce70f1fb5d2f9d273f74af31b71ab36b881b8",
+   "data/iridia_af/records/record_053_ecg_labels.csv": "855229eb83d53416d3252406feb82f28156eb046b4447260cb9221deed0e5485",
+   "data/iridia_af/records/record_055_ecg_00.h5": "8063d453ffe428296a627ea2acba7e8d87531e01da9a642799ea968fe35a1682",
+   "data/iridia_af/records/record_055_ecg_labels.csv": "9707d06530886f90fd6c079da7cb6c085aef86e6aa012d8c1a103dcfe35b684a",
+   "data/iridia_af/records/record_057_ecg_00.h5": "6e4666ef28d72285dd39db3d3ca0c327b82605b7fcbbf2c28bc017b36033e80e",
+   "data/iridia_af/records/record_057_ecg_labels.csv": "8a62bec24327f2a9e741b80384a42c6f9f2132fb233830d3581253063ba55319",
+   "data/iridia_af/records/record_058_ecg_00.h5": "5798dcbcab19b2f10cac32e66444d819b6936aac3fa49cbb26616527b8789393",
+   "data/iridia_af/records/record_058_ecg_labels.csv": "18592f6076f6abb9cf2f22bd9ce83c2a683ebc1e7650452948628ad7da549e00",
+   "data/iridia_af/records/record_059_ecg_00.h5": "887729de0a4c86c7b6fba4574cb47f8dea6f2894066a4c625082fc80ea0f57ec",
+   "data/iridia_af/records/record_059_ecg_labels.csv": "d06c5260c9721653688104703035f518f929d0e6b9c0296eae1b316e957ec3bd",
+   "data/iridia_af/records/record_062_ecg_00.h5": "10ba034b16bdb196e00279012f6af36ae2b56561c17bd29073f0dd36e77e4490",
+   "data/iridia_af/records/record_062_ecg_labels.csv": "2b7543289e78448416062865efbf3beae51e5436af5f285479951c10c8bf91de",
+   "data/iridia_af/records/record_063_ecg_00.h5": "81810d338ec261cc0192d243e0b85135d48e0b88202e22e4f8becc57e958ab98",
+   "data/iridia_af/records/record_063_ecg_labels.csv": "8377637ee22d138e134fc564777569ddb95ec99514d3d4a856c17889f2037d96",
+   "data/iridia_af/records/record_065_ecg_00.h5": "2be4361eb8354a8353593d044166e20f9de936674ff03fffe3e6723a2d110556",
+   "data/iridia_af/records/record_065_ecg_labels.csv": "c834beee2112c48c8d1e06f61663bfd51a360bbdfe1bb15baea883e522a7bf5c",
+   "data/iridia_af/records/record_070_ecg_00.h5": "52a90eac38d6fa64d892b28817412b6cf1642ab3862ee29796c12dab12909797",
+   "data/iridia_af/records/record_070_ecg_labels.csv": "54fadf362c6d745074b20256364ed7ae4676dc26588d7c6bfaf0b993815e2ac4",
+   "data/iridia_af/records/record_072_ecg_00.h5": "66e16d2aeb1a44853970d77b6baac084a3a32fe28bbb6095342eec38ff994873",
+   "data/iridia_af/records/record_072_ecg_labels.csv": "11d95e230e09592033eea7b1f98fe7d5bfd625e9d39ea5f9efc2c124696b4bd3",
+   "data/iridia_af/records/record_074_ecg_00.h5": "cbcf4f5357db29ef14d368e0e4933a8a80c276e4093e0e2aa6d687faaa6a88ff",
+   "data/iridia_af/records/record_074_ecg_labels.csv": "d3df2a541623aecd5de1ed0594b75c1d13bd99f0cf2e46e467b299590cd174aa",
+   "data/iridia_af/records/record_075_ecg_00.h5": "490e9bc1a48b44e0a50eb725b3bb3932eb27823a2b617e1d6f33274e98d2f904",
+   "data/iridia_af/records/record_075_ecg_labels.csv": "9f35b60bb551cca0096e08fa8b954974a3634e71d30873fb4fbb36a8dfc46d9d",
+   "data/iridia_af/records/record_081_ecg_00.h5": "be6a2eb86ce370b4d8b681fa062331c343382258d6e08a70f5fe5686761f332a",
+   "data/iridia_af/records/record_081_ecg_labels.csv": "bac110cdc50c35b9d88b18f2469f24c52813609f0d53c1dd5468b8e9428480ee",
+   "data/iridia_af/records/record_083_ecg_00.h5": "7efd1b535e2805fe8db984a3d5953d68088ef1fc2a9442ef82b4c9c89a7ed4f6",
+   "data/iridia_af/records/record_083_ecg_labels.csv": "5a317f9ab1f831d7626260440537deab8f9ed98917465b7e02a8ac5363070998",
+   "data/iridia_af/records/record_087_ecg_00.h5": "c3bcb073b5bd5d9ca1ce79ea6cc6322339fa7610faea1abaf4f476f6caed24b2",
+   "data/iridia_af/records/record_087_ecg_labels.csv": "75824c3af1804626084e45792705165e3e17b17048dc570ca73b1f931a47084d",
+   "data/iridia_af/records/record_092_ecg_00.h5": "a18005885f0d918f9b31422d82a45c65d5a244fb103e6ec597b192552e27a476",
+   "data/iridia_af/records/record_092_ecg_labels.csv": "7ef2583aad5503bf25c929f9be1e1e5f37d43db59af459bce5dfe8bc83ba877b",
+   "data/iridia_af/records/record_096_ecg_00.h5": "71fcd3b2b1c87c9ded9e480448ec4dd68373409123a54a6f33686dfd16201d5f",
+   "data/iridia_af/records/record_096_ecg_labels.csv": "91b1ea44b574e0cd17ce088774e44e88d811f2fe0a626d0c2083b3eb5a1035e2",
+   "data/iridia_af/records/record_098_ecg_00.h5": "15f5ba3703a3c91161167e5a94463e7cf7093983f90bc1316d5050c7dffb7822",
+   "data/iridia_af/records/record_098_ecg_labels.csv": "b327975ba5a1da6179d9f50763629702791bfd7b534bba1dd6580a2674bb15eb",
+   "data/iridia_af/records/record_099_ecg_00.h5": "271660e64d2d84a15f7f1c77162cb0398da3731eedd04e864458aa9f639b4cfe",
+   "data/iridia_af/records/record_099_ecg_labels.csv": "0ccf3901da6c7032c09b73d20f68a389d573d298902ec8f70a79a44f92ace49f",
+   "data/iridia_af/records/record_100_ecg_00.h5": "c810cc5406885fd28a978c1db0aac59adf4ffa1a84b07b6bcd199767e7315ee0",
+   "data/iridia_af/records/record_100_ecg_labels.csv": "247f96fd5bc4782e179b641208aac7e00502867b444413d786e2f030a2879770",
+   "data/iridia_af/records/record_102_ecg_00.h5": "cb8208f9c42b6f30da5142c59d407528c984329cac2874c89521a5d154c6dbfc",
+   "data/iridia_af/records/record_102_ecg_labels.csv": "fa1699465c9eb72ac0c4dc1582be69d0490094d7e50d384004f67d1d0195ea73",
+   "data/iridia_af/records/record_105_ecg_00.h5": "6d5a9b8b22b1049c1adc3025aa52ce17b00a37fdc40f80c19260502f1be67792",
+   "data/iridia_af/records/record_105_ecg_labels.csv": "dc16d0197baeb9a0aa878176a47e2619ffa10823e2caf6b00ce737733dd39d1e",
+   "data/iridia_af/records/record_106_ecg_00.h5": "5f7410f2a4834416451d127919bf72e62a936a8051ca94400528192df0dcb160",
+   "data/iridia_af/records/record_106_ecg_labels.csv": "f0308fbfbfd97f4b35da8e9d442c1c6d2e98f60c551847b442ced03d5a9638a9",
+   "data/iridia_af/records/record_109_ecg_00.h5": "2bc93b7a8165cd4e2f2a1764451532da133ad3583725eeef3dccec634f141179",
+   "data/iridia_af/records/record_109_ecg_labels.csv": "825edf4142abbe9888b3f49ce7804659ff95dee15d0844a8bc7c7881b877f19b",
+   "data/iridia_af/records/record_112_ecg_00.h5": "51eb8e926640d39ae6255d79adb01163477f4c2df6065fc1fb8acdc99b342393",
+   "data/iridia_af/records/record_112_ecg_labels.csv": "17eb3dfee99818045e350cedfc0f1a49605d9321663d22137372b0fa50da488a",
+   "data/iridia_af/records/record_113_ecg_00.h5": "4e220378f58d80bf3579db033ce315c9e084ae640195c4469346b3ff12f4a9cd",
+   "data/iridia_af/records/record_113_ecg_labels.csv": "786b5910d04c21695a0388ae7c10a854711a892bc23d8fddd2f96e6a090111e3",
+   "data/iridia_af/records/record_114_ecg_00.h5": "cdfbb40b9e1cba07984f858041ba46ba709558e7f106513f80a32cb5e8309878",
+   "data/iridia_af/records/record_114_ecg_labels.csv": "d0064f74602546d7eb8e125a21ab0e65a367ffbd4d9815aaaf32e830914d6df2",
+   "data/iridia_af/records/record_116_ecg_00.h5": "fa022a2289d0a668806c4301096069c24d8685c2791f23770706e4e922e83171",
+   "data/iridia_af/records/record_116_ecg_labels.csv": "50dcfd712efa0208133a2e8404705ff22fdcacebacbd3fc3cf029cc42333a353",
+   "data/iridia_af/records/record_127_ecg_00.h5": "b72118e2025c1a86c4b6f91ea7f16af614b84dfde843daeee19531ba11f62dac",
+   "data/iridia_af/records/record_127_ecg_labels.csv": "5b402471114e0b96e17ebec3ab28d3379fe5599b777e4beb92a1c876950184b2",
+   "data/iridia_af/records/record_131_ecg_00.h5": "a8f295388958c218d23bf3b463b706842dbd8bedf6097bd82a204fac5aa5d249",
+   "data/iridia_af/records/record_131_ecg_labels.csv": "9ab4e5f211e95a50458604ecf94f88daacfd33a573c81e1c4dc50d0f40e5b4e4",
+   "data/iridia_af/records/record_132_ecg_00.h5": "8f98950ec9a7f20651a2278b9561b2034f2e9c57469d67dc88dfd9d9e5a7923c",
+   "data/iridia_af/records/record_132_ecg_labels.csv": "41903961e896909e5163d5feb4d4be42cbb7b2fe49c254347b1b6bf6901d5df1",
+   "data/iridia_af/records/record_134_ecg_00.h5": "8dce5708f8cab07a87a67c5dbdbfa54e3b64fd61e42ab71846507733be159c03",
+   "data/iridia_af/records/record_134_ecg_labels.csv": "ae2162eca045d262227c734f0a70ab60b04ce4f918df13d088be8d86f18a119d",
+   "data/iridia_af/records/record_138_ecg_00.h5": "ab14f82a3038ee9a8211619256b4cc4c08c2706c3cb950e24e6739c44e10e8a6",
+   "data/iridia_af/records/record_138_ecg_labels.csv": "907e6764a8b15be08514cb823c1f93e4bd76ba60469e3cfcad50ad5f58bfbe3f",
+   "data/iridia_af/records/record_142_ecg_00.h5": "cef359a0c5d607055ea687bcf3abdf9f75c02eb02ffd772c0af72d70563754c0",
+   "data/iridia_af/records/record_142_ecg_labels.csv": "e6420631cbdbd0a62f803f24f038bafd60cbba5b8e8b233e15eda8dc4ff99f5a",
+   "data/iridia_af/records/record_143_ecg_00.h5": "145fd36151d6615ecd477197cf7b585043ed3582d21d8c655dc91321380df763",
+   "data/iridia_af/records/record_143_ecg_labels.csv": "f8d7a8dc09d51cfc4d4452c36d3f5f12bde3e78177a305674fef4c6b3514c58d",
+   "data/iridia_af/records/record_144_ecg_00.h5": "4274c8a9e7affe12fd354c7d9cd3205d7c6311381692a93acd3e4384d1a4bcb4",
+   "data/iridia_af/records/record_144_ecg_labels.csv": "0663eae86c75a45755942a4809862a682c6b31d19f2dee7cf601e2121f1747b4",
+   "data/iridia_af/records/record_145_ecg_00.h5": "541e91826d809d7e8e1961d98d788e2bb2271843364d5f462d9c43599c83fbea",
+   "data/iridia_af/records/record_145_ecg_labels.csv": "44304560ee03ee19966cf12cd2f6ff8a5361a23d94068defd94fed8382663b84",
+   "data/iridia_af/records/record_152_ecg_00.h5": "24fd0b9f9ba2a78f63e8dd1dd58c1432e2d60c0fb896b0e67efab8034961375d",
+   "data/iridia_af/records/record_152_ecg_labels.csv": "ab572e6b5c62d732cd857b007c9dc349c0c0530dfba0389147a3711e9562ef8c",
+   "data/iridia_af/records/record_158_ecg_00.h5": "4e5138bd13e8925425a4fe1c6d6ad8d2e69bcde099eaa11b759922224b7856df",
+   "data/iridia_af/records/record_158_ecg_labels.csv": "e5340fbdf240e1e34077e49d77ac32e0968d2ad10c47fc4151945778ae6ac493",
+   "data/iridia_af/records/record_162_ecg_00.h5": "801399ed507b0dd71c41b02661256ac04196565a524daa3933f77063b5f02827",
+   "data/iridia_af/records/record_162_ecg_labels.csv": "29ebee5542d0f8208c736f6fa3d62e25d9f8a722c2e10e0d930a95a288c12100",
+   "data/iridia_af/records/record_163_ecg_00.h5": "45e87222466950191a59ca1103bc5d6cddc0c8fb5d5d9d5b0dd61cd04362e3a2",
+   "data/iridia_af/records/record_163_ecg_labels.csv": "ba7ff47c4b0e776ed29a92fa4fd8e4d1b3979f5aa2edfc9dc43dbb4a76042aa2",
+   "data/iridia_af/records/record_165_ecg_00.h5": "40d786175b7af26a64689d1cd00f5908776db94e5279508797123adb9e08b54d",
+   "data/iridia_af/records/record_165_ecg_labels.csv": "5994da3d5f92ca71f018b8cfb8575af7bf3d7d3b88317f5637dcb5ed90defe60",
+   "data/iridia_af/records/record_166_ecg_00.h5": "3ebdc6b9c19b2d85848a0298eac7ad2fe2a863a143dde86b15c332918318147a",
+   "data/iridia_af/records/record_166_ecg_labels.csv": "a8775721837b064f9d2cd8202fa85475014b826c5d834908f14d04223747c3da"
+  }
+ }
+}
