@@ -163,3 +163,39 @@ def decide(G, has_ref, cfg, model=None):
         out[~dead & (p >= cfg["theta"])] = UNREADABLE
         out[~dead & (p >= cfg["theta"]) & has_ref & (amp < cfg["amp"])] = NO_SIGNAL
     return out
+
+
+class Gate:
+    """Fitted gate: limits plus, for G3, a LightGBM text model. states() -> one state per 2-s cell."""
+
+    def __init__(self, cfg, model=None):
+        self.cfg, self.model = dict(cfg), model
+
+    @classmethod
+    def load(cls, d):
+        import json
+        from pathlib import Path
+        d = Path(d)
+        if not (d / "validity.json").exists():
+            return None
+        cfg, model = json.loads((d / "validity.json").read_text())["limits"], None
+        if "theta" in cfg:
+            import lightgbm as lgb
+            model = lgb.Booster(model_str=(d / "validity_lgbm.txt").read_text(encoding="utf-8"))
+        return cls(cfg, model)
+
+    def states(self, sig, r):
+        G, ref = relative(cell_features(sig, r)[1])
+        return decide(G, ref is not None, self.cfg, self.model)
+
+
+def at(states, samples):
+    """State of the cell holding each sample."""
+    return states[np.minimum(np.asarray(samples, np.int64) // (HOP_S * FS), len(states) - 1)]
+
+
+def segments(states, n):
+    """Contiguous invalid stretches of a signal of n samples -> [(start_s, end_s, state)]."""
+    e = np.flatnonzero(np.diff(states)) + 1
+    a, b = np.concatenate([[0], e]), np.concatenate([e, [len(states)]])
+    return [(float(i * HOP_S), float(n / FS if j == len(states) else j * HOP_S), int(states[i])) for i, j in zip(a, b) if states[i] != VALID]

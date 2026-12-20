@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import dsp, features, model as M
+from . import dsp, features, model as M, validity
 from .data import CLASSES, FS
 
 
@@ -131,6 +131,10 @@ class Analysis:
     signal: np.ndarray               # preprocessed 360 Hz signal
     beats: pd.DataFrame              # one row per detected beat
     warnings: list
+    invalid: list = field(default_factory=list)  # round 8: [(start_s, end_s, validity state)] without a readable ECG
+
+
+UNAVAILABLE = "U"  # shown instead of a class where the signal is not readable; never counted as N, S, V, F or Q
 
 
 # Irregular-rhythm note: > 50 % of beats with p_af > 0.7. Chosen on 60-s windows of DS1 (rhythm
@@ -140,11 +144,14 @@ class Analysis:
 AF_WARN, AF_WARN_FRAC = 0.7, 0.5
 
 
-def analyze(sig, fs, predictor: Predictor, af_gate=None) -> Analysis:
+def analyze(sig, fs, predictor: Predictor, af_gate=None, gate=None, remove=True) -> Analysis:
     """af_gate: optional p_af threshold above which S calls are withheld (moved to N) but the beat
     stays flagged for review. Off by default: on the development patients it cut false S alarms in
     AF from 19 % to 6 % of beats but also lost ~11 % of real S beats (frequent ectopy looks
-    irregular)."""
+    irregular).
+    gate: optional validity.Gate (round 8). Beats in stretches without a readable ECG get class "U" and a reason instead
+    of a heartbeat class. remove: classify the readable beats as if the others had not been detected; otherwise only
+    hide the classes. Without a gate the result is exactly that of rounds 5 to 7."""
     sig = np.asarray(sig, np.float64).ravel()
     warnings = []
     # Missing-data policy (round 6, defect D1): non-finite samples are linearly interpolated so the
@@ -168,6 +175,62 @@ def analyze(sig, fs, predictor: Predictor, af_gate=None) -> Analysis:
     if spikes >= 3:
         warnings.append(f"{spikes:.0f} impulse spikes per minute (electrode pops or digital glitches); "
                         "some detected beats may be artefacts.")
+    if gate is not None:
+        return _gated(s, fs, r, predictor, af_gate, gate, remove, warnings, gap)
+    return _classify(s, fs, r, predictor, af_gate, warnings, gap)
+
+
+def _gated(s, fs, r, predictor, af_gate, gate, remove, warnings, gap):
+    """Classify around the stretches that have no readable ECG."""
+    st = gate.states(s, r)
+    inv = validity.segments(st, len(s))
+    if not inv:
+        return _classify(s, fs, r, predictor, af_gate, warnings, gap)
+    ev = validity.at(st, r)
+    bad = ev != validity.VALID
+    dead_s = [sum(b - a for a, b, k in inv if k == q) for q in (validity.NO_SIGNAL, validity.UNREADABLE)]
+    dur, notes = len(s) / FS, []
+    if dead_s[0]:
+        notes.append(f"No readable ECG in {dead_s[0] / dur:.0%} of the recording ({dead_s[0]:.0f} s): electrode off, signal "
+                     "dropout or, if the electrodes were on, a long pause. No heartbeat classes are given there.")
+    if dead_s[1]:
+        notes.append(f"{dead_s[1] / dur:.0%} of the recording ({dead_s[1]:.0f} s) is too disturbed to read. No heartbeat classes "
+                     "are given there; abnormal beats in it would be missed.")
+    full = _classify(s, fs, r, predictor, af_gate, [], gap).beats if len(r) >= 5 else pd.DataFrame()
+    good = r[~bad]
+    if len(good) < 5:
+        base, w = None, warnings + notes + ["Fewer than 5 readable heartbeats: nothing was classified."]
+    else:
+        a = _classify(s, fs, good, predictor, af_gate, warnings + notes, gap)
+        base, w = (a.beats if remove or not bad.any() else full[~bad]), a.warnings
+    if len(r) == 0:
+        return Analysis(s, pd.DataFrame(), w, inv)
+    df = pd.DataFrame({"beat": np.arange(1, len(r) + 1), "sample": r, "time_s": r / FS, "rr_s": np.diff(r, prepend=r[0]) / FS,
+                       "class": UNAVAILABLE, "confidence": np.nan, "needs_review": True,
+                       "reason": [validity.REASONS.get(int(k), "fewer than 5 readable heartbeats") for k in ev]})
+    for c in (*(f"p_{c}" for c in CLASSES), "p_af"):
+        df[c] = np.nan
+    if base is not None:
+        i = np.flatnonzero(~bad)
+        for c in [c for c in base.columns if c != "beat"]:
+            v = df[c].to_numpy(copy=True)
+            v[i] = base[c].to_numpy()
+            df[c] = v
+        # an RR interval or window that crosses an unreadable stretch cannot be trusted: flag, as for missing samples
+        edge = np.concatenate([[0], np.cumsum(st != validity.VALID)])
+        cell = lambda t: np.clip((t // validity.HOP_S).astype(int), 0, len(st) - 1)
+        t = good / FS
+        lo, hi = cell(np.maximum(np.minimum(np.concatenate([[t[0]], t[:-1]]), t - 0.25), 0)), cell(t + 0.45)
+        touch = i[edge[hi + 1] > edge[lo]]
+        why = df["reason"].to_numpy(copy=True)
+        why[touch] = [x or "next to a stretch without readable ECG" for x in why[touch]]
+        df["reason"] = why
+        df.loc[touch, "needs_review"] = True
+    df["model_class"] = full["class"].to_numpy() if len(full) else UNAVAILABLE  # audit trail: what S2 alone would have said
+    return Analysis(s, df, w, inv)
+
+
+def _classify(s, fs, r, predictor, af_gate, warnings, gap) -> Analysis:
     if len(r) < 5:
         return Analysis(s, pd.DataFrame(), warnings + [
             "Fewer than 5 heartbeats detected. The signal may be too noisy, too short, or not an ECG."])
