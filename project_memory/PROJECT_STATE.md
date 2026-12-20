@@ -77,7 +77,7 @@
 - Reports: `experiments/INDEPENDENT_TEST_REPORT_R7.md`, `research/ROUND7_CRITICAL_REVIEW.md`,
   `research/{NOISE_AWARE_DETECTION,AF_TRANSITION_RESEARCH}_R7.md`, `verification/VERIFICATION_REPORT_R7.md`; ledger
   `project_memory/EXPERIMENT_LEDGER_R7.md`.
-- Branch `round7`, not merged into `main`. Push status in `project_memory/RELEASE_STATUS.md`.
+- Branch `round7`, fast-forwarded into `main` on 2026-12-20 with the owner's approval. Push status in `project_memory/RELEASE_STATUS.md`.
 
 ## Round 6 status (complete)
 - Reports: `experiments/INDEPENDENT_TEST_REPORT_R6.md`, `research/ROUND6_CRITICAL_REVIEW.md`; ledger
