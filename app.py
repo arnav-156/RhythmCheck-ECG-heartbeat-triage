@@ -156,6 +156,8 @@ def page_analyze():
     st.plotly_chart(plot(signal, beats, t0, span), width="stretch",
                     config={"displayModeBar": False, "scrollZoom": False})
     st.caption("Markers: class of each beat; ✕ and shaded band = needs review. Hover for confidence.")
+    st.caption("Known limitation: RhythmCheck cannot tell when an electrode has come off. It may name \"beats\" in "
+               "what is left of the signal. Where you see no heartbeats in the trace, ignore the classes.")
 
     show = beats[["beat", "time_s", "rr_s", "class", "confidence", "needs_review", "reason"]].copy()
     show["confidence"] = (show.confidence * 100).round(0).astype(int).astype(str) + "%"

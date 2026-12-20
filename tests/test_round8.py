@@ -1,4 +1,5 @@
-"""Round 8: validity gate. Limits here are the G1 development limits, so the tests do not depend on what is deployed."""
+"""Round 8. The app deploys no validity gate (all were rejected): the first tests fix what it does today, including its known
+failure. The others cover the research code path with the rejected gate G3, so a later round starts from working code."""
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +11,8 @@ from rhythmcheck.io import load_csv
 from rhythmcheck.pipeline import UNAVAILABLE, Predictor, analyze
 from scripts.corrupt_r8 import corrupt
 
-GATE = Q.Gate({"amp": 0.461, "recur": 0.246, "contrast": 3.58})
+NSTDB = pytest.mark.skipif(not Path("data/nstdb/em.dat").exists(), reason="needs the MIT-BIH noise stress data")
+GATE = Q.Gate.load("results/r8/gate_g3_rejected")
 
 
 @pytest.fixture(scope="module")
@@ -26,6 +28,34 @@ def ecg():
     return np.tile(x, 3), fs
 
 
+def test_deployed_flatline_gives_no_beats_and_an_honest_warning(pred, ecg):
+    assert analyze(np.zeros(60 * FS), FS, pred).beats.empty
+    x, fs = ecg
+    a = analyze(corrupt(x, fs, "off_flat", int(60 * fs), int(120 * fs), np.random.default_rng(0)), fs, pred)
+    assert not ((a.beats.time_s > 62) & (a.beats.time_s < 118)).any()
+    w = [w for w in a.warnings if "flat" in w]
+    assert w and "artefact" in w[0] and "are missing" not in w[0]
+
+
+@pytest.mark.xfail(strict=True, reason="known failure of the deployed S2: noise of a removed electrode is named N or V (round 8, no gate passed)")
+@pytest.mark.parametrize("kind", ["off_white20", pytest.param("off_residue", marks=NSTDB)])
+def test_deployed_known_failure_removed_electrode(pred, ecg, kind):
+    x, fs = ecg
+    B = analyze(corrupt(x, fs, kind, int(60 * fs), int(120 * fs), np.random.default_rng(0)), fs, pred).beats
+    assert not B[(B.time_s > 66) & (B.time_s < 114)]["class"].isin(["N", "V"]).any()
+
+
+@NSTDB
+def test_severe_artefact_keeps_real_ventricular_beats_in_review(pred, ecg):
+    """Beats in heavy electrode-motion noise stay listed and reviewable, with and without the gate."""
+    x, fs = ecg
+    y = corrupt(x, fs, "em_0dB", int(60 * fs), int(120 * fs), np.random.default_rng(0))
+    a, b = analyze(y, fs, pred).beats, analyze(y, fs, pred, gate=GATE).beats
+    assert len(a) == len(b)
+    inside = (a.time_s > 62) & (a.time_s < 118)
+    assert inside.sum() > 30 and (b[inside.to_numpy()].needs_review.mean() >= a[inside].needs_review.mean() - 1e-9)
+
+
 def test_without_a_gate_nothing_changes(pred, ecg):
     a = analyze(*ecg, pred)
     assert a.invalid == [] and "model_class" not in a.beats and set(a.beats["class"]) <= set("NSVFQ")
@@ -33,7 +63,8 @@ def test_without_a_gate_nothing_changes(pred, ecg):
     assert b.invalid == [] and a.beats.equals(b.beats)
 
 
-@pytest.mark.parametrize("kind", ["off_flat", "off_lsb", "off_white20", "off_white50", "off_drift", "rail"])
+@pytest.mark.parametrize("kind", ["off_flat", "off_lsb", "off_white20", "off_drift", "rail", pytest.param(
+    "off_white50", marks=pytest.mark.xfail(strict=True, reason="G3 finds 92 % of this kind, one of the reasons it was rejected"))])
 def test_electrode_off_in_the_middle(pred, ecg, kind):
     x, fs = ecg
     y = corrupt(x, fs, kind, int(60 * fs), int(120 * fs), np.random.default_rng(0))

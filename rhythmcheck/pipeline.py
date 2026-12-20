@@ -149,7 +149,7 @@ def analyze(sig, fs, predictor: Predictor, af_gate=None, gate=None, remove=True)
     stays flagged for review. Off by default: on the development patients it cut false S alarms in
     AF from 19 % to 6 % of beats but also lost ~11 % of real S beats (frequent ectopy looks
     irregular).
-    gate: optional validity.Gate (round 8). Beats in stretches without a readable ECG get class "U" and a reason instead
+    gate: optional validity.Gate. Research only: every round-8 gate was rejected, so the app passes none. Beats in stretches without a readable ECG get class "U" and a reason instead
     of a heartbeat class. remove: classify the readable beats as if the others had not been detected; otherwise only
     hide the classes. Without a gate the result is exactly that of rounds 5 to 7."""
     sig = np.asarray(sig, np.float64).ravel()
@@ -169,8 +169,9 @@ def analyze(sig, fs, predictor: Predictor, af_gate=None, gate=None, remove=True)
     r = dsp.detect_beats(s)
     flat = dsp.flat_fraction(sig, fs)
     if flat > 0:
-        warnings.append(f"{flat:.0%} of the recording is flat (lead-off or signal dropout); beats "
-                        "there are missing.")
+        warnings.append(f"{flat:.0%} of the recording is flat (lead-off or signal dropout). Real beats "
+                        "there cannot be seen, and any beat shown in or next to it may be an artefact: do not rely on "
+                        "its class.")
     spikes = dsp.impulse_rate(sig, fs)
     if spikes >= 3:
         warnings.append(f"{spikes:.0f} impulse spikes per minute (electrode pops or digital glitches); "

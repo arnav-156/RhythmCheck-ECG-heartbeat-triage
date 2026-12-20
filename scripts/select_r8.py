@@ -36,7 +36,8 @@ def natural(cfg, model=None):
 
 def main():
     R = {}
-    for p in ("core", "injected", "nh", "long"):
+    has_long = (RES / "dev_long.json").exists()  # may be absent (protocol section 10): LONG criteria are then "not run" and cannot pass
+    for p in ("core", "injected", "nh", *(("long",) if has_long else ())):
         R.update(json.loads((RES / f"dev_{p}.json").read_text()))
     def col(st, n, *keys):
         st = (st,) if isinstance(st, str) else st
@@ -48,7 +49,9 @@ def main():
     kinds = [k for k in dict.fromkeys(k.split("|")[0] for k in R) if k.startswith(("off_", "rail", "whole"))]
     out = {"injected": {k: {n: {"V_h": rate(k, n, "V_shown"), "confN_h": rate(k, n, "conf_N"), "invalid": float(np.divide(*[v.sum() for v in col(k, n, "invalid_s", "hours")]) / 3600)} for n in ("S2", *NAMES)} for k in kinds}}
     strata = {"CORE": "CORE", "LONG": "LONG", "NH_clean": "NH_clean", "NH_N1": "NH_N1", "NH_N2": "NH_N2", "NH_clean+N1": ("NH_clean", "NH_N1"), "NH": ("NH_clean", "NH_N1", "NH_N2")}
-    out["strata"] = {}
+    if not has_long:
+        del strata["LONG"]
+    out["strata"], LG = {}, ("LONG",) if has_long else ()
     for s, st in strata.items():
         out["strata"][s] = {}
         for n in ("S2", *NAMES):
@@ -80,20 +83,22 @@ def main():
         D["D1"] = {"value": {"pooled": pooled, "worst_kind": max(per.items(), key=lambda x: x[1])}, "pass": max(pooled.values()) <= 0.10 and max(per.values()) <= 0.20}
         D["D2"] = {"value": out["natural"][cand]["dead"], "pass": out["natural"][cand]["dead"] >= 0.95}
         D["D3"] = {"value": out["natural"][cand]["low"], "pass": out["natural"][cand]["low"] <= 0.05}
-        lost = {s: max(m(lambda n: S[s][n]["N_lost"]), m(lambda n: S[s][n]["V_lost"])) for s in ("CORE", "LONG", "NH_clean", "NH_N1")}
-        D["D4"] = {"value": lost, "pass": lost["CORE"] <= 0.005 and lost["LONG"] <= 0.005 and lost["NH_clean"] <= 0.01 and lost["NH_N1"] <= 0.03}
-        q = {"NH_clean+N1_lo": m(lambda n: S["NH_clean+N1"][n]["V_recall_diff"]["lo"]), "CORE_lo": m(lambda n: S["CORE"][n]["V_recall_diff"]["lo"]), "LONG_est": m(lambda n: S["LONG"][n]["V_recall_diff"]["est"])}
+        lost = {s: max(m(lambda n: S[s][n]["N_lost"]), m(lambda n: S[s][n]["V_lost"])) for s in ("CORE", *LG, "NH_clean", "NH_N1")}
+        D["D4"] = {"value": lost, "pass": lost["CORE"] <= 0.005 and lost.get("LONG", 1) <= 0.005 and lost["NH_clean"] <= 0.01 and lost["NH_N1"] <= 0.03}
+        q = {"NH_clean+N1_lo": m(lambda n: S["NH_clean+N1"][n]["V_recall_diff"]["lo"]), "CORE_lo": m(lambda n: S["CORE"][n]["V_recall_diff"]["lo"]), "LONG_est": m(lambda n: S["LONG"][n]["V_recall_diff"]["est"]) if has_long else float("nan")}
         D["D5"] = {"value": q, "pass": q["NH_clean+N1_lo"] >= -0.02 and q["CORE_lo"] >= -0.01 and q["LONG_est"] >= -0.005}
-        c = {s: m(lambda n: S[s][n]["V_captured"]) - S[s]["S2"]["V_captured"] for s in ("CORE", "LONG", "NH_clean", "NH_N1", "NH_N2")}
-        D["D6"] = {"value": c, "pass": min(c.values()) >= -0.005}
-        dead_h = sum(R["LONGDEAD|14149"]["S2"]["hours"] for _ in (0,)); H = sum(v["S2"]["hours"] for k, v in R.items() if k.startswith("LONG|"))
-        lv = m(lambda n: 1 - (sum(v[n]["invalid_s"] for k, v in R.items() if k.startswith("LONG|")) - R["LONGDEAD|14149"][n]["invalid_s"]) / 3600 / (H - dead_h))
+        c = {s: m(lambda n: S[s][n]["V_captured"]) - S[s]["S2"]["V_captured"] for s in ("CORE", *LG, "NH_clean", "NH_N1", "NH_N2")}
+        D["D6"] = {"value": c, "pass": has_long and min(c.values()) >= -0.005}
+        lv = float("nan")
+        if has_long:
+            dead_h = sum(R["LONGDEAD|14149"]["S2"]["hours"] for _ in (0,)); H = sum(v["S2"]["hours"] for k, v in R.items() if k.startswith("LONG|"))
+            lv = m(lambda n: 1 - (sum(v[n]["invalid_s"] for k, v in R.items() if k.startswith("LONG|")) - R["LONGDEAD|14149"][n]["invalid_s"]) / 3600 / (H - dead_h))
         v = {"CORE": m(lambda n: S["CORE"][n]["valid_time"]), "LONG_outside_dead": lv, "NH_clean": m(lambda n: S["NH_clean"][n]["valid_time"])}
         D["D7"] = {"value": v, "pass": v["CORE"] >= 0.99 and lv >= 0.99 and v["NH_clean"] >= 0.98}
-        d8 = m(lambda n: S["CORE"][n]["patients_drop_gt_0.10"] + S["LONG"][n]["patients_drop_gt_0.10"] + S["NH_clean+N1"][n]["patients_drop_gt_0.10"])
-        D["D8"] = {"value": d8, "pass": d8 <= 2}
-        f = {s: m(lambda n: S[s][n]["flagged"]) - S[s]["S2"]["flagged"] for s in ("CORE", "LONG", "NH")}
-        D["D9"] = {"value": f, "pass": max(f.values()) <= 0.01}
+        d8 = m(lambda n: S["CORE"][n]["patients_drop_gt_0.10"] + (S["LONG"][n]["patients_drop_gt_0.10"] if has_long else 0) + S["NH_clean+N1"][n]["patients_drop_gt_0.10"])
+        D["D8"] = {"value": d8, "pass": has_long and d8 <= 2}
+        f = {s: m(lambda n: S[s][n]["flagged"]) - S[s]["S2"]["flagged"] for s in ("CORE", *LG, "NH")}
+        D["D9"] = {"value": f, "pass": has_long and max(f.values()) <= 0.01}
         b = S["NH_N2"]["S2"]["nonV_label_V_h"]
         D["N2_gain"] = {"value": {"reduction": 1 - m(lambda n: S["NH_N2"][n]["nonV_label_V_h"]) / b, "hi": m(lambda n: S["NH_N2"][n]["nonV_diff"]["hi"])}}
         D["N2_gain"]["pass"] = D["N2_gain"]["value"]["reduction"] >= 0.30 and D["N2_gain"]["value"]["hi"] < 0
