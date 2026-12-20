@@ -122,8 +122,10 @@ def test_states_do_not_depend_on_piece_length(ecg):
 
 def test_edge_inputs(pred, ecg):
     x, fs = ecg
-    for y in (np.full(20 * FS, np.nan), np.zeros(20 * FS)):
-        assert analyze(y, FS, pred, gate=GATE).beats.empty
+    for y in (np.full(20 * FS, np.nan), np.zeros(20 * FS), np.zeros(0), np.ones(1), np.ones(FS - 1)):
+        for g in (None, GATE):
+            a = analyze(y, FS, pred, gate=g)
+            assert a.beats.empty and a.warnings
     z = x.copy(); z[int(70 * fs):int(100 * fs)] = np.nan  # missing samples
     B = analyze(z, fs, pred, gate=GATE).beats
     assert not B[(B.time_s > 76) & (B.time_s < 94)]["class"].isin(list("SV")).any()

@@ -153,6 +153,8 @@ def analyze(sig, fs, predictor: Predictor, af_gate=None, gate=None, remove=True)
     of a heartbeat class. remove: classify the readable beats as if the others had not been detected; otherwise only
     hide the classes. Without a gate the result is exactly that of rounds 5 to 7."""
     sig = np.asarray(sig, np.float64).ravel()
+    if len(sig) < fs:
+        return Analysis(np.zeros(0), pd.DataFrame(), ["Empty recording, or shorter than one second."])
     warnings = []
     # Missing-data policy (round 6, defect D1): non-finite samples are linearly interpolated so the
     # filters can run, but every beat whose RR interval or analysis window touches a gap is flagged for
