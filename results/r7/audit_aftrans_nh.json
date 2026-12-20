@@ -1,0 +1,24 @@
+{
+ "mixed_strips": 22,
+ "strips": 6118,
+ "stable AF": {
+  "n_beats_N": 15990,
+  "false_S": 0.2610381488430269,
+  "p_af_mean": 0.7827538847923279
+ },
+ "AF <=10 beats of boundary": {
+  "n_beats_N": 164,
+  "false_S": 0.32926829268292684,
+  "p_af_mean": 0.2526691257953644
+ },
+ "non-AF <=10 beats of boundary": {
+  "n_beats_N": 78,
+  "false_S": 0.32051282051282054,
+  "p_af_mean": 0.1643086075782776
+ },
+ "stable non-AF": {
+  "n_beats_N": 99268,
+  "false_S": 0.07790022968126688,
+  "p_af_mean": 0.18891824781894684
+ }
+}

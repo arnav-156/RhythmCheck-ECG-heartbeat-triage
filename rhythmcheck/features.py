@@ -98,6 +98,19 @@ def af_inputs(pre):
     return rr_only_features(pre)[:, AF_COLS]
 
 
+def side_features(p_af, n=20):
+    """Round 7: mean p_af of the next n and of the previous n beats (self excluded) -> [len, 2]. Next to an AF
+    boundary the centred p_af mixes both rhythms; one side does not. An empty side takes the beat's own value.
+    The first column needs future beats (non-causal), like the centred windows already in use."""
+    p = np.asarray(p_af, np.float64)
+    i, c = np.arange(len(p)), np.concatenate([[0.0], np.cumsum(p)])
+    lo, hi = np.maximum(i - n, 0), np.minimum(i + 1 + n, len(p))
+    nx, pv = hi - i - 1, i - lo
+    fwd = np.where(nx > 0, (c[hi] - c[i + 1]) / np.maximum(nx, 1), p)
+    bwd = np.where(pv > 0, (c[i] - c[lo]) / np.maximum(pv, 1), p)
+    return np.stack([fwd, bwd], 1).astype(np.float32)
+
+
 def _qrs_width(qrs):
     """Samples where |slope| exceeds 30 % of its max (crude QRS duration, seconds)."""
     s = np.abs(np.diff(qrs, axis=1))

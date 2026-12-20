@@ -1,0 +1,213 @@
+{
+ "records": 23,
+ "beats": 1194502,
+ "episodes": 281,
+ "AF 0-5 beats after boundary": {
+  "n": 1399,
+  "records": 21,
+  "S_call_rate": 0.3817012151536812,
+  "median_record_rate": 0.5333333333333333,
+  "p_af_mean": 0.607185959815979,
+  "p_af<0.5": 0.3895639742673338
+ },
+ "AF 0-5 beats before boundary": {
+  "n": 1374,
+  "records": 20,
+  "S_call_rate": 0.36899563318777295,
+  "median_record_rate": 0.5545454545454546,
+  "p_af_mean": 0.61813884973526,
+  "p_af<0.5": 0.3726346433770015
+ },
+ "AF 5-10 beats after boundary": {
+  "n": 1358,
+  "records": 21,
+  "S_call_rate": 0.31001472754050075,
+  "median_record_rate": 0.441025641025641,
+  "p_af_mean": 0.7135091423988342,
+  "p_af<0.5": 0.2503681885125184
+ },
+ "AF 5-10 beats before boundary": {
+  "n": 1333,
+  "records": 20,
+  "S_call_rate": 0.32033008252063017,
+  "median_record_rate": 0.41602564102564105,
+  "p_af_mean": 0.7139075994491577,
+  "p_af<0.5": 0.2355588897224306
+ },
+ "AF 10-20 beats after boundary": {
+  "n": 2560,
+  "records": 21,
+  "S_call_rate": 0.290234375,
+  "median_record_rate": 0.4375,
+  "p_af_mean": 0.8143459558486938,
+  "p_af<0.5": 0.129296875
+ },
+ "AF 10-20 beats before boundary": {
+  "n": 2510,
+  "records": 20,
+  "S_call_rate": 0.27171314741035857,
+  "median_record_rate": 0.4425213675213675,
+  "p_af_mean": 0.8101773262023926,
+  "p_af<0.5": 0.13745019920318724
+ },
+ "AF 20-40 beats after boundary": {
+  "n": 4824,
+  "records": 21,
+  "S_call_rate": 0.23217247097844113,
+  "median_record_rate": 0.3470790378006873,
+  "p_af_mean": 0.8716332316398621,
+  "p_af<0.5": 0.08913764510779436
+ },
+ "AF 20-40 beats before boundary": {
+  "n": 4724,
+  "records": 20,
+  "S_call_rate": 0.23856900931414055,
+  "median_record_rate": 0.3782051282051282,
+  "p_af_mean": 0.8801673650741577,
+  "p_af<0.5": 0.084038950042337
+ },
+ "AF 40-80 beats after boundary": {
+  "n": 8495,
+  "records": 21,
+  "S_call_rate": 0.2116539140670983,
+  "median_record_rate": 0.3,
+  "p_af_mean": 0.8688868284225464,
+  "p_af<0.5": 0.10041200706297822
+ },
+ "AF 40-80 beats before boundary": {
+  "n": 8295,
+  "records": 19,
+  "S_call_rate": 0.2110910186859554,
+  "median_record_rate": 0.3,
+  "p_af_mean": 0.8670525550842285,
+  "p_af<0.5": 0.10006027727546715
+ },
+ "AF stable (>=80)": {
+  "n": 516407,
+  "records": 22,
+  "S_call_rate": 0.2087965500080363,
+  "median_record_rate": 0.20008190505978118,
+  "p_af_mean": 0.874614417552948,
+  "p_af<0.5": 0.10005867465003379
+ },
+ "nonAF 0-5 beats after boundary": {
+  "n": 1380,
+  "records": 20,
+  "S_call_rate": 0.057971014492753624,
+  "median_record_rate": 0.05381488430268918,
+  "p_af_mean": 0.43902790546417236,
+  "p_af<0.5": 0.5739130434782609
+ },
+ "nonAF 0-5 beats before boundary": {
+  "n": 1405,
+  "records": 21,
+  "S_call_rate": 0.09181494661921709,
+  "median_record_rate": 0.1,
+  "p_af_mean": 0.4443783462047577,
+  "p_af<0.5": 0.5786476868327403
+ },
+ "nonAF 5-10 beats after boundary": {
+  "n": 1372,
+  "records": 20,
+  "S_call_rate": 0.06778425655976676,
+  "median_record_rate": 0.046753246753246755,
+  "p_af_mean": 0.318698525428772,
+  "p_af<0.5": 0.7113702623906706
+ },
+ "nonAF 5-10 beats before boundary": {
+  "n": 1397,
+  "records": 21,
+  "S_call_rate": 0.07802433786685756,
+  "median_record_rate": 0.075,
+  "p_af_mean": 0.361205130815506,
+  "p_af<0.5": 0.6743020758768791
+ },
+ "nonAF 10-20 beats after boundary": {
+  "n": 2702,
+  "records": 20,
+  "S_call_rate": 0.06513693560325684,
+  "median_record_rate": 0.06504065040650406,
+  "p_af_mean": 0.24862389266490936,
+  "p_af<0.5": 0.7816432272390822
+ },
+ "nonAF 10-20 beats before boundary": {
+  "n": 2752,
+  "records": 21,
+  "S_call_rate": 0.056322674418604654,
+  "median_record_rate": 0.0625,
+  "p_af_mean": 0.28967928886413574,
+  "p_af<0.5": 0.7609011627906976
+ },
+ "nonAF 20-40 beats after boundary": {
+  "n": 5129,
+  "records": 20,
+  "S_call_rate": 0.07428348605966076,
+  "median_record_rate": 0.05266745832783569,
+  "p_af_mean": 0.2006140947341919,
+  "p_af<0.5": 0.8295964125560538
+ },
+ "nonAF 20-40 beats before boundary": {
+  "n": 5229,
+  "records": 21,
+  "S_call_rate": 0.058902275769745646,
+  "median_record_rate": 0.06666666666666667,
+  "p_af_mean": 0.19652801752090454,
+  "p_af<0.5": 0.8699560145343278
+ },
+ "nonAF 40-80 beats after boundary": {
+  "n": 8327,
+  "records": 20,
+  "S_call_rate": 0.06328809895520596,
+  "median_record_rate": 0.047737034035656406,
+  "p_af_mean": 0.21004478633403778,
+  "p_af<0.5": 0.8491653656779152
+ },
+ "nonAF 40-80 beats before boundary": {
+  "n": 8513,
+  "records": 21,
+  "S_call_rate": 0.06307999530130388,
+  "median_record_rate": 0.07317073170731707,
+  "p_af_mean": 0.19022080302238464,
+  "p_af<0.5": 0.867966639257606
+ },
+ "nonAF stable (>=80)": {
+  "n": 615123,
+  "records": 21,
+  "S_call_rate": 0.049022715782046845,
+  "median_record_rate": 0.02890238416554206,
+  "p_af_mean": 0.1017550528049469,
+  "p_af<0.5": 0.9210011656205345
+ },
+ "AF episodes of 0-30 beats": {
+  "n": 484,
+  "records": 13,
+  "S_call_rate": 0.6115702479338843,
+  "median_record_rate": 0.75,
+  "p_af_mean": 0.4860058128833771,
+  "p_af<0.5": 0.5247933884297521
+ },
+ "AF episodes of 30-100 beats": {
+  "n": 3574,
+  "records": 16,
+  "S_call_rate": 0.3060996082820369,
+  "median_record_rate": 0.538251817580965,
+  "p_af_mean": 0.7944851517677307,
+  "p_af<0.5": 0.15221040850587578
+ },
+ "AF episodes of 100-1000 beats": {
+  "n": 40940,
+  "records": 14,
+  "S_call_rate": 0.20950170981924768,
+  "median_record_rate": 0.20829457364341086,
+  "p_af_mean": 0.8615015745162964,
+  "p_af<0.5": 0.10815828041035662
+ },
+ "AF episodes of 1000-1000000000 beats": {
+  "n": 502955,
+  "records": 17,
+  "S_call_rate": 0.20948792635524052,
+  "median_record_rate": 0.22025360056834084,
+  "p_af_mean": 0.8743308186531067,
+  "p_af<0.5": 0.1003887027666491
+ }
+}

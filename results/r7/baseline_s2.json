@@ -1,0 +1,124 @@
+{
+ "NH_clean": {
+  "true_V": 2729,
+  "false_on_N": 1399,
+  "false_on_S": 0,
+  "false_on_F": 0,
+  "false_on_Q": 0,
+  "false_on_extra": 918,
+  "excluded_label": 9,
+  "ref_V": 3926,
+  "hours": 20.186944444444443,
+  "V_recall": {
+   "est": 0.695109526235354,
+   "lo": 0.5506748516827769,
+   "hi": 0.8547484057526811,
+   "patients": 130
+  },
+  "V_precision": 0.5408244153785177,
+  "false_V_per_h": {
+   "est": 114.77715245001583,
+   "lo": 68.07728425986281,
+   "hi": 171.6361138852337,
+   "patients": 306
+  },
+  "false_on_N_per_h": 69.30221677927153,
+  "false_on_S_per_h": 0.0,
+  "false_on_F_per_h": 0.0,
+  "false_on_Q_per_h": 0.0,
+  "false_on_extra_per_h": 45.474935670744294
+ },
+ "NH_N1": {
+  "true_V": 323,
+  "false_on_N": 3788,
+  "false_on_S": 0,
+  "false_on_F": 0,
+  "false_on_Q": 0,
+  "false_on_extra": 4004,
+  "excluded_label": 4264,
+  "ref_V": 431,
+  "hours": 7.539722222222222,
+  "V_recall": {
+   "est": 0.7494199535962877,
+   "lo": 0.6654601828371726,
+   "hi": 0.8075290568688835,
+   "patients": 49
+  },
+  "V_precision": 0.03980283425754775,
+  "false_V_per_h": {
+   "est": 1033.4598238956635,
+   "lo": 866.8326920495366,
+   "hi": 1211.9840903495867,
+   "patients": 234
+  },
+  "false_on_N_per_h": 502.405776811701,
+  "false_on_S_per_h": 0.0,
+  "false_on_F_per_h": 0.0,
+  "false_on_Q_per_h": 0.0,
+  "false_on_extra_per_h": 531.0540470839627
+ },
+ "NH_N2": {
+  "true_V": 130,
+  "false_on_N": 4896,
+  "false_on_S": 0,
+  "false_on_F": 0,
+  "false_on_Q": 0,
+  "false_on_extra": 9400,
+  "excluded_label": 18413,
+  "ref_V": 161,
+  "hours": 7.170277777777778,
+  "V_recall": {
+   "est": 0.8074534161490683,
+   "lo": 0.7264957264957265,
+   "hi": 0.8729423217732809,
+   "patients": 27
+  },
+  "V_precision": 0.009011507001247747,
+  "false_V_per_h": {
+   "est": 1993.7860767830166,
+   "lo": 1739.4639450586844,
+   "hi": 2276.765557268812,
+   "patients": 183
+  },
+  "false_on_N_per_h": 682.8187347460582,
+  "false_on_S_per_h": 0.0,
+  "false_on_F_per_h": 0.0,
+  "false_on_Q_per_h": 0.0,
+  "false_on_extra_per_h": 1310.9673420369581
+ },
+ "LONG": {
+  "true_V": 53216,
+  "false_on_N": 5613,
+  "false_on_S": 89,
+  "false_on_F": 198,
+  "false_on_Q": 0,
+  "false_on_extra": 1737,
+  "excluded_label": 0,
+  "ref_V": 64095,
+  "hours": 146.77688425925925,
+  "V_recall": {
+   "est": 0.8302675715734457,
+   "lo": 0.6225685247403602,
+   "hi": 0.9522248468091151,
+   "patients": 7
+  },
+  "V_precision": 0.8745008463017435,
+  "false_V_per_h": {
+   "est": 52.03135383709596,
+   "lo": 8.517997916851215,
+   "hi": 102.10451603125104,
+   "patients": 7
+  },
+  "false_on_N_per_h": 38.24171652319231,
+  "false_on_S_per_h": 0.6063625103445779,
+  "false_on_F_per_h": 1.3489862589688362,
+  "false_on_Q_per_h": 0.0,
+  "false_on_extra_per_h": 11.834288544590246
+ },
+ "DS1_transition_label_counts": {
+  "S_in_AF": 16,
+  "S_nonAF_<=10_of_boundary": 10,
+  "N_in_AF_<=10": 391,
+  "V_in_AF": 363
+ }
+}
