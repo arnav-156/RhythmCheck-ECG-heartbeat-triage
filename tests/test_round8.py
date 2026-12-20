@@ -135,3 +135,14 @@ def test_edge_inputs(pred, ecg):
 
 def test_segments_cover_the_recording_end():
     assert Q.segments(np.array([0, 1, 1, 0, 2], np.int8), 9 * FS) == [(2.0, 6.0, 1), (8.0, 9.0, 2)]
+
+
+def test_upload_with_a_flat_middle_end_to_end(pred, ecg):
+    """CSV bytes as uploaded -> reader -> pipeline -> downloadable table."""
+    x, fs = ecg
+    y = corrupt(x, fs, "off_flat", int(60 * fs), int(120 * fs), np.random.default_rng(0))
+    sig, f, _ = load_csv(("time_s,ecg\n" + "\n".join(f"{i / fs:.6f},{v:.4f}" for i, v in enumerate(y))).encode())
+    a = analyze(sig, f, pred)
+    assert abs(f - fs) < 1 and any("flat" in w for w in a.warnings)
+    assert not ((a.beats.time_s > 62) & (a.beats.time_s < 118)).any() and len(a.beats) > 100
+    assert a.beats.to_csv(index=False).count("\n") == len(a.beats) + 1

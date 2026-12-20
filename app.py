@@ -272,7 +272,7 @@ def page_results():
             {"Long-Term ST DB, 69 people, 138 h": "false V calls per hour", "value": cell(v["V_not_on_V_label_per_recorded_h"], 1, "")},
             {"Long-Term ST DB, 69 people, 138 h": "beats sent to review", "value": cell(v["flagged"])}]).set_index("Long-Term ST DB, 69 people, 138 h"))
         st.warning(f"Short hand-held recordings (CinC 2017): **{c['N']['V_shown']['S2']['est']:.0f} V calls per hour** in {c['N']['recordings']:,} "
-                   f"recordings labelled normal, {c['noisy']['V_shown']['S2']['est']:,.0f} in noisy ones. Most are touch or motion artefact.")
+                   f"recordings labelled normal, {c['noisy']['V_shown']['S2']['est']:,.0f} in noisy ones. Their timing and size fit touch and motion artefact.")
         st.caption("Full report: experiments/INDEPENDENT_TEST_REPORT_R8.md.")
     if (res / "r6" / "final_l6.json").exists():
         r6 = json.loads((res / "r6" / "final_l6.json").read_text())
