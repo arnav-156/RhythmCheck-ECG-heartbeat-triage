@@ -152,6 +152,11 @@ def shown(pred, P):
     return pr, z[np.arange(len(pr)), pr]
 
 
+def raw_proba(pred, w, f):
+    """Ensemble mean before temperature: what shown() and the s2 cache expect. predict_proba alone applies T."""
+    return M.apply_temperature(pred.predict_proba(w, f), 1.0 / pred.T)
+
+
 def s2_events(db, d, pred):
     P = np.load(C7 / f"s2_{db}.npz")["p_det"]
     pr, conf = shown(pred, P)
@@ -223,7 +228,7 @@ def _regate(job):
                 s2.append((s, k, np.zeros((0, M.K), np.float32), np.zeros(0, int), j))
                 continue
             w, f = F.extract(sig, c["det_s"][k])
-            P = pred.predict_proba(w, f).astype(np.float32)
+            P = raw_proba(pred, w, f).astype(np.float32)
             ri, di = metrics.match_peaks(c["ref_s"][j], c["det_s"][k], int(0.15 * data.FS))
             ref = np.full(len(k), -1); ref[di] = j[ri]
             s2.append((s, k, P, ref, j))
@@ -232,7 +237,6 @@ def _regate(job):
 
 def d7():
     pred, th = Predictor.load("models"), json.loads((RES / "validator.json").read_text())["theta_D"]
-    assert pred.T == 1.0 or pred.meta.get("vector"), "raw probabilities expected"
     out = {"theta_D": th}
     for db in ("nh", "long"):
         d, t0 = load_ext(db), time.time()
@@ -273,7 +277,16 @@ def side(p, groups, which, n=20):
     return out[:, [0, 1] if which == "side" else [1]]
 
 
+def _core_seed(job):
+    y, p, f, rec, st = job
+    row = R4.core_eval(y, p, f, rec, st)
+    row.update(R6.calib_extras(R6.crossfit(p, y, f, R6.fit_vector), y))
+    return row
+
+
 def b7(name):
+    if name != "S2" and (RES / f"{name}.json").exists():  # deterministic; delete the file to recompute
+        return print(name, "already computed")
     t0, pred = time.time(), Predictor.load("models")
     which = {"S2": None, "B7_side": "side", "B7_past": "past"}[name]
     spec, iaf = R6.SPECS["S2"], len(F.FEATURE_NAMES)
@@ -293,12 +306,9 @@ def b7(name):
         probs.append(p); print(name, "seed", s, round(time.time() - t0), "s", flush=True)
     Ec = (np.stack(probs).astype(np.float32) + cnn) / 2
     np.save(C7 / f"E_{name}.npy", Ec)
-    per_seed = []
-    for s in range(3):
-        f = folds_for(s, X, y, rec)
-        row = R4.core_eval(y, Ec[s], f, rec, st)
-        row.update(R6.calib_extras(R6.crossfit(Ec[s], y, f, R6.fit_vector), y))
-        per_seed.append(row)
+    with ProcessPoolExecutor(3) as ex:
+        per_seed = list(ex.map(_core_seed, [(y, Ec[s], folds_for(s, X, y, rec), rec, st) for s in range(3)]))
+    print(name, "core metrics", round(time.time() - t0), "s", flush=True)
     num = lambda k: [float(np.mean([r[k] for r in per_seed])), float(np.std([r[k] for r in per_seed]))]
     out = {"core": {k: num(k) for k in per_seed[0] if isinstance(per_seed[0][k], (int, float))},
            "patient_recall": R6.patient_recall(Ec.mean(0).argmax(1), y, rec)}

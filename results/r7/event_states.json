@@ -1,0 +1,296 @@
+{
+ "note": "seed-0 validator; D7 final classes of kept events are S2's here (re-extraction changes are in D7_gate.json)",
+ "nh": {
+  "reference": {
+   "N": {
+    "reference": 129695,
+    "detected": 126509,
+    "missed": 3186
+   },
+   "S": {
+    "reference": 47545,
+    "detected": 36930,
+    "missed": 10615
+   },
+   "V": {
+    "reference": 4518,
+    "detected": 4447,
+    "missed": 71
+   },
+   "F": {
+    "reference": 0,
+    "detected": 0,
+    "missed": 0
+   },
+   "Q": {
+    "reference": 0,
+    "detected": 0,
+    "missed": 0
+   }
+  },
+  "detections": 192576,
+  "S2": {
+   "extra detection": {
+    "passed -> F": 245,
+    "passed -> N": 2649,
+    "passed -> N, flagged (confidence < tau)": 4035,
+    "passed -> Q": 835,
+    "passed -> S": 2591,
+    "passed -> V": 14335
+   },
+   "matched N": {
+    "passed -> F": 760,
+    "passed -> N": 83885,
+    "passed -> N, flagged (confidence < tau)": 18602,
+    "passed -> Q": 431,
+    "passed -> S": 12748,
+    "passed -> V": 10083
+   },
+   "matched S": {
+    "passed -> F": 176,
+    "passed -> N": 6327,
+    "passed -> N, flagged (confidence < tau)": 5149,
+    "passed -> Q": 585,
+    "passed -> S": 2007,
+    "passed -> V": 22686
+   },
+   "matched V": {
+    "passed -> F": 783,
+    "passed -> N": 217,
+    "passed -> N, flagged (confidence < tau)": 153,
+    "passed -> Q": 2,
+    "passed -> S": 110,
+    "passed -> V": 3182
+   }
+  },
+  "A7_flag": {
+   "extra detection": {
+    "flagged uncertain (V call -> Q)": 3725,
+    "passed -> F": 245,
+    "passed -> N": 2649,
+    "passed -> N, flagged (confidence < tau)": 4035,
+    "passed -> Q": 835,
+    "passed -> S": 2591,
+    "passed -> V": 10610
+   },
+   "matched N": {
+    "flagged uncertain (V call -> Q)": 178,
+    "passed -> F": 760,
+    "passed -> N": 83885,
+    "passed -> N, flagged (confidence < tau)": 18602,
+    "passed -> Q": 431,
+    "passed -> S": 12748,
+    "passed -> V": 9905
+   },
+   "matched S": {
+    "flagged uncertain (V call -> Q)": 643,
+    "passed -> F": 176,
+    "passed -> N": 6327,
+    "passed -> N, flagged (confidence < tau)": 5149,
+    "passed -> Q": 585,
+    "passed -> S": 2007,
+    "passed -> V": 22043
+   },
+   "matched V": {
+    "flagged uncertain (V call -> Q)": 6,
+    "passed -> F": 783,
+    "passed -> N": 217,
+    "passed -> N, flagged (confidence < tau)": 153,
+    "passed -> Q": 2,
+    "passed -> S": 110,
+    "passed -> V": 3176
+   }
+  },
+  "D7_gate": {
+   "extra detection": {
+    "passed -> F": 183,
+    "passed -> N": 2198,
+    "passed -> N, flagged (confidence < tau)": 3164,
+    "passed -> Q": 442,
+    "passed -> S": 1851,
+    "passed -> V": 12101,
+    "rejected by filter": 4751
+   },
+   "matched N": {
+    "passed -> F": 757,
+    "passed -> N": 83877,
+    "passed -> N, flagged (confidence < tau)": 18594,
+    "passed -> Q": 429,
+    "passed -> S": 12744,
+    "passed -> V": 10042,
+    "rejected by filter": 66
+   },
+   "matched S": {
+    "passed -> F": 174,
+    "passed -> N": 6290,
+    "passed -> N, flagged (confidence < tau)": 5111,
+    "passed -> Q": 567,
+    "passed -> S": 1975,
+    "passed -> V": 22494,
+    "rejected by filter": 319
+   },
+   "matched V": {
+    "passed -> F": 783,
+    "passed -> N": 217,
+    "passed -> N, flagged (confidence < tau)": 153,
+    "passed -> Q": 2,
+    "passed -> S": 110,
+    "passed -> V": 3181,
+    "rejected by filter": 1
+   }
+  }
+ },
+ "long": {
+  "reference": {
+   "N": {
+    "reference": 600232,
+    "detected": 599974,
+    "missed": 258
+   },
+   "S": {
+    "reference": 1500,
+    "detected": 1500,
+    "missed": 0
+   },
+   "V": {
+    "reference": 64095,
+    "detected": 63380,
+    "missed": 715
+   },
+   "F": {
+    "reference": 2908,
+    "detected": 2906,
+    "missed": 2
+   },
+   "Q": {
+    "reference": 0,
+    "detected": 0,
+    "missed": 0
+   }
+  },
+  "detections": 671440,
+  "S2": {
+   "extra detection": {
+    "passed -> F": 716,
+    "passed -> N": 389,
+    "passed -> N, flagged (confidence < tau)": 219,
+    "passed -> Q": 450,
+    "passed -> S": 169,
+    "passed -> V": 1737
+   },
+   "matched F": {
+    "passed -> F": 105,
+    "passed -> N": 2103,
+    "passed -> N, flagged (confidence < tau)": 492,
+    "passed -> S": 8,
+    "passed -> V": 198
+   },
+   "matched N": {
+    "passed -> F": 105,
+    "passed -> N": 496675,
+    "passed -> N, flagged (confidence < tau)": 48007,
+    "passed -> Q": 685,
+    "passed -> S": 48889,
+    "passed -> V": 5613
+   },
+   "matched S": {
+    "passed -> N": 158,
+    "passed -> N, flagged (confidence < tau)": 69,
+    "passed -> S": 1184,
+    "passed -> V": 89
+   },
+   "matched V": {
+    "passed -> F": 1029,
+    "passed -> N": 4562,
+    "passed -> N, flagged (confidence < tau)": 2319,
+    "passed -> Q": 72,
+    "passed -> S": 2182,
+    "passed -> V": 53216
+   }
+  },
+  "A7_flag": {
+   "extra detection": {
+    "flagged uncertain (V call -> Q)": 744,
+    "passed -> F": 716,
+    "passed -> N": 389,
+    "passed -> N, flagged (confidence < tau)": 219,
+    "passed -> Q": 450,
+    "passed -> S": 169,
+    "passed -> V": 993
+   },
+   "matched F": {
+    "passed -> F": 105,
+    "passed -> N": 2103,
+    "passed -> N, flagged (confidence < tau)": 492,
+    "passed -> S": 8,
+    "passed -> V": 198
+   },
+   "matched N": {
+    "flagged uncertain (V call -> Q)": 10,
+    "passed -> F": 105,
+    "passed -> N": 496675,
+    "passed -> N, flagged (confidence < tau)": 48007,
+    "passed -> Q": 685,
+    "passed -> S": 48889,
+    "passed -> V": 5603
+   },
+   "matched S": {
+    "passed -> N": 158,
+    "passed -> N, flagged (confidence < tau)": 69,
+    "passed -> S": 1184,
+    "passed -> V": 89
+   },
+   "matched V": {
+    "flagged uncertain (V call -> Q)": 32,
+    "passed -> F": 1029,
+    "passed -> N": 4562,
+    "passed -> N, flagged (confidence < tau)": 2319,
+    "passed -> Q": 72,
+    "passed -> S": 2182,
+    "passed -> V": 53184
+   }
+  },
+  "D7_gate": {
+   "extra detection": {
+    "passed -> F": 631,
+    "passed -> N": 373,
+    "passed -> N, flagged (confidence < tau)": 208,
+    "passed -> Q": 354,
+    "passed -> S": 75,
+    "passed -> V": 1491,
+    "rejected by filter": 548
+   },
+   "matched F": {
+    "passed -> F": 105,
+    "passed -> N": 2103,
+    "passed -> N, flagged (confidence < tau)": 492,
+    "passed -> S": 8,
+    "passed -> V": 198
+   },
+   "matched N": {
+    "passed -> F": 104,
+    "passed -> N": 496674,
+    "passed -> N, flagged (confidence < tau)": 48004,
+    "passed -> Q": 682,
+    "passed -> S": 48889,
+    "passed -> V": 5609,
+    "rejected by filter": 12
+   },
+   "matched S": {
+    "passed -> N": 158,
+    "passed -> N, flagged (confidence < tau)": 69,
+    "passed -> S": 1184,
+    "passed -> V": 89
+   },
+   "matched V": {
+    "passed -> F": 1029,
+    "passed -> N": 4562,
+    "passed -> N, flagged (confidence < tau)": 2318,
+    "passed -> Q": 71,
+    "passed -> S": 2182,
+    "passed -> V": 53202,
+    "rejected by filter": 16
+   }
+  }
+ }
+}

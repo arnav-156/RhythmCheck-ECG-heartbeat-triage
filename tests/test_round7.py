@@ -81,3 +81,21 @@ def test_rule_bootstraps_one_row_per_patient_across_strata():
     rows = {"NH_clean|1": {"a": 1, "b": 2}, "NH_N1|1": {"a": 1, "b": 2}, "NH_clean|2": {"a": 0, "b": 4}}
     r = pooled(rows, "NH_", G("a"), G("b"))
     assert r["est"] == 0.25 and r["patients"] == 2
+
+
+def test_harness_confidence_equals_the_deployed_predictor():
+    """D7's first run skipped undoing the temperature and shifted every confidence (ledger R7)."""
+    from pathlib import Path
+
+    from rhythmcheck import dsp, features as F
+    from rhythmcheck.io import load_csv
+    from rhythmcheck.pipeline import Predictor
+    from scripts.experiments_r7 import raw_proba, shown
+    pred = Predictor.load("models")
+    assert pred.T != 1.0  # otherwise this test could not catch the bug
+    x, fs, _ = load_csv(sorted(Path("demo").glob("*.csv"))[0].read_bytes())
+    sig = dsp.preprocess(x, fs)
+    w, f = F.extract(sig, dsp.detect_beats(sig))
+    cls, conf = shown(pred, raw_proba(pred, w, f))
+    c0, p0 = pred.predict(w, f)
+    assert (cls == c0).all() and np.allclose(conf, p0[np.arange(len(c0)), c0], atol=1e-6)
