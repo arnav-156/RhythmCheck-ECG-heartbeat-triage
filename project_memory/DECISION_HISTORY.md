@@ -68,3 +68,9 @@
   reported as produced.
   - D-CI: the pre-declared bootstrap CIs were not computed, and the consumed benchmark was not re-run.
   - The app's Results page and the docs now name round 5 as deployed.
+
+## Round 8 (2026-12-20)
+- S2 retained: G1, G2 and G3 failed the frozen rule. No limit changed afterwards.
+- Track B not started (label count), Track C not pursued (no new hypothesis).
+- BUT QDB kept sealed, since there was no gate to judge (amendment A-L8).
+- Gate code kept as an unused option, because the order result (E0) and the tests are the starting point of a next attempt.

@@ -12,6 +12,21 @@ shows a calibrated confidence for each beat, raises a **needs human review** fla
 noise, flat lead, impulse spikes and irregular (AF-like) rhythm.
 
 ## Status in one paragraph
+**Round 8 (2026-12-20): no new model. Dead signal can be found, but no gate was safe enough to ship.**
+- **Question:** can RhythmCheck recognise signal without a readable ECG (electrode off, dropout, severe artefact) and stop naming
+  beats there, without hiding real ventricular beats?
+- **Candidates.** Three gates under a rule frozen first ([protocol](project_memory/ROUND8_PROTOCOL.md)). **None passed**, so **S2 stays
+  deployed**, unchanged. The best one found 99 % of natural dead stretches, but let most V calls on realistic electrode noise
+  through and hid 4.5 % of real V beats in moderately noisy signal (limit 3 %).
+- **AF transitions:** not started. 1,000 new patients contain 5 usable S beats near an AF boundary; 100 were required.
+- **S2 on new people**, run once, end to end (95 % CIs):
+  - Long-Term ST DB (69 people): V recall **88.0 %** (82.7–94.0), S recall 90.4 % (80.6–96.3), **96** false V calls per hour (38–176),
+    82 % of them from 8 people;
+  - CinC 2017 (hand-held, 5,076 normal recordings): **345** V calls per hour.
+- **Still true:** the app cannot tell when an electrode has come off. It says so under the trace.
+- **Reports:** [research report](research/RESEARCH_REPORT_R8.md), [independent test](experiments/INDEPENDENT_TEST_REPORT_R8.md),
+  [critical review](research/ROUND8_CRITICAL_REVIEW.md), [ledger](project_memory/EXPERIMENT_LEDGER_R8.md).
+
 **Round 7 (2026-12-20): no new model; S2 misses all three targets on a third external benchmark.**
 - **Question:** can noisy detections and AF transitions be handled without losing real abnormal beats?
 - **Candidates.** Four, under a rule frozen first ([plan](research/EXPERIMENT_PLAN_R7.md)). **None passed**, so **S2

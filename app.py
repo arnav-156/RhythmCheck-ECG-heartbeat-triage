@@ -257,6 +257,23 @@ def page_results():
         "*development* patients (MIT-BIH DS1 + the MIT-BIH Supraventricular Arrhythmia DB). "
         "The frozen model was then tested once on patients it never saw. Overall accuracy is shown "
         "last on purpose: calling every beat *normal* already scores 87–89 %.")
+    if (res / "r8" / "final_l8.json").exists():
+        r8 = json.loads((res / "r8" / "final_l8.json").read_text())
+        v, c = r8["V"], r8["C"]
+        cell = lambda d, k=100, u=" %": f"{k*d['S2']['est']:.1f}{u} ({k*d['S2']['lo']:.1f}–{k*d['S2']['hi']:.1f})"
+        st.header("Round 8: the deployed model on new people, with its own beat detector")
+        st.markdown("Round 8 tried to recognise signal without a readable ECG. No candidate passed the rule fixed beforehand, so "
+                    "the model is unchanged and **still names beats after an electrode comes off**. It was then run **once** on two "
+                    "new sets. Intervals: 95 %.")
+        st.table(pd.DataFrame([
+            {"Long-Term ST DB, 69 people, 138 h": "V recall", "value": cell(v["V_recall"])},
+            {"Long-Term ST DB, 69 people, 138 h": "S recall", "value": cell(v["S_recall"])},
+            {"Long-Term ST DB, 69 people, 138 h": "V precision", "value": cell(v["V_precision_labelled"])},
+            {"Long-Term ST DB, 69 people, 138 h": "false V calls per hour", "value": cell(v["V_not_on_V_label_per_recorded_h"], 1, "")},
+            {"Long-Term ST DB, 69 people, 138 h": "beats sent to review", "value": cell(v["flagged"])}]).set_index("Long-Term ST DB, 69 people, 138 h"))
+        st.warning(f"Short hand-held recordings (CinC 2017): **{c['N']['V_shown']['S2']['est']:.0f} V calls per hour** in {c['N']['recordings']:,} "
+                   f"recordings labelled normal, {c['noisy']['V_shown']['S2']['est']:,.0f} in noisy ones. Most are touch or motion artefact.")
+        st.caption("Full report: experiments/INDEPENDENT_TEST_REPORT_R8.md.")
     if (res / "r6" / "final_l6.json").exists():
         r6 = json.loads((res / "r6" / "final_l6.json").read_text())
         st.header("Round 6: first beat-level test of the deployed model on a new population")

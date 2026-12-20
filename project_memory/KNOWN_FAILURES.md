@@ -20,3 +20,10 @@
 9. **No noise warning on heavy noise (v1 app) — fixed** with noise index + flat-run detector.
 10. **Results table collapsed inside a hidden Streamlit tab** (st.dataframe width 0) — use st.table.
 11. **Impulse spikes** add phantom beats with no warning — open, low.
+
+## Round 8
+- **Removed electrode, open.** S2 names beats in what is left of the signal, and the false events also damage the readable part of the
+  recording. Three gates rejected. Covered by strict expected-failure tests (`tests/test_round8.py`).
+- **Short hand-held recordings, open.** 345 V calls per hour in normal CinC 2017 recordings.
+- **Flat-signal warning, fixed.** It said beats in a flat stretch "are missing"; it now says that beats shown there may be artefacts.
+- **Empty or one-sample input to `analyze`, fixed.** It raised an exception; the app's input check had hidden this.

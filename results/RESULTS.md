@@ -1,3 +1,8 @@
+## Newer rounds
+Rounds 3 to 8 are reported in `experiments/INDEPENDENT_TEST_REPORT_R*.md` and `research/RESEARCH_REPORT_R*.md`. The deployed model since
+round 5 is S2. Round 8, S2 on 69 new people (ltstdb): V recall 88.0 % (82.7–94.0), S recall 90.4 % (80.6–96.3).
+
+---
 ## Round 2 (deployed model)
 - **Development.** Patient-grouped CV over 100 development patients (MIT-BIH DS1 + svdb). The
   experiment table is in `experiments/EXPERIMENT_REPORT_R2.md`.

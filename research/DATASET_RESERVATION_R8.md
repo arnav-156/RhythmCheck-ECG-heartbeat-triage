@@ -39,3 +39,9 @@ CinC 2017 was never considered.
 3. `benchmarks/r8_reservation.json`: files, checksums, headers, overlap exclusions.
 4. Protocol with hypotheses, candidates, margins and targets is frozen. Development follows.
 5. After the pick is committed: label vocabulary and counts, detector check on positions, one run, report.
+
+## 5. What happened (added after the run; the text above is unchanged)
+- CinC 2011 was not used, not even for development.
+- L8-V: one hour from each end instead of four (amendment A-L8); 69 subjects after overlap exclusion (A-OVL).
+- L8-Q was not run and stays sealed (A-L8).
+- L8-V and L8-C were run once with S2 only, because no candidate passed.

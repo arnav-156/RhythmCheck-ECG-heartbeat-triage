@@ -21,6 +21,10 @@ written on 2026-12-16 **before** any round-3 benchmark label or model output was
 | SHDB-AF (93 rhythm-annotated subjects) | shdb-af 1.0.1 | **Round-5 locked L5-AF (rhythm-level AF only; 2.65 M AF beats, 70 subjects)** | 1 (round 5, final run) | **locked, consumed** (2026-12-18) |
 | Icentia11k (800 segments / 800 subjects, sha256-locked sample) | icentia11k 1.0 | **Round-6 locked L6-B (beat-level; S, V, AF eligible)** | 1 (round 6, final run) | **locked, consumed** (2026-12-19) |
 | CPSC 2021 (1425 records / 105 subjects) | cpsc2021 1.0.0 | **Round-6 locked L6-AF (AF false-S target; beat labels supplementary, note N2)** | 1 (round 6, final run) | **locked, consumed** (2026-12-19) |
+| Long-Term ST DB (69 subjects, first and last hour) | ltstdb 1.0.0 | **Round-8 locked L8-V (beat-level)** | 1 (round 8, S2 only) | **locked, consumed** (2026-12-20). 11 subjects excluded for overlap with edb |
+| CinC 2017 training set (8,528 recordings) | challenge-2017 1.0.0 | **Round-8 locked L8-C (label per recording)** | 1 (round 8, S2 only) | **locked, consumed** (2026-12-20) |
+| BUT QDB (15 people, 18 records) | butqdb 1.0.0 | **Round-8 locked L8-Q (signal quality, sample by sample)** | 0 | **reserved, sealed**: no annotation value read. Kept for a round that has a gate to judge |
+| Icentia11k, label files of 1,000 further patients (seed 8) | icentia11k 1.0 | Round-8 count of AF boundaries | n/a (labels counted, no model) | counted only; not fresh any more |
 | MIT-BIH AF DB (afdb) | afdb 1.0.0 | Development (AF model training since round 2; round-5 AF stratum, reported only) | n/a | dev |
 
 ## Round-3 selection protocol (why these two)

@@ -1,4 +1,15 @@
-# Limitations & Model Card (round 5 model, S2; still deployed after round 7)
+# Limitations & Model Card (round 5 model, S2; still deployed after round 8)
+
+> **Round 8 summary.** Three gates for signal without a readable ECG were tested; none passed the frozen rule, so the model is
+> unchanged and **the removed-electrode defect below is still open**. S2, run once on new data:
+> - **Long-Term ST DB** (69 people): V recall 88.0 % (82.7–94.0), S recall 90.4 % (80.6–96.3), V precision 30.3 % (12.9–58.7), 96
+>   V calls per hour not on a V label (38–176).
+> - **CinC 2017** (hand-held, 9 to 60 s): 345 V calls per hour in recordings labelled normal, 3,121 in noisy ones. Short
+>   hand-held recordings are a weak spot: touch and motion artefact is often named V.
+> - **New about the defect:** dead signal also spoils the *readable* part of the same recording. With 70 % dead, V recall in the rest
+>   fell from 95 % to 68–78 % (development data). Cut dead stretches out before upload.
+>
+> Report: `experiments/INDEPENDENT_TEST_REPORT_R8.md`.
 
 > **Round 7 summary.** No candidate passed the frozen rule, so the model is unchanged. S2 **missed all three** external
 > targets, run once, end to end:

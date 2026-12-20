@@ -1,3 +1,27 @@
+# Next round priorities (written at the end of round 8, 2026-12-20)
+
+Evidence: `research/RESEARCH_REPORT_R8.md`, `research/ROUND8_CRITICAL_REVIEW.md`.
+
+1. **Split the validity decision.** "No electrode" hides the class and removes the events before feature extraction; "noisy" only flags.
+   - Fit amplitude and recurrence limits jointly. Electrode residue is the case to solve.
+   - Judge it on BUT QDB (sealed) for dead and unusable time. A fresh beat-labelled set is needed for V recall: ltstdb is consumed.
+2. **Short hand-held recordings.** 345 V calls per hour in normal CinC 2017 recordings, 29 % in the first or last 1.5 s. Needs other
+   development data of that kind; CinC 2017 is consumed.
+3. **AF with beat labels.** Nothing usable found yet: 5 S beats near boundaries in 1,000 patients. Do not start without data.
+4. **Detector sensitivity for V.** 3.1 % of V beats are missed in clean CORE.
+
+## Process rules learned
+- Run every data check on its positive control before its result is used.
+- Count subjects after a download against the published number.
+
+## Owner tasks (still open)
+- Streamlit Community Cloud deployment and the README link.
+- Rewriting the AI-use disclosure.
+- Emptying the Recycle Bin (about 9 GB from the round-5 cleanup).
+- Deciding whether to merge `round8` into `main`.
+
+---
+
 # Next round priorities (written at the end of round 7, 2026-12-20)
 
 Evidence: `research/ROUND7_CRITICAL_REVIEW.md`, `experiments/INDEPENDENT_TEST_REPORT_R7.md`.
@@ -30,4 +54,4 @@ Evidence: `research/ROUND7_CRITICAL_REVIEW.md`, `experiments/INDEPENDENT_TEST_RE
 - Streamlit Community Cloud deployment and the README link.
 - Rewriting the AI-use disclosure.
 - Emptying the Recycle Bin (about 9 GB from the round-5 cleanup).
-- Deciding whether to merge `round7` into `main`.
+- (Done 2026-12-20: `round7` merged into `main`.)

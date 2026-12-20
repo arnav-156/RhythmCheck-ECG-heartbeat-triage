@@ -1,15 +1,18 @@
-# PROJECT STATE (authoritative, compact). Updated 2026-12-20, round 7 complete
+# PROJECT STATE (authoritative, compact). Updated 2026-12-20, round 8 complete
 
 ## Established facts (verified, reproducible)
-- **Deployed model:** S2, round 5 (`models/`; commit 5b28f2a). Unchanged by rounds 6 and 7 (no candidate passed); files byte-identical to the round-5 release.
+- **Deployed model:** S2, round 5 (`models/`; commit 5b28f2a). Unchanged by rounds 6 to 8 (no candidate passed); files byte-identical to the round-5 release.
   - Components: LightGBM (round-3 config + ATR 3 + PDEV 2), round-2 C2 CNN, af_lgbm, vector scaling, τ 0.95.
   - Round 3 is archived byte-identical in `models/round3`.
 - **Engineering:**
   - 67 tests pass, 1 skipped (round 6); fresh clone + clean serving venv: 65 pass, 3 skip (torch, round-3 results);
   - clean-env refit bit-identical (round 5); round-6 code output bit-identical to round 5 on all demos;
-  - 30-min record 1.27 s; 24-h record peak RAM 1.84 GB (limit 2 GB: thin margin);
+  - 30-min record 1.5 s; 24-h record peak RAM 1.59 GB (round 8; was 1.84; limit 2 GB);
   - NumPy/SciPy/LightGBM serving.
 - **External results:**
+  - **S2 on L8 (round 8, run once, description only):** ltstdb, 69 subjects: V recall 0.880 (0.827–0.940), S recall 0.904
+    (0.806–0.963), V precision 0.303, non-V-label V calls 95.6/h (38.1–175.7; 82 % from 8 subjects). CinC 2017: V calls 345/h in
+    normal, 3,121/h in noisy recordings. BUT QDB sealed, not run.
   - **S2 on L7 (round 7, run once, end to end, 95 % patient intervals; all three targets missed):**
     - CPSC 2020, 10 patients: V recall 0.915 (0.583–0.972), precision 0.424, false V 216/h (clean 173, moderate 1,024,
       heavy 2,176);
@@ -27,6 +30,9 @@
   - Round 3 on ltafdb: V 72.2 %, AF false-S 0.30.
 
 ## Development-only findings (patient-grouped CV on DS1 + svdb; not externally confirmed)
+- Round 8: with 70 % of a recording dead, S2's V recall in the readable rest falls 0.954 → 0.68–0.78; removing dead events
+  *before* feature extraction restores 0.950, hiding classes afterwards restores nothing. Gate G3 finds 99 % of natural dead time but
+  only 41 % of injected electrode residue, and hides 4.5 % of V in NH N1.
 - Round 7, NH: an event validator lowers false V/h by 16.1 % (flag) or 12.6 % (gate) with V recall unchanged. Below the
   frozen 20 %, so rejected. NH excludes 22,686 V calls on unreliable `A` labels from these rates.
 - Detector misses 3.1 % of V beats in clean CORE.
@@ -49,9 +55,12 @@
 - **Round 7 (all rejected by the frozen rule):** event validator as flag A7 and as gate D7 (A1: below −20 %); one-sided AF
   context B7_side and B7_past (no effect near boundaries; CORE has AF in 2 of 100 records).
 
+- **Round 8 (all rejected by the frozen rule):** validity gates G1 (amplitude + recurrence), G2 (fixed limits), G3 (small learned
+  window model). Do not combine "no electrode" and "too noisy" in one hiding decision again.
+
 ## Hypotheses (unverified)
-- **Lead-off check:** events whose amplitude is far below the recording's own QRS amplitude are not beats. Label-free and
-  simple. Found on nsrdb, so it needs another data set to confirm.
+- **Split validity decision (next):** "no electrode" may hide a class, "noisy" may only flag; amplitude and recurrence limits fitted
+  jointly. Amplitude alone is unsafe (readable beats at 5 to 14 % of usual size exist). BUT QDB is sealed and can judge it.
 - **Looser validator threshold (0.10):** −22.5 % on NH, read off the evaluation data.
 - (Round 6 tested both earlier hypotheses. Template contamination is real (20 % S share) but removing it did
   not raise high-S recall (B6). Local RR dispersion is a strong univariate signal but redundant inside S2 (A6).)
