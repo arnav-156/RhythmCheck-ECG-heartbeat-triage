@@ -1,0 +1,302 @@
+{
+ "L7-V": {
+  "A01": {
+   "S": 25
+  },
+  "A02": {
+   "V": 4425,
+   "S": 15
+  },
+  "A03": {
+   "V": 392,
+   "S": 39
+  },
+  "A04": {
+   "V": 19047,
+   "S": 3354
+  },
+  "A05": {
+   "S": 24,
+   "V": 1
+  },
+  "A06": {
+   "S": 6
+  },
+  "A07": {
+   "V": 15162,
+   "S": 3471
+  },
+  "A08": {
+   "V": 3325,
+   "S": 2
+  },
+  "A09": {
+   "S": 1460,
+   "V": 2
+  },
+  "A10": {
+   "V": 162,
+   "S": 9243
+  }
+ },
+ "L7-N": {
+  "16265": {
+   "N": 100216,
+   "F": 6,
+   "V": 16,
+   "S": 5
+  },
+  "16272": {
+   "N": 87757,
+   "S": 1
+  },
+  "16273": {
+   "N": 89840,
+   "S": 5
+  },
+  "16420": {
+   "N": 102061,
+   "V": 2,
+   "S": 4
+  },
+  "16483": {
+   "N": 104330,
+   "S": 4
+  },
+  "16539": {
+   "N": 108265,
+   "S": 17
+  },
+  "16773": {
+   "N": 81962,
+   "S": 27
+  },
+  "16786": {
+   "N": 101605,
+   "V": 3,
+   "S": 5,
+   "F": 2
+  },
+  "16795": {
+   "N": 86872
+  },
+  "17052": {
+   "N": 87354,
+   "S": 2
+  },
+  "17453": {
+   "N": 100655,
+   "S": 3
+  },
+  "18177": {
+   "N": 115908,
+   "S": 3
+  },
+  "18184": {
+   "N": 102313
+  },
+  "19088": {
+   "N": 97957,
+   "V": 2,
+   "S": 2
+  },
+  "19090": {
+   "N": 81382,
+   "S": 9
+  },
+  "19093": {
+   "N": 75100,
+   "S": 3,
+   "V": 3
+  },
+  "19140": {
+   "N": 96596
+  },
+  "19830": {
+   "N": 109329,
+   "S": 3
+  }
+ },
+ "L7-AF": {
+  "record_001": {
+   "AF_episodes": 2
+  },
+  "record_002": {
+   "AF_episodes": 1
+  },
+  "record_004": {
+   "AF_episodes": 1
+  },
+  "record_010": {
+   "AF_episodes": 1
+  },
+  "record_012": {
+   "AF_episodes": 1
+  },
+  "record_019": {
+   "AF_episodes": 2
+  },
+  "record_020": {
+   "AF_episodes": 0
+  },
+  "record_021": {
+   "AF_episodes": 1
+  },
+  "record_025": {
+   "AF_episodes": 1
+  },
+  "record_028": {
+   "AF_episodes": 1
+  },
+  "record_032": {
+   "AF_episodes": 1
+  },
+  "record_035": {
+   "AF_episodes": 1
+  },
+  "record_039": {
+   "AF_episodes": 1
+  },
+  "record_043": {
+   "AF_episodes": 1
+  },
+  "record_044": {
+   "AF_episodes": 1
+  },
+  "record_046": {
+   "AF_episodes": 0
+  },
+  "record_048": {
+   "AF_episodes": 11
+  },
+  "record_053": {
+   "AF_episodes": 1
+  },
+  "record_055": {
+   "AF_episodes": 2
+  },
+  "record_057": {
+   "AF_episodes": 1
+  },
+  "record_058": {
+   "AF_episodes": 1
+  },
+  "record_059": {
+   "AF_episodes": 4
+  },
+  "record_062": {
+   "AF_episodes": 0
+  },
+  "record_063": {
+   "AF_episodes": 2
+  },
+  "record_065": {
+   "AF_episodes": 1
+  },
+  "record_070": {
+   "AF_episodes": 1
+  },
+  "record_072": {
+   "AF_episodes": 0
+  },
+  "record_074": {
+   "AF_episodes": 1
+  },
+  "record_075": {
+   "AF_episodes": 1
+  },
+  "record_081": {
+   "AF_episodes": 1
+  },
+  "record_083": {
+   "AF_episodes": 0
+  },
+  "record_087": {
+   "AF_episodes": 2
+  },
+  "record_092": {
+   "AF_episodes": 0
+  },
+  "record_096": {
+   "AF_episodes": 1
+  },
+  "record_098": {
+   "AF_episodes": 1
+  },
+  "record_099": {
+   "AF_episodes": 0
+  },
+  "record_100": {
+   "AF_episodes": 5
+  },
+  "record_102": {
+   "AF_episodes": 2
+  },
+  "record_105": {
+   "AF_episodes": 1
+  },
+  "record_106": {
+   "AF_episodes": 2
+  },
+  "record_109": {
+   "AF_episodes": 1
+  },
+  "record_112": {
+   "AF_episodes": 2
+  },
+  "record_113": {
+   "AF_episodes": 1
+  },
+  "record_114": {
+   "AF_episodes": 1
+  },
+  "record_116": {
+   "AF_episodes": 1
+  },
+  "record_127": {
+   "AF_episodes": 2
+  },
+  "record_131": {
+   "AF_episodes": 6
+  },
+  "record_132": {
+   "AF_episodes": 1
+  },
+  "record_134": {
+   "AF_episodes": 1
+  },
+  "record_138": {
+   "AF_episodes": 1
+  },
+  "record_142": {
+   "AF_episodes": 0
+  },
+  "record_143": {
+   "AF_episodes": 0
+  },
+  "record_144": {
+   "AF_episodes": 1
+  },
+  "record_145": {
+   "AF_episodes": 5
+  },
+  "record_152": {
+   "AF_episodes": 1
+  },
+  "record_158": {
+   "AF_episodes": 5
+  },
+  "record_162": {
+   "AF_episodes": 1
+  },
+  "record_163": {
+   "AF_episodes": 1
+  },
+  "record_165": {
+   "AF_episodes": 0
+  },
+  "record_166": {
+   "AF_episodes": 1
+  }
+ }
+}

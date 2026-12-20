@@ -1,0 +1,911 @@
+{
+ "criteria": "ROUND7_PROTOCOL.md section 6",
+ "L7-N": {
+  "G1_pooled_Se": 0.9991859525944581,
+  "G2_share_Se95": 1.0,
+  "G4_share_offset50": 1.0,
+  "PPV": 0.95951668307297,
+  "pass": true
+ },
+ "L7-V": {
+  "G1v_pooled_Se_SV": 0.9813648075804172,
+  "G4v_share_offset50": 1.0,
+  "patients_20_labels": 9,
+  "PPV": "NOT_MEASURABLE",
+  "pass": true
+ },
+ "L7-AF": {
+  "episode_times_inside": 1.0,
+  "patients_readable": 60,
+  "share_bpm_30_220": 1.0,
+  "patients_with_AF": 50,
+  "Se": "NOT_MEASURABLE",
+  "pass": true
+ },
+ "rows": [
+  {
+   "part": "L7-V",
+   "rec": "A01",
+   "n_det": 111709,
+   "hours": 25.885883333333332,
+   "median_bpm": 74.22680412371133,
+   "n_ref": 25,
+   "n_hit": 25,
+   "offset_median_ms": -2.7777777777777777,
+   "offset_abs_p90_ms": 5.555555555555555
+  },
+  {
+   "part": "L7-V",
+   "rec": "A02",
+   "n_det": 120382,
+   "hours": 22.829166666666666,
+   "median_bpm": 113.68421052631578,
+   "n_ref": 4440,
+   "n_hit": 4422,
+   "offset_median_ms": -2.7777777777777777,
+   "offset_abs_p90_ms": 5.555555555555555
+  },
+  {
+   "part": "L7-V",
+   "rec": "A03",
+   "n_det": 141268,
+   "hours": 24.701431944444444,
+   "median_bpm": 97.73755656108597,
+   "n_ref": 431,
+   "n_hit": 427,
+   "offset_median_ms": -2.7777777777777777,
+   "offset_abs_p90_ms": 36.11111111111111
+  },
+  {
+   "part": "L7-V",
+   "rec": "A04",
+   "n_det": 104674,
+   "hours": 24.514166666666668,
+   "median_bpm": 67.7115987460815,
+   "n_ref": 22401,
+   "n_hit": 21620,
+   "offset_median_ms": 0.0,
+   "offset_abs_p90_ms": 2.7777777777777777
+  },
+  {
+   "part": "L7-V",
+   "rec": "A05",
+   "n_det": 94679,
+   "hours": 23.573698611111112,
+   "median_bpm": 72.24080267558529,
+   "n_ref": 25,
+   "n_hit": 25,
+   "offset_median_ms": -2.7777777777777777,
+   "offset_abs_p90_ms": 2.7777777777777777
+  },
+  {
+   "part": "L7-V",
+   "rec": "A06",
+   "n_det": 81537,
+   "hours": 24.588631944444444,
+   "median_bpm": 54.8223350253807,
+   "n_ref": 6,
+   "n_hit": 6,
+   "offset_median_ms": -1.3888888888888888,
+   "offset_abs_p90_ms": 2.7777777777777777
+  },
+  {
+   "part": "L7-V",
+   "rec": "A07",
+   "n_det": 110458,
+   "hours": 23.10972222222222,
+   "median_bpm": 77.41935483870968,
+   "n_ref": 18633,
+   "n_hit": 18334,
+   "offset_median_ms": -2.7777777777777777,
+   "offset_abs_p90_ms": 25.0
+  },
+  {
+   "part": "L7-V",
+   "rec": "A08",
+   "n_det": 132418,
+   "hours": 25.461111111111112,
+   "median_bpm": 102.85714285714285,
+   "n_ref": 3327,
+   "n_hit": 3313,
+   "offset_median_ms": -2.7777777777777777,
+   "offset_abs_p90_ms": 5.555555555555555
+  },
+  {
+   "part": "L7-V",
+   "rec": "A09",
+   "n_det": 92622,
+   "hours": 25.83972222222222,
+   "median_bpm": 67.0807453416149,
+   "n_ref": 1462,
+   "n_hit": 1460,
+   "offset_median_ms": -2.7777777777777777,
+   "offset_abs_p90_ms": 5.555555555555555
+  },
+  {
+   "part": "L7-V",
+   "rec": "A10",
+   "n_det": 89341,
+   "hours": 23.6425,
+   "median_bpm": 59.178082191780824,
+   "n_ref": 9405,
+   "n_hit": 9402,
+   "offset_median_ms": -2.7777777777777777,
+   "offset_abs_p90_ms": 22.22222222222222
+  },
+  {
+   "part": "L7-N",
+   "rec": "16265",
+   "n_det": 100481,
+   "hours": 25.45777777777778,
+   "median_bpm": 77.41935483870968,
+   "n_ref": 100243,
+   "n_hit": 100243,
+   "offset_median_ms": 11.11111111111111,
+   "offset_abs_p90_ms": 16.666666666666668,
+   "extra": 238,
+   "extra_t_wave_window": 0
+  },
+  {
+   "part": "L7-N",
+   "rec": "16272",
+   "n_det": 99867,
+   "hours": 25.0,
+   "median_bpm": 64.4776119402985,
+   "n_ref": 87758,
+   "n_hit": 86378,
+   "offset_median_ms": 11.11111111111111,
+   "offset_abs_p90_ms": 16.666666666666668,
+   "extra": 13489,
+   "extra_t_wave_window": 1031
+  },
+  {
+   "part": "L7-N",
+   "rec": "16273",
+   "n_det": 89885,
+   "hours": 24.64,
+   "median_bpm": 72.97297297297298,
+   "n_ref": 89845,
+   "n_hit": 89845,
+   "offset_median_ms": 13.888888888888888,
+   "offset_abs_p90_ms": 19.444444444444446,
+   "extra": 40,
+   "extra_t_wave_window": 11
+  },
+  {
+   "part": "L7-N",
+   "rec": "16420",
+   "n_det": 106541,
+   "hours": 23.982222222222223,
+   "median_bpm": 77.6978417266187,
+   "n_ref": 102067,
+   "n_hit": 102066,
+   "offset_median_ms": 13.888888888888888,
+   "offset_abs_p90_ms": 19.444444444444446,
+   "extra": 4475,
+   "extra_t_wave_window": 52
+  },
+  {
+   "part": "L7-N",
+   "rec": "16483",
+   "n_det": 104364,
+   "hours": 25.955555555555556,
+   "median_bpm": 82.75862068965517,
+   "n_ref": 104334,
+   "n_hit": 104332,
+   "offset_median_ms": -13.888888888888888,
+   "offset_abs_p90_ms": 19.444444444444446,
+   "extra": 32,
+   "extra_t_wave_window": 22
+  },
+  {
+   "part": "L7-N",
+   "rec": "16539",
+   "n_det": 109545,
+   "hours": 24.58222222222222,
+   "median_bpm": 78.26086956521739,
+   "n_ref": 108282,
+   "n_hit": 108282,
+   "offset_median_ms": 5.555555555555555,
+   "offset_abs_p90_ms": 8.333333333333334,
+   "extra": 1263,
+   "extra_t_wave_window": 30
+  },
+  {
+   "part": "L7-N",
+   "rec": "16773",
+   "n_det": 82010,
+   "hours": 23.973333333333333,
+   "median_bpm": 67.9245283018868,
+   "n_ref": 81989,
+   "n_hit": 81988,
+   "offset_median_ms": 16.666666666666668,
+   "offset_abs_p90_ms": 19.444444444444446,
+   "extra": 22,
+   "extra_t_wave_window": 2
+  },
+  {
+   "part": "L7-N",
+   "rec": "16786",
+   "n_det": 101667,
+   "hours": 24.488888888888887,
+   "median_bpm": 72.72727272727273,
+   "n_ref": 101615,
+   "n_hit": 101615,
+   "offset_median_ms": 16.666666666666668,
+   "offset_abs_p90_ms": 19.444444444444446,
+   "extra": 52,
+   "extra_t_wave_window": 3
+  },
+  {
+   "part": "L7-N",
+   "rec": "16795",
+   "n_det": 91357,
+   "hours": 23.58222222222222,
+   "median_bpm": 74.48275862068965,
+   "n_ref": 86872,
+   "n_hit": 86871,
+   "offset_median_ms": 16.666666666666668,
+   "offset_abs_p90_ms": 44.44444444444444,
+   "extra": 4486,
+   "extra_t_wave_window": 16
+  },
+  {
+   "part": "L7-N",
+   "rec": "17052",
+   "n_det": 90432,
+   "hours": 23.133333333333333,
+   "median_bpm": 69.23076923076923,
+   "n_ref": 87356,
+   "n_hit": 87355,
+   "offset_median_ms": 19.444444444444446,
+   "offset_abs_p90_ms": 22.22222222222222,
+   "extra": 3077,
+   "extra_t_wave_window": 73
+  },
+  {
+   "part": "L7-N",
+   "rec": "17453",
+   "n_det": 100728,
+   "hours": 24.38222222222222,
+   "median_bpm": 83.07692307692308,
+   "n_ref": 100658,
+   "n_hit": 100658,
+   "offset_median_ms": 5.555555555555555,
+   "offset_abs_p90_ms": 19.444444444444446,
+   "extra": 70,
+   "extra_t_wave_window": 44
+  },
+  {
+   "part": "L7-N",
+   "rec": "18177",
+   "n_det": 119364,
+   "hours": 25.955555555555556,
+   "median_bpm": 90.75630252100841,
+   "n_ref": 115911,
+   "n_hit": 115904,
+   "offset_median_ms": 13.888888888888888,
+   "offset_abs_p90_ms": 19.444444444444446,
+   "extra": 3460,
+   "extra_t_wave_window": 32
+  },
+  {
+   "part": "L7-N",
+   "rec": "18184",
+   "n_det": 102614,
+   "hours": 23.746666666666666,
+   "median_bpm": 81.81818181818183,
+   "n_ref": 102313,
+   "n_hit": 102310,
+   "offset_median_ms": 19.444444444444446,
+   "offset_abs_p90_ms": 22.22222222222222,
+   "extra": 304,
+   "extra_t_wave_window": 12
+  },
+  {
+   "part": "L7-N",
+   "rec": "19088",
+   "n_det": 110612,
+   "hours": 23.8,
+   "median_bpm": 84.70588235294117,
+   "n_ref": 97961,
+   "n_hit": 97961,
+   "offset_median_ms": 16.666666666666668,
+   "offset_abs_p90_ms": 22.22222222222222,
+   "extra": 12651,
+   "extra_t_wave_window": 19
+  },
+  {
+   "part": "L7-N",
+   "rec": "19090",
+   "n_det": 89299,
+   "hours": 24.182222222222222,
+   "median_bpm": 70.12987012987013,
+   "n_ref": 81391,
+   "n_hit": 81391,
+   "offset_median_ms": 16.666666666666668,
+   "offset_abs_p90_ms": 19.444444444444446,
+   "extra": 7908,
+   "extra_t_wave_window": 19
+  },
+  {
+   "part": "L7-N",
+   "rec": "19093",
+   "n_det": 75242,
+   "hours": 23.233333333333334,
+   "median_bpm": 62.247838616714695,
+   "n_ref": 75106,
+   "n_hit": 75106,
+   "offset_median_ms": 8.333333333333334,
+   "offset_abs_p90_ms": 16.666666666666668,
+   "extra": 136,
+   "extra_t_wave_window": 0
+  },
+  {
+   "part": "L7-N",
+   "rec": "19140",
+   "n_det": 109926,
+   "hours": 24.173333333333332,
+   "median_bpm": 82.12927756653993,
+   "n_ref": 96596,
+   "n_hit": 96596,
+   "offset_median_ms": 16.666666666666668,
+   "offset_abs_p90_ms": 19.444444444444446,
+   "extra": 13330,
+   "extra_t_wave_window": 8
+  },
+  {
+   "part": "L7-N",
+   "rec": "19830",
+   "n_det": 117203,
+   "hours": 23.224444444444444,
+   "median_bpm": 91.13924050632912,
+   "n_ref": 109332,
+   "n_hit": 109320,
+   "offset_median_ms": 5.555555555555555,
+   "offset_abs_p90_ms": 16.666666666666668,
+   "extra": 7883,
+   "extra_t_wave_window": 72
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_001",
+   "n_det": 140492,
+   "hours": 23.99972222222222,
+   "median_bpm": 96.8609865470852,
+   "episodes": 2,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_002",
+   "n_det": 87813,
+   "hours": 22.07888888888889,
+   "median_bpm": 64.28571428571428,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_004",
+   "n_det": 91231,
+   "hours": 22.0775,
+   "median_bpm": 64.67065868263472,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_010",
+   "n_det": 89101,
+   "hours": 23.998055555555556,
+   "median_bpm": 59.668508287292816,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_012",
+   "n_det": 126312,
+   "hours": 23.998055555555556,
+   "median_bpm": 91.52542372881356,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_019",
+   "n_det": 83032,
+   "hours": 23.095180555555554,
+   "median_bpm": 54.54545454545454,
+   "episodes": 2,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_020",
+   "n_det": 84273,
+   "hours": 23.99972222222222,
+   "median_bpm": 57.90884718498659,
+   "episodes": 0,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_021",
+   "n_det": 105413,
+   "hours": 23.99972222222222,
+   "median_bpm": 68.35443037974683,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_025",
+   "n_det": 101162,
+   "hours": 23.99972222222222,
+   "median_bpm": 70.12987012987013,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_028",
+   "n_det": 136084,
+   "hours": 23.99972222222222,
+   "median_bpm": 87.09677419354838,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_032",
+   "n_det": 94008,
+   "hours": 23.99972222222222,
+   "median_bpm": 59.34065934065934,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_035",
+   "n_det": 130901,
+   "hours": 23.99972222222222,
+   "median_bpm": 93.91304347826087,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_039",
+   "n_det": 115368,
+   "hours": 23.997777777777777,
+   "median_bpm": 77.6978417266187,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_043",
+   "n_det": 141645,
+   "hours": 23.997777777777777,
+   "median_bpm": 119.33701657458563,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_044",
+   "n_det": 135311,
+   "hours": 23.999166666666667,
+   "median_bpm": 93.5064935064935,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_046",
+   "n_det": 106677,
+   "hours": 23.99972222222222,
+   "median_bpm": 73.22033898305085,
+   "episodes": 0,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_048",
+   "n_det": 108911,
+   "hours": 23.998333333333335,
+   "median_bpm": 75.52447552447553,
+   "episodes": 11,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_053",
+   "n_det": 118961,
+   "hours": 23.998055555555556,
+   "median_bpm": 78.26086956521739,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_055",
+   "n_det": 98528,
+   "hours": 19.8357125,
+   "median_bpm": 94.73684210526316,
+   "episodes": 2,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_057",
+   "n_det": 154593,
+   "hours": 23.84888888888889,
+   "median_bpm": 120.6703910614525,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_058",
+   "n_det": 100195,
+   "hours": 23.997222222222224,
+   "median_bpm": 72.0,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_059",
+   "n_det": 108042,
+   "hours": 23.9975,
+   "median_bpm": 73.22033898305085,
+   "episodes": 4,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_062",
+   "n_det": 95562,
+   "hours": 23.99972222222222,
+   "median_bpm": 64.67065868263472,
+   "episodes": 0,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_063",
+   "n_det": 121697,
+   "hours": 23.99972222222222,
+   "median_bpm": 89.62655601659752,
+   "episodes": 2,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_065",
+   "n_det": 121614,
+   "hours": 23.99972222222222,
+   "median_bpm": 88.52459016393442,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_070",
+   "n_det": 112167,
+   "hours": 23.997222222222224,
+   "median_bpm": 69.45337620578778,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_072",
+   "n_det": 105540,
+   "hours": 23.99972222222222,
+   "median_bpm": 70.35830618892508,
+   "episodes": 0,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_074",
+   "n_det": 97731,
+   "hours": 23.99972222222222,
+   "median_bpm": 64.86486486486486,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_075",
+   "n_det": 103512,
+   "hours": 20.449808333333333,
+   "median_bpm": 85.71428571428572,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_081",
+   "n_det": 106479,
+   "hours": 23.11802638888889,
+   "median_bpm": 76.86832740213524,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_083",
+   "n_det": 101414,
+   "hours": 23.99972222222222,
+   "median_bpm": 69.6774193548387,
+   "episodes": 0,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_087",
+   "n_det": 109949,
+   "hours": 23.99972222222222,
+   "median_bpm": 67.0807453416149,
+   "episodes": 2,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_092",
+   "n_det": 93316,
+   "hours": 23.99972222222222,
+   "median_bpm": 64.28571428571428,
+   "episodes": 0,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_096",
+   "n_det": 127582,
+   "hours": 23.99972222222222,
+   "median_bpm": 83.3976833976834,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_098",
+   "n_det": 119260,
+   "hours": 23.99972222222222,
+   "median_bpm": 76.32508833922262,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_099",
+   "n_det": 86602,
+   "hours": 23.99972222222222,
+   "median_bpm": 60.33519553072625,
+   "episodes": 0,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_100",
+   "n_det": 106647,
+   "hours": 23.99972222222222,
+   "median_bpm": 69.45337620578778,
+   "episodes": 5,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_102",
+   "n_det": 154414,
+   "hours": 23.996944444444445,
+   "median_bpm": 106.4039408866995,
+   "episodes": 2,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_105",
+   "n_det": 87952,
+   "hours": 23.998333333333335,
+   "median_bpm": 64.09495548961424,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_106",
+   "n_det": 98068,
+   "hours": 23.99861111111111,
+   "median_bpm": 65.85365853658537,
+   "episodes": 2,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_109",
+   "n_det": 91479,
+   "hours": 23.99972222222222,
+   "median_bpm": 61.714285714285715,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_112",
+   "n_det": 104201,
+   "hours": 23.99972222222222,
+   "median_bpm": 72.97297297297298,
+   "episodes": 2,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_113",
+   "n_det": 122009,
+   "hours": 23.999166666666667,
+   "median_bpm": 98.18181818181817,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_114",
+   "n_det": 120458,
+   "hours": 23.99972222222222,
+   "median_bpm": 80.89887640449437,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_116",
+   "n_det": 157306,
+   "hours": 23.99972222222222,
+   "median_bpm": 111.91709844559585,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_127",
+   "n_det": 97868,
+   "hours": 22.078055555555554,
+   "median_bpm": 71.05263157894737,
+   "episodes": 2,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_131",
+   "n_det": 152577,
+   "hours": 23.997777777777777,
+   "median_bpm": 92.7038626609442,
+   "episodes": 6,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_132",
+   "n_det": 92756,
+   "hours": 20.079444444444444,
+   "median_bpm": 76.59574468085107,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_134",
+   "n_det": 136552,
+   "hours": 23.99861111111111,
+   "median_bpm": 104.85436893203884,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_138",
+   "n_det": 82342,
+   "hours": 23.9975,
+   "median_bpm": 55.24296675191816,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_142",
+   "n_det": 100213,
+   "hours": 23.99972222222222,
+   "median_bpm": 72.24080267558529,
+   "episodes": 0,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_143",
+   "n_det": 110255,
+   "hours": 23.99972222222222,
+   "median_bpm": 75.52447552447553,
+   "episodes": 0,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_144",
+   "n_det": 113895,
+   "hours": 23.997222222222224,
+   "median_bpm": 80.59701492537313,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_145",
+   "n_det": 138189,
+   "hours": 23.99972222222222,
+   "median_bpm": 91.52542372881356,
+   "episodes": 5,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_152",
+   "n_det": 155437,
+   "hours": 22.18044027777778,
+   "median_bpm": 130.12048192771084,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_158",
+   "n_det": 111189,
+   "hours": 23.277147222222222,
+   "median_bpm": 78.54545454545455,
+   "episodes": 5,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_162",
+   "n_det": 111049,
+   "hours": 23.99972222222222,
+   "median_bpm": 77.14285714285714,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_163",
+   "n_det": 124649,
+   "hours": 23.99972222222222,
+   "median_bpm": 90.0,
+   "episodes": 1,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_165",
+   "n_det": 107490,
+   "hours": 23.99972222222222,
+   "median_bpm": 74.74048442906575,
+   "episodes": 0,
+   "inside": true
+  },
+  {
+   "part": "L7-AF",
+   "rec": "record_166",
+   "n_det": 82661,
+   "hours": 23.99972222222222,
+   "median_bpm": 60.50420168067227,
+   "episodes": 1,
+   "inside": true
+  }
+ ]
+}
