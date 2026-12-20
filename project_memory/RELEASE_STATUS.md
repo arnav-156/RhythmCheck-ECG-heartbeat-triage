@@ -1,3 +1,18 @@
+# Release Status — 2026-12-20 (round 8)
+
+| Item | Status |
+|---|---|
+| Deployed model | S2 unchanged; `models/` identical to `main` 85fca19, hashes in `benchmarks/r8_pick.json` |
+| Serving code | beat output byte-identical to `main` on all demos (plain, with gaps, with flat parts); detections identical on all DS1 records. Changed: one warning text, one caption, short-input guard, less memory. An optional validity gate exists in the code; the app does not use it |
+| Tests | dev environment: 90 passed, 1 skipped, 3 strict expected failures. Fresh clone with clean venv (numpy 2.5.5, lightgbm 4.7.0, no torch) at 5680b10: 87 passed, 5 skipped, 2 expected failures |
+| Reproducibility | gate limits and the G3 seed-0 model refit identically from the cached measurements; same input gives the same output twice |
+| Runtime / RAM | 30 min 1.5 s; 24-h peak 1.59 GB (limit 2 GB) |
+| Data | no data files, no secrets in the diff to `main`; L8 raw counts per recording are committed |
+| Branch | `round8`, 85fca19 plus this round; pushed to `origin/round8`. **Not merged** (owner's decision) |
+| Deployment | not deployed (owner task) |
+
+---
+
 # Release Status — 2026-12-20 (round 7)
 
 | Item | Status |
