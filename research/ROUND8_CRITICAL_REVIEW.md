@@ -39,8 +39,8 @@ Written as a reviewer who wants to reject the findings. Sources: `project_memory
 ## 3. What went wrong in the process
 1. The download script would have kept 10 of 80 subjects. Found by looking at the file count, not by a test.
 2. The overlap test was first run without a look at its positive control. The control was built in, and it caught the fault.
-3. The scorer reports criteria that need LONG as not passed when LONG is missing. Its first printout therefore showed more
-   failures than the candidates had earned. The ledger names only the criteria that failed on their own numbers.
+3. LONG was postponed for lack of memory and run after the decision was fixed. The first printout of the scorer therefore showed
+   criteria as failed that had only not been measured. The final table (`results/r8/selection.json`) has every criterion measured.
 
 ## 4. What the round did establish
 - S2's beat list in and around dead signal is not usable, and **hiding classes afterwards does not repair it**: dead time also

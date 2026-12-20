@@ -57,13 +57,15 @@ def detect_beats(sig):
     sos = ss.butter(2, [5.0, 20.0], btype="bandpass", fs=FS, output="sos")
     x = ss.sosfiltfilt(sos, sig)
     e = np.convolve(np.abs(np.gradient(x)), np.ones(int(0.15 * FS)) / int(0.15 * FS), mode="same")
+    del x  # a 24-h recording peaks here: free each full-length array as soon as it is used
     # Adaptive threshold: 30 % of the 98th percentile in 2 s blocks, median-smoothed.
     blk = 2 * FS
     hi = np.array([np.percentile(e[i:i + blk], 98) for i in range(0, len(e), blk)])
     hi = np.repeat(hi, blk)[: len(e)]
     hi = ss.medfilt(hi, 5) if len(hi) >= 5 else hi
     floor = 0.05 * np.median(hi[hi > 0]) if np.any(hi > 0) else 1e-12
-    thr = 0.3 * np.maximum(hi, floor)
+    thr = np.maximum(hi, floor, out=hi)
+    thr *= 0.3
     peaks, _ = ss.find_peaks(e, height=thr, distance=int(0.25 * FS))
     if len(peaks) == 0:
         return peaks.astype(np.int64)

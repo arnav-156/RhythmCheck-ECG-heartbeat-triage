@@ -1,0 +1,23 @@
+{
+ "30min": {
+  "beats": 2220,
+  "seconds": 1.52,
+  "peak_GB": 0.356
+ },
+ "repeat": {
+  "identical_twice": true
+ },
+ "bad": {
+  "all_nan": "0 beats",
+  "zeros": "0 beats",
+  "one_sample": "0 beats",
+  "empty": "0 beats",
+  "inf": "75 beats",
+  "huge": "74 beats"
+ },
+ "24h": {
+  "beats": 106560,
+  "seconds": 73.21,
+  "peak_GB": 1.59
+ }
+}
