@@ -1,0 +1,50 @@
+{
+ "latency_30min_s": 1.95,
+ "latency_ok": true,
+ "deterministic": true,
+ "corrupted_inputs": {
+  "nan_run": {
+   "ok": true,
+   "beats": 67,
+   "warnings": 2
+  },
+  "flat": {
+   "ok": true,
+   "beats": 0,
+   "warnings": 2
+  },
+  "spikes": {
+   "ok": true,
+   "beats": 54,
+   "warnings": 1
+  },
+  "short_3s": {
+   "ok": true,
+   "beats": 0,
+   "warnings": 1
+  },
+  "offset": {
+   "ok": true,
+   "beats": 74,
+   "warnings": 0
+  }
+ },
+ "round3_archive_identical": {
+  "predictor.json": true,
+  "lgbm.txt": true,
+  "cnn.npz": true,
+  "af_lgbm.txt": true
+ },
+ "ram24h": {
+  "beats": 106560,
+  "seconds": 98.9,
+  "peak_GB": 1.839
+ },
+ "ram_ok": true,
+ "deployed_equals_round5_release": {
+  "predictor.json": true,
+  "lgbm.txt": true,
+  "cnn.npz": true,
+  "af_lgbm.txt": true
+ }
+}

@@ -38,15 +38,14 @@ Seed means. B = S2. Intervals are 95 % patient bootstrap, except false V on NH (
 | NH pooled V recall | 0.704 | 0.703 (diff −0.001; lower bound −0.003) | 0.704 (+0.000; −0.002) |
 | V recall NH clean / N1 / N2 | 0.695 / 0.749 / 0.807 | 0.694 / 0.745 / 0.807 | 0.696 / 0.753 / 0.789 |
 | NH pooled V precision | 0.115 | 0.134 | 0.130 |
-| LONG V review capture | 0.918 | 0.918 | 0.908 |
-| Review share NH / LONG | 0.517 / 0.250 | 0.517 / 0.250 | 0.481 / 0.228 |
+| V review capture NH / LONG | 0.936 / 0.918 | 0.936 / 0.918 | 0.935 / 0.917 |
+| Review share NH / LONG | 0.517 / 0.250 | 0.517 / 0.250 | 0.494 / 0.249 |
 | Synthetic noise, matched V kept at clean / 12 / 6 / 0 dB | | 0.998 / 0.996 / 0.992 / 0.985 | 1.000 / 0.999 / 0.997 / 0.996 |
 
 | Rule | A7_flag | D7_gate |
 |---|---|---|
 | A1 false V/h falls ≥ 20 % on NH | **fail** (16.1 %) | **fail** (12.6 %) |
-| A5 V review capture ≥ B − 0.005 | pass | **fail** (LONG −0.009) |
-| A2, A3, A4, A6, A7, A8, P1, P2, P3 | pass | pass |
+| A2–A8, P1, P2, P3 | pass | pass |
 
 The falls are real (the intervals exclude zero) but smaller than the 20 % that was fixed beforehand. The rule is not
 relaxed.
@@ -71,9 +70,16 @@ on extra detections.
    noise makes look wide. An event validator has no reason to reject them: they *are* heartbeats.
 2. **The thresholds are strict because synthetic noise is harsher than ambulatory noise.** θ_A allows a loss of 1 %
    of V over all noise levels, most of which falls at −6 dB. On NH the real loss was 0.1–0.2 %.
-3. **D7 loses review capture on LONG.** Removing an event shifts the context of its neighbours, and some real V
-   beats that S2 had flagged are then shown as confident N. That is the failure the directive warns about, and the
-   reason a filter before the classifier is the riskier design.
+3. **Removing events first (D7) brought no extra benefit.** The expected repair of neighbouring beats did not show:
+   V recall moved by less than 0.001 on NH and LONG, and by −0.019 in N2 (161 V beats). A7 gets a larger fall
+   without deleting anything, so it is the better starting point for later work.
+
+**Correction during the round.** The first D7 run passed temperature-scaled probabilities to a calibrator fitted on
+unscaled ones. Every confidence in re-extracted recordings was shifted, which looked like a loss of review capture
+on LONG (−0.009, a failed A5). It was found because removing about 560 events seemed to unflag 14,500 beats.
+Predicted classes were not affected, so A1 is the same in both runs. The invalid output is kept as
+`results/r7/D7_gate_INVALID_temperature.json`; a regression test now compares the harness with the deployed
+predictor.
 
 ## 6. Post-hoc view (not a candidate, not a decision)
 `scripts/curve_r7.py` was run **after** the rejection. On NH a threshold of 0.10 gives 542 false V/h (−22.5 %) at

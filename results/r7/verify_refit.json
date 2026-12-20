@@ -1,0 +1,57 @@
+{
+ "lightgbm 4.6.0": {
+  "python": "3.13.5",
+  "lightgbm": "4.6.0",
+  "numpy": "2.3.4",
+  "rows": 235603,
+  "max_abs_diff": 0.0,
+  "refit_sha256": "016ad3ee2940d1221d1dcdfd3eef60c9e896b1e6da669ca6ae0feb6217637359",
+  "deployed_sha256": "016ad3ee2940d1221d1dcdfd3eef60c9e896b1e6da669ca6ae0feb6217637359",
+  "file_identical": true,
+  "differing_lines": [],
+  "line_counts": [
+   38227,
+   38227
+  ]
+ },
+ "lightgbm 4.7.0": {
+  "python": "3.13.5",
+  "lightgbm": "4.7.0",
+  "numpy": "2.5.5",
+  "rows": 235603,
+  "max_abs_diff": 0.0,
+  "refit_sha256": "6f1b1eb47d7171e7ef65bd9ad6cb69b1e5435dc2bf327f556265d899c0ea57ca",
+  "deployed_sha256": "016ad3ee2940d1221d1dcdfd3eef60c9e896b1e6da669ca6ae0feb6217637359",
+  "file_identical": false,
+  "differing_lines": [
+   [
+    "[gpu_device_id_list: ]",
+    "[gpu_use_dp: 0]"
+   ],
+   [
+    "[gpu_use_dp: 0]",
+    "[num_gpu: 1]"
+   ],
+   [
+    "[num_gpu: 1]",
+    ""
+   ],
+   [
+    "",
+    "end of parameters"
+   ],
+   [
+    "end of parameters",
+    ""
+   ],
+   [
+    "",
+    "pandas_categorical:null"
+   ]
+  ],
+  "line_counts": [
+   38228,
+   38227
+  ]
+ }
+}

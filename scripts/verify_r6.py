@@ -1,7 +1,7 @@
 """Round-6 verification (Phase 7). Development data only. Writes results/verify_r6.json.
 
 Usage:
-  python -m scripts.verify_r6               # latency, RAM 24 h, corrupted inputs, determinism, model files
+  python -m scripts.verify_r6 [OUT.json]    # latency, RAM 24 h, corrupted inputs, determinism, model files
   python -m scripts.verify_r6 dump OUT.npz  # every demo through analyze(); used for clean-venv and round-5 parity
   python -m scripts.verify_r6 compare A.npz B.npz
 
@@ -52,9 +52,9 @@ def compare(a, b):
     return res
 
 
-def main():
+def main(path=ROOT / "results" / "verify_r6.json"):
     from scripts import verify_r5
-    out = verify_r5.main(ROOT / "results" / "verify_r6.json")  # same checks; round-5's own file is left untouched
+    out = verify_r5.main(path)  # same checks; round-5's own file is left untouched
     files = {}
     for f in ("predictor.json", "lgbm.txt", "cnn.npz", "af_lgbm.txt"):
         committed = subprocess.run(["git", "show", f"{R5}:models/{f}"], cwd=ROOT, capture_output=True).stdout
@@ -63,10 +63,10 @@ def main():
             committed, local = committed.replace(b"\r", b""), local.replace(b"\r", b"")
         files[f] = hashlib.sha256(committed).hexdigest() == hashlib.sha256(local).hexdigest()
     out["deployed_equals_round5_release"] = files
-    (ROOT / "results" / "verify_r6.json").write_text(json.dumps(out, indent=1))
+    Path(path).write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    dump(a[1]) if a[:1] == ["dump"] else compare(a[1], a[2]) if a[:1] == ["compare"] else main()
+    dump(a[1]) if a[:1] == ["dump"] else compare(a[1], a[2]) if a[:1] == ["compare"] else main(*a[:1])
