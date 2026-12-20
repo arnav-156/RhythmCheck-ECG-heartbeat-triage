@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 S3, PN = "https://physionet-open.s3.amazonaws.com/", "https://physionet.org/files/"
-BLOCK_H = 4
+BLOCK_H = 1  # amendment A-L8; records fetched before it hold 4 h and are cut here
 PART = 2_000_000
 
 
@@ -103,9 +103,14 @@ def ltstdb():
             ns, fs, n = ltst_layout(t)
             m = int(BLOCK_H * 3600 * fs)
             for nm, f0 in (("first", 0), ("last", (n - m) // 2 * 2)):
-                p = out / f"{r}_{nm}.dat"
+                p, old = out / f"{r}_{nm}1h.dat", out / f"{r}_{nm}.dat"
                 if p.exists():
                     continue
+                k = m * ns * 3 // 2
+                if old.exists():
+                    f4 = 0 if nm == "first" else (n - 4 * m) // 2 * 2
+                    i = (f0 - f4) * ns * 3 // 2
+                    store(p, old.read_bytes()[i:i + k]); assert p.stat().st_size == k; continue
                 a = f0 * ns * 3 // 2  # format 212: 1.5 bytes per sample, f0 is even
                 store(p, ranged(pool, base + f"{r}.dat", a, a + m * ns * 3 // 2 - 1, 500_000))
             print(r, ns, "signals", n, "frames", flush=True)

@@ -20,6 +20,7 @@ import numpy as np
 from rhythmcheck import data, dsp, metrics, validity as Q
 from rhythmcheck.evalr7 import NOT_MEASURABLE, cluster_bootstrap as boot
 from rhythmcheck.pipeline import Predictor, analyze
+from scripts.download_r8 import BLOCK_H
 
 QD, VD, CD, RAW, BM = Path("data/butqdb"), Path("data/ltstdb"), Path("data/cinc2017"), Path("results/r8/l8_records"), Path("benchmarks")
 TOL, FAR = int(0.15 * data.FS), 3 * data.FS
@@ -50,8 +51,8 @@ def lt_header(rec):
 def lt_block(rec, part):
     """(signal in mV, fs, first frame)."""
     h = lt_header(rec)
-    m = int(4 * 3600 * h["fs"]); f0 = 0 if part == "first" else (h["frames"] - m) // 2 * 2
-    x = read212((VD / f"{rec}_{part}.dat").read_bytes(), h["ns"])[:, h["ch"]]
+    m = int(BLOCK_H * 3600 * h["fs"]); f0 = 0 if part == "first" else (h["frames"] - m) // 2 * 2
+    x = read212((VD / f"{rec}_{part}1h.dat").read_bytes(), h["ns"])[:, h["ch"]]
     return ((x - h["zero"]) / h["gain"]).astype(np.float32), h["fs"], f0
 
 
@@ -212,12 +213,13 @@ def _v(job):
 
 def run(part):
     assert (BM / "r8_pick.json").exists(), "freeze the pick first"
+    assert part != "Q", "L8-Q stays sealed (amendment A-L8)"
     RAW.mkdir(parents=True, exist_ok=True); dst = RAW / f"{part}.json"
     assert not dst.exists(), "L8 is run once"
     res = json.loads((BM / "r8_reservation.json").read_text()); t0 = time.time()
     if part == "V":
         assert json.loads((BM / "r8_detector_check.json").read_text())["pass"], "detector check failed: part V is not run"
-    fn, jobs, w = {"C": (_c, cinc(), 5), "Q": (_q, res["L8-Q"], 2), "V": (_v, [(r, p) for r, v in res["L8-V"].items() if v["used"] for p in ("first", "last")], 4)}[part]
+    fn, jobs, w = {"C": (_c, cinc(), 5), "Q": (_q, [], 2), "V": (_v, [(r, p) for r, v in res["L8-V"].items() if v["used"] for p in ("first", "last")], 4)}[part]
     out = {}
     with ProcessPoolExecutor(w) as ex:
         for i, (k, o) in enumerate(ex.map(fn, jobs, chunksize=32 if part == "C" else 1)):

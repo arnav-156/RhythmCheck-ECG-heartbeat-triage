@@ -124,3 +124,15 @@ Not pursued. The audit produced no new testable idea, and nothing about round 6'
   inputs = the measurements of `validity.CELL_NAMES`; unreadable = injected electrode-off and NH N2; readable = clean and
   attenuated CORE, NH Clean and N1; every group has equal weight within its side, both sides equal weight.
 - **2026-12-20, Track B gate: failed, the track does not start** (`results/r8/af_audit.json`).
+- **2026-12-20, development outcome (CORE, injected failures, NH).** G1, G2 and G3 all fail D1; G2 and G3 also fail D4. Under
+  section 6 nothing is picked and S2 stays, whatever LONG shows. No limit is changed and no candidate is added. LONG is run
+  only if the computer has memory to spare (other work of the owner holds it); otherwise it is recorded as not run.
+- **2026-12-20, A-L8 (after the development outcome, before any L8 class label was read).** Section 7 says S2 alone is then run on L8.
+  Two changes:
+  1. **L8-Q (BUT QDB) is not run and stays sealed.** It is the only set with sample-level expert quality classes, it exists to
+     judge a gate, and there is no gate to judge. Files were downloaded for one record only; no annotation value was read.
+     It remains reserved for a later round.
+  2. **L8-V uses the first hour and the last hour** of each record instead of 4 h each, because the publisher's server
+     delivers about 0.1 MB/s. The number of people, which sets the width of the intervals, does not change.
+  The run is a description of S2. It tests no hypothesis of this round and no pass or fail is attached to it.
+
