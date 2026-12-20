@@ -29,8 +29,8 @@ def get(url, a=None, b=None):
     raise RuntimeError(f"failed {url} {a}-{b}")
 
 
-def ranged(pool, url, a, b):
-    return b"".join(pool.map(lambda i: get(url, i, min(i + PART - 1, b)), range(a, b + 1, PART)))
+def ranged(pool, url, a, b, part=PART):
+    return b"".join(pool.map(lambda i: get(url, i, min(i + part - 1, b)), range(a, b + 1, part)))
 
 
 def store(p, d):
@@ -88,7 +88,7 @@ def ltstdb():
     ref = sums(base)
     seen = {}
     for r in get(base + "RECORDS").decode().split():
-        seen.setdefault(r[1:4], r)
+        seen.setdefault(r[2:5], r)  # s20011: 2 signals, subject 001, record 1
     with ThreadPoolExecutor(16) as pool:
         def small(n):
             p = out / n
@@ -107,7 +107,7 @@ def ltstdb():
                 if p.exists():
                     continue
                 a = f0 * ns * 3 // 2  # format 212: 1.5 bytes per sample, f0 is even
-                store(p, ranged(pool, base + f"{r}.dat", a, a + m * ns * 3 // 2 - 1))
+                store(p, ranged(pool, base + f"{r}.dat", a, a + m * ns * 3 // 2 - 1, 500_000))
             print(r, ns, "signals", n, "frames", flush=True)
 
 
