@@ -1,0 +1,97 @@
+{
+ "gate": {
+  "patients_with_AF": 30,
+  "boundaries": 200,
+  "patients_with_boundary": 20,
+  "S_near_boundary": 100,
+  "patients_S_near_boundary": 10
+ },
+ "CORE": {
+  "patients": 100,
+  "patients_with_AF": 2,
+  "AF_beats": 3805,
+  "boundaries": 49,
+  "patients_with_boundary": 2,
+  "S": 13142,
+  "S_in_AF": 16,
+  "S_near_boundary": 16,
+  "patients_S_near_boundary": 2,
+  "episodes": 26,
+  "episode_beats_quartiles": [
+   43.75,
+   76.5,
+   205.0
+  ],
+  "meets_gate": false
+ },
+ "NH": {
+  "patients": 310,
+  "patients_with_AF": 15,
+  "AF_beats": 22322,
+  "boundaries": 34,
+  "patients_with_boundary": 2,
+  "S": 47545,
+  "S_in_AF": 5155,
+  "S_near_boundary": 119,
+  "patients_S_near_boundary": 2,
+  "episodes": 386,
+  "episode_beats_quartiles": [
+   18.0,
+   29.5,
+   87.5
+  ],
+  "meets_gate": false,
+  "note": "A labels unreliable (amendment A-NH, round 4): S counts cannot be used"
+ },
+ "LONG": {
+  "patients": 7,
+  "patients_with_AF": 0,
+  "AF_beats": 0,
+  "boundaries": 0,
+  "patients_with_boundary": 0,
+  "S": 1500,
+  "S_in_AF": 0,
+  "S_near_boundary": 0,
+  "patients_S_near_boundary": 0,
+  "episodes": 0,
+  "episode_beats_quartiles": null,
+  "meets_gate": false
+ },
+ "AFDB": {
+  "patients": 23,
+  "patients_with_AF": 23,
+  "AF_beats": 547953,
+  "boundaries": 557,
+  "patients_with_boundary": 21,
+  "S": "no beat labels",
+  "S_in_AF": "no beat labels",
+  "S_near_boundary": "NOT_MEASURABLE",
+  "patients_S_near_boundary": "NOT_MEASURABLE",
+  "episodes": 285,
+  "episode_beats_quartiles": [
+   65.0,
+   166.0,
+   641.0
+  ],
+  "meets_gate": false
+ },
+ "ICENTIA_unused_patients": {
+  "patients": 1000,
+  "patients_with_AF": 59,
+  "AF_beats": 268019,
+  "boundaries": 3596,
+  "patients_with_boundary": 59,
+  "S": 41498,
+  "S_in_AF": 0,
+  "S_near_boundary": 5,
+  "patients_S_near_boundary": 2,
+  "episodes": 1825,
+  "episode_beats_quartiles": [
+   17.0,
+   36.0,
+   100.0
+  ],
+  "meets_gate": false
+ },
+ "track_B_starts": false
+}

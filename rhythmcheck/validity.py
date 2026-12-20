@@ -146,3 +146,20 @@ def relative(F):
         G[:, 0] /= ref
         G[:, 10] /= ref
     return G, ref
+
+
+def decide(G, has_ref, cfg, model=None):
+    """Cell states from relative measurements G. cfg: limits {amp, recur, contrast} for "no signal", optional
+    {u_recur, u_agree, u_contrast} (G2) or {theta} with `model` (G3) for "unreadable"."""
+    amp, rec, con = G[:, 0], G[:, 1], G[:, 4]
+    shapeless = (rec < cfg["recur"]) | (con < cfg["contrast"])
+    none = amp <= 0  # no detection in the whole window
+    dead = none | (((amp < cfg["amp"]) | (not has_ref)) & shapeless)
+    out = np.where(dead, NO_SIGNAL, VALID).astype(np.int8)
+    if "u_recur" in cfg:
+        out[~dead & ((rec < cfg["u_recur"]) | (G[:, 3] < cfg["u_agree"]) | (con < cfg["u_contrast"]))] = UNREADABLE
+    if model is not None:
+        p = model.predict(G)
+        out[~dead & (p >= cfg["theta"])] = UNREADABLE
+        out[~dead & (p >= cfg["theta"]) & has_ref & (amp < cfg["amp"])] = NO_SIGNAL
+    return out

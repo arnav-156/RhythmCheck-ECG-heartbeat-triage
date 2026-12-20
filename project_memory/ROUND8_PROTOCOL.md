@@ -117,3 +117,10 @@ Not pursued. The audit produced no new testable idea, and nothing about round 6'
   keep at most 1 % of attenuated-ECG cells. Limits of G2: 0.1 % quantiles of clean CORE.
 - **2026-12-20, CinC 2011** is not used at all (announced as development data in the reservation; the protocol's development
   list does not need it).
+- **2026-12-20, A-G3 (before G3 was fitted or any gate scored).** Seen: measurement distributions of injected, natural dead and natural
+  low-voltage stretches. Section 3 did not say how G3's threshold is set. Rule: the strictest-to-loosest scan stops at the
+  most sensitive threshold whose genuine-beat loss on the *other* folds stays within half of the D4 limits (CORE 0.25 %, NH Clean
+  0.5 %, NH N1 1.5 %) and within 1 % of attenuated cells. Model: LightGBM, 150 trees, 8 leaves, learning rate 0.05, at least 200 cells per leaf;
+  inputs = the measurements of `validity.CELL_NAMES`; unreadable = injected electrode-off and NH N2; readable = clean and
+  attenuated CORE, NH Clean and N1; every group has equal weight within its side, both sides equal weight.
+- **2026-12-20, Track B gate: failed, the track does not start** (`results/r8/af_audit.json`).
