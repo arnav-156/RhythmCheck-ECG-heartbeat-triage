@@ -100,4 +100,15 @@ AF false-S ≤ 0.20 and ≤ 0.25 within 10 beats of a boundary (L7-AF; upper bou
 predictions: S2 missed comparable ones in round 6.
 
 ## 7. Amendments
-None. Any later change is added here with its date, reason and what had already been seen.
+Any later change is added here with its date, reason and what had already been seen.
+
+- **2026-12-20, A-N1 (after the L7 gate, before any model was run on L7).** Seen: gate output and label positions, no
+  model output. nsrdb has stretches without any label (detector PPV 0.960; up to 13,489 unmatched detections in a
+  record, of which at most 1,031 lie in a T-wave window). A detection there may be a real unlabelled beat. Therefore
+  stretches with more than 3 s between consecutive labels, before the first label or after the last one are
+  **unannotated**: their detections and hours are left out of the false-V rate and reported separately. The all-hours
+  rate is reported as well.
+- **2026-12-20, A-N2 (same moment).** Noise strata for L7-V and L7-N, missing from the first version: 2.5-s blocks by
+  `dsp.noise_index`; clean ≤ 0.025 (the deployed `NOISE_LIMIT`), moderate 0.025–0.05, heavy > 0.05. A reference
+  beat takes the stratum of its own block, so beats the detector missed are included. Blocks with too little signal
+  between QRS complexes to measure are counted as `unmeasured`.
