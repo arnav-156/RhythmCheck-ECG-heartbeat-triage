@@ -7,7 +7,7 @@
 | Tests | 75 passed, 1 skipped (dev environment); fresh clone with clean venv at 2d4ede5: all pass, 3 skipped |
 | Refit | model file byte-identical (lightgbm 4.6.0); predictions identical (4.7.0) |
 | Runtime / RAM | 30-min 1.95 s under load; 24-h peak 1.84 GB (limit 2 GB) |
-| Branch | `round7`; not merged into `main`. Recommendation: merge, it adds evidence and tests and changes no prediction |
+| Branch | `round7`, pushed to `origin/round7` on 2026-12-20 (diff checked: no data files, no secrets, models unchanged); not merged into `main`. Recommendation: merge, it adds evidence and tests and changes no prediction |
 | Deployment | not deployed (owner task) |
 
 ---
