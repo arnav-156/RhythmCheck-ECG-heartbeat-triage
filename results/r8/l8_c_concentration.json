@@ -1,0 +1,18 @@
+{
+ "normal": {
+  "recordings": 5076,
+  "with_no_V_call": 0.42572892040977145,
+  "with_over_half_of_beats_V": 0.009456264775413711,
+  "share_of_V_calls_in_top_10pct_recordings": 0.5329326000767362,
+  "V_share_of_beats": 0.07635220248615818,
+  "no_beats_classified": 0.0
+ },
+ "noisy": {
+  "recordings": 279,
+  "with_no_V_call": 0.0035842293906810036,
+  "with_over_half_of_beats_V": 0.4121863799283154,
+  "share_of_V_calls_in_top_10pct_recordings": 0.2506359165677463,
+  "V_share_of_beats": 0.4588747957357404,
+  "no_beats_classified": 0.0
+ }
+}
