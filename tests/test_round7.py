@@ -63,3 +63,21 @@ def test_event_features_chunking_and_noise_contrast():
     assert np.median(events.event_features(noise, rn)[:, k]) < 0.5 * np.median(f[:, k])
     for n in (0, 1, 2, 3):
         assert events.event_features(s, r[:n]).shape == (n, len(events.EVENT_NAMES))
+
+
+def test_side_features_do_not_mix_rhythms_at_a_boundary():
+    from rhythmcheck import features as F
+    p = np.r_[np.zeros(30), np.ones(30)]
+    f = F.side_features(p, 20)
+    assert f[30, 0] == 1 and f[30, 1] == 0      # first AF beat: the next side is all AF, the previous side none
+    assert f[29, 0] == 1 and f[59, 0] == p[59]  # empty side at the end falls back to the beat itself
+    causal = F.side_features(np.r_[p[:40], np.zeros(20)], 20)[:40, 1]
+    assert np.allclose(causal, f[:40, 1])       # the past-side column ignores future beats
+    assert F.side_features([], 20).shape == (0, 2)
+
+
+def test_rule_bootstraps_one_row_per_patient_across_strata():
+    from scripts.experiments_r7 import G, pooled
+    rows = {"NH_clean|1": {"a": 1, "b": 2}, "NH_N1|1": {"a": 1, "b": 2}, "NH_clean|2": {"a": 0, "b": 4}}
+    r = pooled(rows, "NH_", G("a"), G("b"))
+    assert r["est"] == 0.25 and r["patients"] == 2
