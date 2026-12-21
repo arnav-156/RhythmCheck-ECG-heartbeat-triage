@@ -8,7 +8,7 @@
 | Reproducibility | gate limits and the G3 seed-0 model refit identically from the cached measurements; same input gives the same output twice |
 | Runtime / RAM | 30 min 1.5 s; 24-h peak 1.59 GB (limit 2 GB) |
 | Data | no data files, no secrets in the diff to `main`; L8 raw counts per recording are committed |
-| Branch | `round8`, 85fca19 plus this round; pushed to `origin/round8`. **Not merged** (owner's decision) |
+| Branch | `round8`, 85fca19 plus this round; pushed to `origin/round8`; merged into `main` (fast-forward) and pushed on 2026-12-21 at the owner's request |
 | Deployment | not deployed (owner task) |
 
 ---
