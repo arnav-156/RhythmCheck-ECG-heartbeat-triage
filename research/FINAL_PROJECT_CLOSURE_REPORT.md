@@ -213,7 +213,7 @@ README link are the owner's task and have not been done; no deployment is claime
   That was true when written; afterwards the owner asked for the merge, and `round8` was fast-forwarded into `main`
   with one extra commit (`8b3dd34`, recording the merge). This is legitimate and recorded in `RELEASE_STATUS.md`.
 - **This round:** branch `round9-closure` from `8b3dd34`; closure commits only; pushed to `origin/round9-closure`
-  (hash recorded in `project_memory/RELEASE_STATUS.md`). `main` was not changed and nothing was merged.
+  (hash recorded in `project_memory/RELEASE_STATUS.md`). The audit itself did not change `main`; afterwards, at the owner's request, `round9-closure` was fast-forwarded into `main` and pushed.
 - **Cleanup audit:**
   - No tracked file was deleted. Every script without a textual reference produced committed results (provenance).
   - Stale state files (`CURRENT_STATE.md`, `SESSION_HANDOFF.md`, `NEXT_ACTIONS.md`, `BLOCKERS.md`,

@@ -7,7 +7,7 @@
 | Tests | dev environment: 90 passed, 1 skipped, 3 strict expected failures. Fresh clone, clean serving venv (numpy 2.5.5, lightgbm 4.7.0, no torch, no data): 87 passed, 5 skipped, 2 expected failures |
 | Runtime / RAM (re-measured) | 30 min 2.8 s on a busier machine (round 8: 1.5 s); 24-h peak 1.587 GB |
 | Docs | closure report, consolidated ledger and registry, model card, README rewritten; stale files marked historical; round-4 erratum |
-| Branch | `round9-closure` from `main` 8b3dd34; pushed to `origin/round9-closure` (head = the commit adding this table; checked with `git ls-remote`). **Not merged** into `main` (owner's decision) |
+| Branch | `round9-closure` from `main` 8b3dd34; pushed to `origin/round9-closure` (head = the commit adding this table; checked with `git ls-remote`); merged into `main` (fast-forward) and pushed on 2026-12-21 at the owner's request |
 | Deployment | not deployed (owner task) |
 
 ---
