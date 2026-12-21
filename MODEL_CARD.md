@@ -156,4 +156,4 @@ are high. AF false S and sustained S are unresolved. It is an engineered researc
 clinical use, and nothing in this project is evidence of clinical safety or benefit.
 
 ## Data handling
-Uploads are processed in memory for the session and not stored by the app; the host may keep request logs.
+Uploads are processed in memory for the session and are not stored by the app.

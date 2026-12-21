@@ -18,8 +18,6 @@ Evidence: `research/RESEARCH_REPORT_R8.md`, `research/ROUND8_CRITICAL_REVIEW.md`
 - Count subjects after a download against the published number.
 
 ## Owner tasks (still open)
-- Streamlit Community Cloud deployment and the README link.
-- Rewriting the AI-use disclosure.
 - Emptying the Recycle Bin (about 9 GB from the round-5 cleanup).
 - Deciding whether to merge `round8` into `main`.
 
@@ -54,7 +52,5 @@ Evidence: `research/ROUND7_CRITICAL_REVIEW.md`, `experiments/INDEPENDENT_TEST_RE
 - 24-h peak memory is 1.84 GB against 2 GB.
 
 ## Owner tasks (still open)
-- Streamlit Community Cloud deployment and the README link.
-- Rewriting the AI-use disclosure.
 - Emptying the Recycle Bin (about 9 GB from the round-5 cleanup).
 - (Done 2026-12-20: `round7` merged into `main`.)

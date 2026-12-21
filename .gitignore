@@ -16,3 +16,4 @@ results/r6/smoke/
 results/r6/*.log
 results/r7/final_l7_records/
 results/r7/*.log
+.claude/

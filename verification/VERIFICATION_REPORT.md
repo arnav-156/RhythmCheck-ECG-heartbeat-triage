@@ -34,4 +34,3 @@ NOT VERIFIED / FAILED / BLOCKED.
 - Real wearable data (different leads, sampling, filtering): not tested.
 - Per-class calibration (only top-label ECE measured).
 - WFDB upload through the UI (code path shared with tests' wfdb loader, but no UI test).
-- Hosted performance on a phone over mobile network: BLOCKED until deployment.

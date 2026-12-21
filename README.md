@@ -1,16 +1,5 @@
 # RhythmCheck — ECG heartbeat triage (research demo)
 
-> ⚠️ **Research demo, not a diagnostic tool.** Not clinically validated, not a medical device, no
-> regulatory clearance. Do not use for diagnosis or treatment decisions.
-
-**Live demo:** _not deployed yet — see [Deploy](#deploy-free)._ Free hosts sleep when idle; the first visit after a pause can take ~30–60 s to wake.
-
-Upload a single-lead ECG (CSV or WFDB) or pick a demo record. RhythmCheck detects every
-heartbeat, classifies it into the five AAMI classes (**N** normal, **S** supraventricular ectopic,
-**V** ventricular ectopic, **F** fusion, **Q** other), highlights abnormal beats on the waveform,
-shows a calibrated confidence for each beat, raises a **needs human review** flag, and warns about
-noise, flat lead, impulse spikes and irregular (AF-like) rhythm.
-
 ## Project status: closed (2026-12-21)
 Eight research rounds and a final audit (round 9) are complete. **The research programme is closed.**
 - **Deployed model:** S2 (round 5), unchanged since commit `5b28f2a`. No candidate in rounds 6–8 replaced it.
@@ -48,6 +37,27 @@ Each row is one run of a frozen model. Intervals are 95 %, resampling patients u
 
 Targets fixed in round 1: S recall ≥ 75.9 %, V recall ≥ 77.7 %, review capture ≥ 90 %; later rounds added AF beats called S ≤ 20 %.
 Details, denominators and caveats: [closure report](research/FINAL_PROJECT_CLOSURE_REPORT.md), section 7.
+
+## Results in pictures
+**The deployed model (S2) on two demo patients it never saw.** It finds every beat and names the ventricular ectopic
+beats in record 233, but calls the sustained supraventricular beats of record 232 normal: the main unsolved failure.
+Reproduce with `python -m scripts.make_readme_figure`.
+
+![S2 detections and classes on two unseen patients](results/figures/s2_demo_detection.png)
+
+**Confusion matrix on INCART** (32 unseen patients, round-2 model, classifier at reference beat positions).
+
+![Round-2 model on INCART: confusion matrix](results/figures/r2_incart_confusion.png)
+
+**Robustness to real noise** (MIT-BIH DS2 with added baseline wander or muscle artefact, round-2 model, app's own detector).
+Muscle artefact at 0 dB makes the detector invent beats and lowers V precision sharply.
+
+![Detection and classification under added noise](results/figures/noise.png)
+
+**Calibration on the European ST-T database** (79 unseen patients): shown confidence against actual accuracy, round 2
+versus round 3 (round 3 introduced the calibration method that S2 still uses).
+
+![Reliability diagram on the European ST-T database](results/figures/r3_edb_reliability.png)
 
 ## The problem — and the trap
 Doctors and wearables produce far more ECG than people can read. A triage tool should send the
@@ -97,20 +107,6 @@ python -m pytest -q
 ```
 Round-1 pipeline (DS1-only): `scripts/experiments.py`, `train_final.py`, `evaluate.py` (see git history).
 
-## Deploy (free)
-**Streamlit Community Cloud:**
-1. Sign in at share.streamlit.io with GitHub.
-2. Choose *Create app* → this repo, branch `main`, file `app.py`, Python 3.12 → *Deploy*.
-
-The runtime needs only `requirements.txt` (no torch); models and demo files are in the repo.
-**Hugging Face Spaces** also works (a Streamlit Space pointing at `app.py`).
-
-
-Check that the served model and its outputs are the frozen ones (needs no dataset; DS1 check runs if `data/mitdb` exists):
-```bash
-python -m scripts.verify_closure_r9
-```
-
 ## What failed (all rounds)
 1. **Sustained or non-premature S beats.** From RR alone they look like sinus rhythm; P-wave, context, GRU and
    episode features did not recover them (development high-S recall about 0.34). MIT-BIH DS2 S recall stayed at 23 %.
@@ -149,19 +145,6 @@ shows no heartbeats.
   MIT-BIH Normal Sinus Rhythm, Long-Term ST, PhysioNet/CinC Challenge 2017; MGH/MF and BUT QDB reserved but not run.
   PhysioNet sets are mostly ODC-By 1.0; each set's licence and version are in [the benchmark registry](project_memory/BENCHMARK_REGISTRY.md).
 - The repo contains 60-s demo excerpts of 6 MIT-BIH records (ODC-By, with attribution) and trained model weights.
-
-## AI-use disclosure
-*Draft for the author to review and edit — it describes the tooling, not the author's own role.*
-Built with **Claude Code (Claude Opus 5.5)** as an AI pair-programmer. The assistant:
-- searched the literature and drafted `research/` and `planning/`;
-- wrote the first drafts of all code;
-- ran the experiments and proposed fixes;
-- drafted this README and the model card.
-
-Protocol decisions are recorded in `planning/DECISION_LOG.md` with their timing: the DS1/DS2 split,
-reserving INCART before round 2 and the European ST-T / Long-Term AF DBs before round 3, freezing the selection rules, and not tuning on test sets. All
-numbers come from scripts in this repository.
-
 
 ## Credits
 - Moody GB, Mark RG: MIT-BIH databases (PhysioNet).

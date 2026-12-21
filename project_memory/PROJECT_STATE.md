@@ -87,8 +87,6 @@
 
 ## Known limitations
 - Not clinically validated.
-- No live deployment yet (owner task).
-- The AI-use disclosure needs the owner's rewrite.
 - Missing data: fixed in round 6 (gaps kept, interpolated, adjacent beats flagged for review; > 5 % rejected).
 
 ## Round 7 status (complete)

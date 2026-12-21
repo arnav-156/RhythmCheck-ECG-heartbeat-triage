@@ -8,7 +8,6 @@
 | Runtime / RAM (re-measured) | 30 min 2.8 s on a busier machine (round 8: 1.5 s); 24-h peak 1.587 GB |
 | Docs | closure report, consolidated ledger and registry, model card, README rewritten; stale files marked historical; round-4 erratum |
 | Branch | `round9-closure` from `main` 8b3dd34; pushed to `origin/round9-closure` (head = the commit adding this table; checked with `git ls-remote`); merged into `main` (fast-forward) and pushed on 2026-12-21 at the owner's request |
-| Deployment | not deployed (owner task) |
 
 ---
 
@@ -23,7 +22,6 @@
 | Runtime / RAM | 30 min 1.5 s; 24-h peak 1.59 GB (limit 2 GB) |
 | Data | no data files, no secrets in the diff to `main`; L8 raw counts per recording are committed |
 | Branch | `round8`, 85fca19 plus this round; pushed to `origin/round8`; merged into `main` (fast-forward) and pushed on 2026-12-21 at the owner's request |
-| Deployment | not deployed (owner task) |
 
 ---
 
@@ -37,7 +35,6 @@
 | Refit | model file byte-identical (lightgbm 4.6.0); predictions identical (4.7.0) |
 | Runtime / RAM | 30-min 1.95 s under load; 24-h peak 1.84 GB (limit 2 GB) |
 | Branch | `round7`, pushed to `origin/round7` on 2026-12-20 (diff checked: no data files, no secrets, models unchanged); fast-forwarded into `main` on 2026-12-20 with the owner's approval |
-| Deployment | not deployed (owner task) |
 
 ---
 
@@ -51,7 +48,6 @@
 | Tests | 67 passed / 1 skipped (dev env); fresh clone + clean serving venv 65 passed / 3 skipped |
 | Parity | round-6 code output bit-identical to round 5 on all demos; clean venv: labels/review identical, probabilities within 6.5e-8 |
 | Runtime / RAM | 30-min 1.27 s; 24-h peak 1.84 GB (limit 2 GB) |
-| Deployment | not deployed (owner task) |
 
 
 | Check | Result |
@@ -63,7 +59,6 @@
 | App | Results page shows the round-5 SHDB-AF table; checked in a local preview |
 | Data | No L5 data in git; only reservation, manifest, checksum and aggregate result JSONs |
 | Push | 1457d11..a40723e pushed to origin/main (remote verified: arnav-156/RhythmCheck-ECG-heartbeat-triage; diff checked: no dataset files or secrets; models/round3/ is the intended archive) |
-| Live deployment | Not done — owner task (BLOCKERS.md) |
 
 ---
 
@@ -77,7 +72,6 @@
 | Deployed artifact | Unchanged since round 3 (SHA-256 in INDEPENDENT_TEST_REPORT_R4.md) = the evaluated one |
 | Data | No L4/NH/ltdb data in git; only aggregate manifests, checksums and result JSONs |
 | Push | 42e2140..63a3a50 pushed to origin/main (remote verified: arnav-156/RhythmCheck-ECG-heartbeat-triage; no data or secrets in diff) |
-| Live deployment | Not done — owner task (BLOCKERS.md) |
 
 ---
 
@@ -91,9 +85,8 @@
 | Streamlit API | `use_container_width` → `width="stretch"`; requires streamlit ≥ 1.54 |
 | Model artefacts | models/lgbm.txt 3.6 MB (LF), cnn.npz 134 KB, af_lgbm.txt, predictor.json; round2/ and round1/ archived |
 | Serving parity | asserted in `scripts/train_final_r3.py` (served context features = training columns; probabilities equal) |
-| Secrets | scan before push (see the push record in SESSION_HANDOFF) |
+| Secrets | scanned before push |
 | Data redistribution | No database files in git. edb/ltafdb ODC-By 1.0; only aggregate manifests and checksums committed |
-| Deployment | NOT DONE: needs the author's Streamlit login |
 
 ---
 
@@ -108,4 +101,3 @@
 | Secrets / sensitive files | Scanned staged files for keys, tokens, passwords, private keys and personal e-mail: none. No data/, .dat/.atr or OOF files staged; largest file 60 KB |
 | Data redistribution | No database files in git (data/ ignored). Demo: 60-s excerpts of 6 MIT-BIH records (ODC-By 1.0, attributed). INCART/svdb/afdb: ODC-By 1.0, not redistributed |
 | GitHub | origin = https://github.com/arnav-156/RhythmCheck-ECG-heartbeat-triage (public) |
-| Deployment | NOT DONE — needs the author's Streamlit Community Cloud login (BLOCKERS.md) |

@@ -82,7 +82,7 @@ Pre-declared L5 targets:
 
 Measurable targets met: **0 of 1**.
 
-**Engineering readiness: ready for a demo deployment.**
+**Engineering readiness: ready for local demo use.**
 - Serving parity is asserted, and the clean-environment refit is identical.
 - Latency and memory are within limits, and the dependencies stay light.
 - Corrupted inputs are handled, results are deterministic, and the round-3 model is archived.
@@ -97,6 +97,3 @@ Measurable targets met: **0 of 1**.
   N2 0.004; `project_memory/NOISE_ANALYSIS.md`).
 - **Not done.** No clinical validation; not for diagnosis.
 
-**Owner actions (not done by the agent):**
-- Streamlit Community Cloud deployment.
-- Review and rewrite of the AI-use disclosure.

@@ -15,7 +15,6 @@ Status: OPEN / DONE / REJECTED / BLOCKED. Round-1 history: `project_memory/EXPER
 | T9 | Impulse spikes add phantom beats, no warning | adversarial_probe.json | No artefact detector | Spike detector in the signal-quality index | 3 | — | Probe shows a warning | DONE (impulse_rate + test) |
 | T10 | No WFDB-upload UI test | — | — | streamlit AppTest | 3 | — | Test passes | DONE (AppTest has no file_uploader: WFDB loader tested directly + headless app run) |
 | T11 | Release: README/MODEL_CARD reflect round 1 only | — | — | Update after the final evaluation | 2 | T1–T3 | Every number traceable to a results file | DONE |
-| T12 | Live deployment | needs the author's Streamlit login | — | Exact manual steps in README | 2 | — | URL in README | BLOCKED (author) |
 | T13 | Windows CRLF checkout breaks LightGBM model loading | verification V16 | byte offsets in model text | newline-independent load, LF save, .gitattributes | 1 | — | regression test | DONE |
 | T14 | Calibration regression (ECE 0.02 → 0.08 on DS2) | final_r2_ds2.json | T fit on mixed dev pool | dev-only recalibration study | 2 | new benchmark | ECE ≤ round 1 on dev strata | OPEN |
 | T15 | F recall regression on DS2 | final_r2_ds2.json | F not in selection score | add F constraint | 3 | — | — | OPEN |
