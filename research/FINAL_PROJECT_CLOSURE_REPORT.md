@@ -57,7 +57,7 @@ Full per-round entries: `project_memory/RESEARCH_LEDGER_R1_R8.md`. In one line e
 | Experimental components | `rhythmcheck/validity.py` (round-8 gate, rejected; model files only under `results/r8/gate_g3_rejected/`); `rhythmcheck/events.py` (round-7 validator, rejected). Neither is reachable from the app |
 | Archives | `models/round1`, `round2`, `round3` (round-3 predictor hash prefix c1295f1c, as recorded in round 4) |
 | Training provenance | DS1 + svdb (100 patients), `scripts/train_final_r5.py`; clean-environment refit reproduced the LightGBM (section 11) |
-| Inference behaviour | unchanged: demo outputs (1,532 beats, three variants per demo) hash `8bb91709…`, DS1 detections (51,676) hash `2c01c79b…`, equal to the round-8 values |
+| Inference behaviour | unchanged: demo outputs (1,532 beats, three variants per demo) full hash `8bb91709…` and decisions hash `b3b3a47a…` in the round-8 environment; DS1 detections (51,676) hash `2c01c79b…`; all equal to the round-8 values |
 
 Machine check: `python -m scripts.verify_closure_r9` → `results/r9/closure_checks.json` (all checks true).
 
@@ -171,7 +171,9 @@ several populations, with low precision and large differences between people.
 | Check | Result |
 |---|---|
 | Test suite (dev environment, two parallel halves) | 90 passed, 1 skipped (round-3 pick test: deployed model is round 5, by design), 3 expected failures (known electrode-off defect, strict), 0 unexpected failures |
-| Test suite, fresh clone + clean serving environment | FRESHCLONE |
+| Test suite, fresh clone + clean serving environment (`requirements.txt` only, no torch, no datasets; numpy 2.5.5, scipy 1.18.1, lightgbm 4.7.0, pandas 3.1.2) | 87 passed, 5 skipped (torch ×2, round-3 pick test, noise-stress data ×2), 2 expected failures (the third needs the noise-stress data), 0 unexpected failures |
+| Identity check in the clean environment | all checks pass (`results/r9/closure_checks_clean_env.json`); DS1 detection hash not measurable without data |
+| Cross-environment output | beat positions, classes, review flags and reasons identical; shown probabilities differ by at most 7.7 × 10⁻⁸ between library versions, so the full-precision hash is environment-specific and the check compares decisions |
 | Model hashes, app path, demo output hash, DS1 detection hash | all equal to the round-8 record (`results/r9/closure_checks.json`) |
 | Determinism | demo outputs identical on two runs; `engineering_r8 part repeat` identical |
 | Bad inputs | all-NaN, zeros, one sample, empty → 0 beats with a message; inf run and ×1e9 scale → normal beat counts, no crash |

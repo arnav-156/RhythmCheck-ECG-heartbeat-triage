@@ -137,7 +137,8 @@ CPU only: NumPy, SciPy, LightGBM, Streamlit (`requirements.txt`; torch only for 
 1.59 GB (re-measured at closure: 1.587 GB). The app itself accepts at most 30 min.
 
 ## 20. Reproducibility
-- Same input gives the same output (checked every round; `results/r9/closure_checks.json`).
+- Same input gives the same output (checked every round; `results/r9/closure_checks.json`). Across library versions
+  the decisions are identical and shown probabilities differ by less than 10⁻⁷.
 - The S2 LightGBM refits to a byte-identical file in a clean environment with lightgbm 4.6.0, and to identical
   predictions with 4.7.0 (`results/r7/verify_refit.json`). The CNN weights are frozen since round 2; CNN retraining is not
   bit-identical across torch versions.

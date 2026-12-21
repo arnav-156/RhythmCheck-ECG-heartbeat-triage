@@ -1,3 +1,17 @@
+# Release Status — 2026-12-21 (round 9: closure audit; project closed)
+
+| Item | Status |
+|---|---|
+| Deployed model | S2 unchanged; byte-identical to `5b28f2a` and to `benchmarks/r8_pick.json` (`results/r9/closure_checks.json`) |
+| Serving code | inference unchanged (decisions hash equal to round 8). Changed: app wording only (model identity, class meanings, electrode-off notice, round-7 table, closure note) |
+| Tests | dev environment: 90 passed, 1 skipped, 3 strict expected failures. Fresh clone, clean serving venv (numpy 2.5.5, lightgbm 4.7.0, no torch, no data): 87 passed, 5 skipped, 2 expected failures |
+| Runtime / RAM (re-measured) | 30 min 2.8 s on a busier machine (round 8: 1.5 s); 24-h peak 1.587 GB |
+| Docs | closure report, consolidated ledger and registry, model card, README rewritten; stale files marked historical; round-4 erratum |
+| Branch | `round9-closure` from `main` 8b3dd34; pushed to `origin/round9-closure` (head = the commit adding this table; checked with `git ls-remote`). **Not merged** into `main` (owner's decision) |
+| Deployment | not deployed (owner task) |
+
+---
+
 # Release Status — 2026-12-20 (round 8)
 
 | Item | Status |

@@ -1,0 +1,45 @@
+{
+ "model_sha256": {
+  "models/lgbm.txt": "016ad3ee2940d1221d1dcdfd3eef60c9e896b1e6da669ca6ae0feb6217637359",
+  "models/cnn.npz": "64e403aba8a019b011b2a2ba120331fd7141f4bc3dd6316ae2917be287875885",
+  "models/af_lgbm.txt": "58fa5ecf13f4c83c6133c2c053c1a5f6f6b523090967903ed22e1de97531c21f",
+  "models/predictor.json": "dc8d48174ea256777bb4bb80c7719b7712c4e4b1b7ff27e045b528ae37fffd97"
+ },
+ "models_equal_round8_record": true,
+ "models_unchanged_since_5b28f2a": true,
+ "predictor": {
+  "kind": "ensemble",
+  "feature_set": "all_rhythm_af",
+  "T": 0.7826088372180646,
+  "tau": 0.95,
+  "use_af": true,
+  "ctx": true,
+  "blocks": [
+   "ATR",
+   "PDEV"
+  ],
+  "round": 5
+ },
+ "app_loads_models_dir": true,
+ "app_passes_no_validity_gate": true,
+ "no_gate_file_in_models": true,
+ "archives": {
+  "round1": "a6d866433c62",
+  "round2": "64b96eea07af",
+  "round3": "c1295f1c2412"
+ },
+ "demo_output": {
+  "beats": 1532,
+  "decisions_sha256": "b3b3a47a666c29410238dd38616ee50ec869e5393ad4d84337a3cef2eb2e1444",
+  "decisions_equal_to_round8": true,
+  "full_sha256": "047a9c63235474bd6d53daeb1108f1e74cefdb9003282e74030e67468c67bd09",
+  "full_equal_to_round8_reference_env": false,
+  "libraries": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "lightgbm": "4.7.0"
+  }
+ },
+ "demo_output_repeatable": true,
+ "ds1_detections": "not measurable: data/mitdb not downloaded"
+}
