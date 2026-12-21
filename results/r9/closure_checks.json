@@ -30,8 +30,15 @@
  },
  "demo_output": {
   "beats": 1532,
-  "sha256": "8bb91709ce02a5fcaf41d6504c3d54af42edc3c163bfd3922fd4455d61e1d435",
-  "equal_to_round8": true
+  "decisions_sha256": "b3b3a47a666c29410238dd38616ee50ec869e5393ad4d84337a3cef2eb2e1444",
+  "decisions_equal_to_round8": true,
+  "full_sha256": "8bb91709ce02a5fcaf41d6504c3d54af42edc3c163bfd3922fd4455d61e1d435",
+  "full_equal_to_round8_reference_env": true,
+  "libraries": {
+   "numpy": "2.3.4",
+   "scipy": "1.16.3",
+   "lightgbm": "4.6.0"
+  }
  },
  "demo_output_repeatable": true,
  "ds1_detections": {
