@@ -1,0 +1,42 @@
+{
+ "model_sha256": {
+  "models/lgbm.txt": "016ad3ee2940d1221d1dcdfd3eef60c9e896b1e6da669ca6ae0feb6217637359",
+  "models/cnn.npz": "64e403aba8a019b011b2a2ba120331fd7141f4bc3dd6316ae2917be287875885",
+  "models/af_lgbm.txt": "58fa5ecf13f4c83c6133c2c053c1a5f6f6b523090967903ed22e1de97531c21f",
+  "models/predictor.json": "dc8d48174ea256777bb4bb80c7719b7712c4e4b1b7ff27e045b528ae37fffd97"
+ },
+ "models_equal_round8_record": true,
+ "models_unchanged_since_5b28f2a": true,
+ "predictor": {
+  "kind": "ensemble",
+  "feature_set": "all_rhythm_af",
+  "T": 0.7826088372180646,
+  "tau": 0.95,
+  "use_af": true,
+  "ctx": true,
+  "blocks": [
+   "ATR",
+   "PDEV"
+  ],
+  "round": 5
+ },
+ "app_loads_models_dir": true,
+ "app_passes_no_validity_gate": true,
+ "no_gate_file_in_models": true,
+ "archives": {
+  "round1": "a6d866433c62",
+  "round2": "64b96eea07af",
+  "round3": "c1295f1c2412"
+ },
+ "demo_output": {
+  "beats": 1532,
+  "sha256": "8bb91709ce02a5fcaf41d6504c3d54af42edc3c163bfd3922fd4455d61e1d435",
+  "equal_to_round8": true
+ },
+ "demo_output_repeatable": true,
+ "ds1_detections": {
+  "beats": 51676,
+  "sha256": "2c01c79b0ded7d790e0569ef82e0a38e276a9ae2a1f20e5a272ece3997a31a83",
+  "equal_to_round8": true
+ }
+}

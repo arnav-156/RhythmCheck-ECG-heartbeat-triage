@@ -1,4 +1,13 @@
-# PROJECT STATE (authoritative, compact). Updated 2026-12-20, round 8 complete
+# PROJECT STATE (authoritative, compact). Updated 2026-12-21: PROJECT CLOSED
+
+## Closure (round 9, 2026-12-21)
+- **The research programme is closed** after eight research rounds and a final audit. No round 10 is planned.
+- Final record: `research/FINAL_PROJECT_CLOSURE_REPORT.md`; ledger `project_memory/RESEARCH_LEDGER_R1_R8.md`; registry
+  `project_memory/BENCHMARK_REGISTRY.md` (top table); model card `MODEL_CARD.md`.
+- S2 verified byte-identical to `5b28f2a`; app inference unchanged (`python -m scripts.verify_closure_r9`).
+- Verdict: no reliable general-purpose N/S/V classification on unseen patients has been shown. Clinical readiness: none.
+- The sections below are the round-8 state, kept for history.
+
 
 ## Established facts (verified, reproducible)
 - **Deployed model:** S2, round 5 (`models/`; commit 5b28f2a). Unchanged by rounds 6 to 8 (no candidate passed); files byte-identical to the round-5 release.

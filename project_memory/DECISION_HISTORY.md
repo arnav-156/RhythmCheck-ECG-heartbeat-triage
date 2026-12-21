@@ -1,5 +1,16 @@
 # Decision History (newest first; full table with timing in planning/DECISION_LOG.md)
 
+## Round 9: closure (2026-12-21)
+- R9-1: No experiment, training, benchmark run or threshold change. Programme closed; S2 kept.
+- R9-2: Documentation reconciled (closure report, consolidated ledger and registry, model card, README); stale files marked historical.
+- R9-3: App wording only: model identity, class meanings, stronger electrode-off notice, round-7 results added, a round-8 row relabelled.
+
+## Round 7 (2026-12-20)
+- S2 retained: A7, D7, B7_side, B7_past failed the frozen rule. L7 (CPSC 2020, nsrdb, IRIDIA-AF) run once: all three targets missed.
+
+## Round 6 (2026-12-19)
+- S2 retained: A6, B6, C6, D6 failed the frozen rule. L6 (Icentia11k, CPSC 2021) run once. Missing-data policy added.
+
 ## Round 4
 - R4-1: The round-3 artifact stayed frozen. The training gap was investigated by exact clean-env reproduction (closed).
 - R4-2: L4 = VitalDB Arrhythmia (482 cases / 473 subjects), reserved and manifested before any model work. NH and ltdb are development only.

@@ -1,3 +1,6 @@
+> **Historical snapshot (round 4), kept unchanged below.** Superseded at closure (2026-12-21); the current state is
+> `research/FINAL_PROJECT_CLOSURE_REPORT.md` and `project_memory/PROJECT_STATE.md`.
+
 # Research Findings — round 4 (development data; L4 results in RESEARCH_REPORT_R4.md)
 
 | Finding | Evidence |

@@ -241,3 +241,8 @@ positions (label-free). If it fails, L4 is reported as unusable and is not re-ru
   magnitude.
 - The validity check and the rule are unchanged. No model was run on the failed rebuild; only the
   label-free detector check was.
+
+## Erratum (2026-12-21, closure audit)
+The "Reproducibility" section above cites `experiments/EXPERIMENT_REPORT_R4.md`. That file was never written. The round-4
+commands are in the round-4 table of `project_memory/EXPERIMENT_LEDGER.md` (column "Command") and the results in
+`research/RESEARCH_REPORT_R4.md` and `experiments/INDEPENDENT_TEST_REPORT_R4.md`.

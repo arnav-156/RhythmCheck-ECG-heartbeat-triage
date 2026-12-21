@@ -4,6 +4,40 @@ Every dataset the project has touched, its role, and how many times its labels h
 evaluation. **A locked benchmark is never used for any development decision.** Round-3 entries were
 written on 2026-12-16 **before** any round-3 benchmark label or model output was read.
 
+## Consolidated registry at closure (2026-12-21)
+Every dataset touched in rounds 1–8. "Labels inspected" means class labels were read for any purpose (counting
+included). The sections below this one are the original per-round records, kept unchanged.
+
+| Dataset | Version | Role | Subjects / records | Training | Development | Selection | Independent evaluation | Consumed | Labels inspected | Exclusions and annotation limits |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MIT-BIH Arrhythmia DS1 | mitdb 1.0.0 | development | 22 / 22 | yes | yes | yes | no | n/a | yes | paced records 102, 104, 107, 217 excluded from DS1/DS2 |
+| MIT-BIH Arrhythmia DS2 | mitdb 1.0.0 | holdout rounds 1–2 | 22 / 22 | no | round-1 detector fix was prompted by a DS2 record (disclosed) | no | rounds 1–2 (3 label looks) | yes | yes | previously inspected; not clean independent evidence; demo excerpts come from DS2 |
+| MIT-BIH Supraventricular Arrhythmia (svdb) | 1.0.0 | external test round 1, development from round 2 | 78 / 78 | yes (round 2 on) | yes | yes | round 1 only | yes | yes | 128 Hz, unspecified lead |
+| MIT-BIH AF (afdb) | 1.0.0 | AF rhythm model training | 25 | AF model only | yes | AF-model choice | no | n/a | rhythm labels | RR intervals and rhythm only |
+| MIT-BIH Noise Stress Test (nstdb) | 1.0.0 | noise source | 3 noise records | round-6 candidate C6 only (rejected) | yes | no | no | n/a | no labels used | noise added to other records |
+| St Petersburg INCART | incartdb 1.0.0 | external test round 2 | 32 / 75 | no | no | no | yes, once | yes | yes | lead II, 257 Hz |
+| European ST-T (edb) | 1.0.0 | external test round 3 | 79 / 90 | no | no | no | yes, once | yes | yes | no MLII lead (lead shift); S only 0.14 % of beats |
+| Long-Term AF (ltafdb) | 1.0.0 | external test round 3 | 84 records (subject count unpublished) | no | no | no | yes, once | yes | yes | semi-automatic labels; record bootstrap may give too-narrow intervals |
+| Noise Holter DB | 1.0.0 | development from round 4 | 258 subjects (strips) | candidates only, none accepted | yes | yes | no | n/a | yes | S (`A`) labels excluded as unreliable (A-NH), so NH S precision is not a metric |
+| MIT-BIH Long-Term ECG (ltdb) | 1.0.0 | development from round 4 | 7 | no | yes | yes | no | n/a | yes | long-record stratum |
+| VitalDB Arrhythmia + VitalDB lead II | 1.0.0 / 1.0.0 | external test round 4 | 473 / 482 cases | no | no | no | yes (run 1 invalid, run 2 valid) | yes | yes | S inside AF/AFL mapped to N (A-L4MAP, declared before the run); surgical patients |
+| MGH/MF Waveform | mghdb 1.0.0 | reserved round 5 | 250 / 250 | no | no | no | **never run**: failed detector validity (Se 0.978) | reserved, unusable | aggregate counts only | ICU records with offsets and T-wave triggering |
+| SHDB-AF | 1.0.1 | external test round 5 | 93 / 98 | no | no | no | yes, once (rhythm level) | yes | rhythm labels | no beat types; pre-declared intervals not computed |
+| Icentia11k, sampled segments | 1.0 | external test round 6 | 800 / 800 | no | no | no | yes, once | yes | yes | 24 % of beats "undefined" Q; CC BY-NC-SA 4.0 |
+| Icentia11k, 1,000 further patients | 1.0 | round-8 count of AF boundaries | 1,000 | no | label count only | no | no | no longer fresh | yes (counts) | patients not in the round-6 sample |
+| CPSC 2021 | 1.0.0 | external test round 6 (AF) | 105 / 1,425 | no | no | no | yes, once | yes | yes | AF target only; beat labels supplementary |
+| CPSC 2020 training set | as published by the organisers | external test round 7 | 10 / 10 | no | no | no | yes, once | yes | yes | V and S positions only (N unlabelled); licence not stated; published per-record counts seen before reservation (disclosed) |
+| MIT-BIH Normal Sinus Rhythm (nsrdb) | 1.0.0 | external test round 7 | 18 / 18 | no | no | no | yes, once | yes | yes | long unlabelled stretches, partly electrode-off |
+| IRIDIA-AF | as published (CC BY 4.0) | external test round 7 | 60 of 152 patients | no | no | no | yes, once | yes (the other 92 are the same population) | yes | AF episode start and end only |
+| Long-Term ST (ltstdb) | 1.0.0 | external test round 8 (S2 only) | 69 of 80 subjects | no | no | no | yes, once, descriptive | yes | yes | 10 declared edb recordings plus s20051 (RR-variation correlation 0.976) excluded for overlap with edb |
+| PhysioNet/CinC Challenge 2017 training set | 1.0.0 | external test round 8 (S2 only) | 8,528 recordings | no | no | no | yes, once, descriptive | yes | recording labels | no beat labels (detector not measurable); people not identified, so recordings are resampled |
+| BUT QDB | 1.0.0 | reserved round 8 | 15 / 18 | no | no | no | **not run, sealed** | no | **no annotation value read** | kept for a future validity gate; only checksums and headers were read |
+| sddb, ltstdb (round 3–4), Icentia11k (round 3–5), SHDB-AF (round 3–4) | — | rejected as candidates in those rounds | — | — | — | — | — | — | — | reasons in the per-round sections below |
+
+Overlap checks: ltstdb vs edb tested by RR-variation correlation (`benchmarks/r8_overlap.json`). No other cross-set
+patient overlap was tested; it is unlikely between sets from different institutions but not verified (for example,
+CPSC 2020 and CPSC 2021 come from the same challenge series).
+
 ## Status of all datasets
 | Dataset | PhysioNet version | Role | Label looks for evaluation | Status |
 |---|---|---|---|---|

@@ -1,3 +1,6 @@
+> **Historical snapshot (round 5), kept unchanged below.** Superseded at closure (2026-12-21); the current state is
+> `research/FINAL_PROJECT_CLOSURE_REPORT.md` and `project_memory/PROJECT_STATE.md`.
+
 # Blockers — 2026-12-18 (round 5)
 
 | Blocker | Owner | What unblocks it |

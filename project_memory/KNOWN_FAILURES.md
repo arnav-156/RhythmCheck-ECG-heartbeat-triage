@@ -27,3 +27,7 @@
 - **Short hand-held recordings, open.** 345 V calls per hour in normal CinC 2017 recordings.
 - **Flat-signal warning, fixed.** It said beats in a flat stretch "are missing"; it now says that beats shown there may be artefacts.
 - **Empty or one-sample input to `analyze`, fixed.** It raised an exception; the app's input check had hidden this.
+
+## Closure (2026-12-21)
+- Every "open" item above is still open at closure; none was worked on in round 9.
+- Item 11 (impulse spikes) is partly covered by the spike warning; phantom beats can still appear.

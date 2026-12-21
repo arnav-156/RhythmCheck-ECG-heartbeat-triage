@@ -1,230 +1,158 @@
-# Limitations & Model Card (round 5 model, S2; still deployed after round 8)
+# Model card: RhythmCheck S2 (final, project closed 2026-12-21)
 
-> **Round 8 summary.** Three gates for signal without a readable ECG were tested; none passed the frozen rule, so the model is
-> unchanged and **the removed-electrode defect below is still open**. S2, run once on new data:
-> - **Long-Term ST DB** (69 people): V recall 88.0 % (82.7–94.0), S recall 90.4 % (80.6–96.3), V precision 30.3 % (12.9–58.7), 96
->   V calls per hour not on a V label (38–176).
-> - **CinC 2017** (hand-held, 9 to 60 s): 345 V calls per hour in recordings labelled normal, 3,121 in noisy ones. Short
->   hand-held recordings are a weak spot: touch and motion artefact is often named V.
-> - **New about the defect:** dead signal also spoils the *readable* part of the same recording. With 70 % dead, V recall in the rest
->   fell from 95 % to 68–78 % (development data). Cut dead stretches out before upload.
->
-> Report: `experiments/INDEPENDENT_TEST_REPORT_R8.md`.
+> **RhythmCheck is a research demonstration, not a validated clinical diagnostic or screening system.** It is not a
+> medical device, has no regulatory clearance and has not been clinically validated. Do not use it to diagnose, treat,
+> screen for or rule out any condition. If you have symptoms, contact a clinician or emergency services.
 
-> **Round 7 summary.** No candidate passed the frozen rule, so the model is unchanged. S2 **missed all three** external
-> targets, run once, end to end:
-> - **V recall** (CPSC 2020, 10 patients): 91.5 %, CI 58.3–97.2. One patient with 3,325 V beats: 42.7 %.
-> - **False V calls:** 216 per hour (CPSC 2020), 173 in clean signal and over 1,000 in noise.
-> - **Beats in AF called S** (IRIDIA-AF, 50 patients with AF): 25.5 % (21.9–29.5), and 63.3 % within 10 beats of an AF
->   start or end.
->
-> **Known defect: removed electrodes.** When a lead comes off during a recording, the detector finds "beats" in the
-> residual signal and S2 calls about 40 % of them V. The app warns that part of the recording is flat, but does not mark
-> these beats. In healthy people (nsrdb) this raises false V from 5.4 to 65.6 per hour. Cut such stretches from a
-> recording before upload.
->
-> Report: `experiments/INDEPENDENT_TEST_REPORT_R7.md`.
+The research programme closed after eight research rounds and a final audit. Full evidence:
+`research/FINAL_PROJECT_CLOSURE_REPORT.md`. Earlier versions of this card are in git history (the last one at commit `8b3dd34`).
 
-> **Round 6 summary.** No candidate passed the frozen rule, so the model is unchanged.
->
-> **First beat-level test of S2, run once on Icentia11k** (800 subjects, ambulatory patch;
-> subject-bootstrap 95 % CI):
-> - S recall outside AF 85.0 % (75.3–92.6), precision 32.6 %;
-> - V recall 80.7 % (73.8–86.6), precision 40.2 %;
-> - review capture 98.9 %, decision-ECE 0.020.
->
-> **AF beats falsely called S:** 25.6 % (Icentia) and 29.5 % (CPSC 2021), target ≤ 20 % missed.
->
-> **Long Holter, end to end:** 480 false V calls per hour against about 21 true V per hour, mostly in noise
-> and unclassifiable stretches. Every call needs human review.
->
-> Report: `experiments/INDEPENDENT_TEST_REPORT_R6.md`.
->
-> **Missing-data policy (round 6).**
-> - Missing samples (NaN/inf) are kept as gaps and linearly interpolated for analysis.
-> - The app warns with the missing percentage.
-> - Every beat whose RR interval or analysis window touches a gap is flagged **needs human review**,
->   with the reason "missing samples …". Such a beat is never shown as a confident normal.
-> - Uploads with more than 5 % missing samples are rejected.
+## 1. Model identity
+| Item | Value |
+|---|---|
+| Name | S2 (round 5), deployed since commit `5b28f2a` (2026-12-18); unchanged through rounds 6, 7, 8 and the closure audit |
+| `models/lgbm.txt` | SHA-256 `016ad3ee2940d1221d1dcdfd3eef60c9e896b1e6da669ca6ae0feb6217637359` |
+| `models/cnn.npz` | SHA-256 `64e403aba8a019b011b2a2ba120331fd7141f4bc3dd6316ae2917be287875885` (round-2 weights) |
+| `models/af_lgbm.txt` | SHA-256 `58fa5ecf13f4c83c6133c2c053c1a5f6f6b523090967903ed22e1de97531c21f` (round-2 AF model) |
+| `models/predictor.json` | SHA-256 `dc8d48174ea256777bb4bb80c7719b7712c4e4b1b7ff27e045b528ae37fffd97` |
+| Check | `python -m scripts.verify_closure_r9` (hashes, app loading path, output hashes; result in `results/r9/closure_checks.json`) |
 
-> **Round 5 summary.** The deployed model is S2: the round-3 model plus two per-upload window blocks.
-> - **ATR:** atrial organisation.
-> - **PDEV:** P-region deviation from the record's own sinus-P template.
->
-> **Development gain** (patient-grouped CV only): +0.006 macro-F1; DS1 S recall 64.7 → 68.1 %.
->
-> **External results:**
-> - The beat-level benchmark (MGH/MF) failed its pre-declared data-validity check and was not run, so
->   no new external S/V result exists. The round-4 and round-3 benchmark sections below were measured
->   on the round-3 model.
-> - On SHDB-AF (98 Holter records, run once), 24.7 % of AF beats are falsely called S (round 3:
->   26.5 %; target ≤ 20 % missed).
->
-> The round-3 model is archived in `models/round3/`.
+## 2. Intended purpose
+Education and research on heartbeat-triage methods: showing how a single-lead ECG can be split into beats, how each beat
+can be given an AAMI class, and which beats a person should look at. Every flag is a request for human review, never a finding.
 
-> **RhythmCheck is a research demo, not a diagnostic tool.** It is not a medical device, has no
-> regulatory clearance and is not clinically validated. Do not use it to diagnose, treat, or rule out
-> any condition. If you have symptoms, contact a clinician or emergency services.
+## 3. Prohibited or unsupported uses
+- Diagnosis, treatment decisions, screening or triage of real patients, or reassurance that a recording is normal.
+- Rhythm diagnosis (AF, VT, heart block, ischaemia, QT), 12-lead interpretation, interval measurement.
+- Children, paced rhythms (paced records were excluded from all data), implanted devices.
+- Recordings with a removed electrode, dropouts or heavy artefact, unless those stretches are cut out first.
+- Any use that treats the confidence value as a probability of disease.
 
-## What it does
-Single-lead ECG → detects heartbeats → assigns each beat one of the five ANSI/AAMI EC57 classes
-→ shows a calibrated confidence and a **needs human review** flag. It also warns about noise,
-flat lead, impulse spikes and irregular (AF-like) rhythm.
+## 4. Architecture
+- **Classifier:** average of two class-balanced members; decision = argmax of the mean.
+  - LightGBM (round-3 configuration `A2_lgbm_all_ctxrr`): per-beat features, 9 neighbour-beat context features, p(AF),
+    plus two window blocks added in round 5: ATR (3 atrial-organisation features over 17 and 65 beats) and PDEV
+    (2 features: P-region correlation and residual against the record's regular-beat P template).
+  - 1-D CNN (round-2 `C2_cnn_rhythmaf_pool`, 33 k parameters) over a 0.7-s beat window with RR, rhythm and p(AF) side
+    inputs; served with a NumPy forward pass (no torch at runtime).
+- **AF rhythm model:** LightGBM on scale-free RR irregularity only, trained on the MIT-BIH AF DB; gives each beat p(AF).
+- **Shown confidence:** vector scaling fitted on development out-of-fold predictions. It changes the shown numbers,
+  not the class decision.
 
-| Class | Meaning | Examples (MIT-BIH symbols) |
+## 5. Input requirements
+- One ECG lead as CSV (one column, optional time column) or WFDB (`.hea` + `.dat`; lead MLII or II preferred).
+- Sampling rate 100–2,000 Hz; length 8 s to 30 min in the app (longer WFDB records are cut to the first 30 min).
+- Uploads with more than 5 % missing or non-numeric samples are rejected. The library returns no beats, with a
+  message, for input shorter than one second or with no numeric samples.
+
+## 6. Preprocessing
+Resample to 360 Hz → 0.5–40 Hz zero-phase band-pass. Gaps (NaN/inf, up to 5 %) are linearly interpolated so the filters
+can run; every beat whose RR interval or analysis window touches a gap is flagged for review with a reason.
+
+## 7. Beat detection
+Pan-Tompkins-style detector: 5–20 Hz band, smoothed |derivative| envelope, adaptive threshold, search-back, T-wave and
+duplicate rejection, signal-peak-level check. Sensitivity 0.999 on development DS1 and 0.99 or more wherever it was
+checked on an external set with beat annotations (MGH/MF failed at 0.978 and was not used; CinC 2017 has no beat
+annotations, so it was not measurable there). It has no notion of a removed electrode and finds "beats" in
+residual noise.
+
+## 8. Classification labels (ANSI/AAMI EC57)
+| Class | Meaning | MIT-BIH symbols |
 |---|---|---|
-| N | normal / bundle-branch-block beats | N, L, R, e, j |
+| N | normal and bundle-branch-block beats | N, L, R, e, j |
 | S | supraventricular ectopic | A, a, J, S |
 | V | ventricular ectopic | V, E |
-| F | fusion of ventricular + normal | F |
-| Q | unclassifiable / other | Q, f, / |
+| F | fusion of ventricular and normal | F |
+| Q | unclassifiable | Q, f, / |
 
-A beat is flagged for review if:
-- the model predicts anything other than N, **or**
-- the shown confidence of the decided class is below τ = 0.95 (round 3: 0.94). τ was chosen on development patients
-  so that ≥ 90 % of abnormal beats are flagged in every CV seed, and the user can change it.
+## 9. Training data
+- **Development (training and every model choice), 100 patients:** MIT-BIH Arrhythmia DS1 (22, MLII, 360 Hz) and the
+  MIT-BIH Supraventricular Arrhythmia DB (78, 128 Hz). Patient-grouped 5-fold cross-validation, 3 seeds; never a beat-level split.
+- **AF rhythm model:** MIT-BIH AF DB (25 patients, RR intervals and rhythm labels only).
+- **Development-only checks (never S2 training rows):** Noise Holter DB, MIT-BIH Long-Term ECG DB, MIT-BIH Noise Stress Test DB.
 
-## Model
-- **Classifier (round 3, extended in round 5).**
-  - The class decision is the average of a LightGBM model and a small 1-D CNN (the round-2 CNN, unchanged).
-  - The LightGBM adds 9 neighbour-beat RR/template context features.
-  - Displayed probabilities come from vector scaling fit on development patients. This fixes calibration without changing the decisions.
-  - **Round 5:** the LightGBM also receives two window blocks, computed per upload:
-    - ATR (3 features): atrial organisation over 17 and 65 beats;
-    - PDEV (2 features): P-region correlation and residual against the median P of the record's
-      regular-RR beats.
-- **Inputs.** Per-beat waveform and RR, rhythm-context and record-normalised features, plus p(AF)
-  from an RR-only rhythm model.
-- **Earlier models.** Round 1 and round 2 are kept in `models/round1` and `models/round2` for comparison.
+## 10. Evaluation data
+Thirteen external sets were each reserved before the round that used them and run once with a frozen model; MGH/MF
+(failed its validity check) and BUT QDB (sealed) were reserved but never run. List, versions, roles and exclusions:
+`project_memory/BENCHMARK_REGISTRY.md`. Since S2 was frozen it was run on SHDB-AF, Icentia11k, CPSC 2021, CPSC 2020,
+IRIDIA-AF, nsrdb, Long-Term ST and CinC 2017.
 
-## Training data
-- **Development (training and model selection):** 100 patients.
-  - 22 MIT-BIH Arrhythmia DS1 patients: lead MLII, 360 Hz, Boston 1975–79.
-  - 78 MIT-BIH Supraventricular Arrhythmia DB patients: 128 Hz, unspecified lead.
-- **AF rhythm model:** MIT-BIH AF DB (25 patients, RR intervals only).
-- **Not used for any decision:**
-  - INCART: 32 patients, St Petersburg, lead II, 257 Hz.
-  - MIT-BIH DS2: 22 patients.
-  - Round 5: SHDB-AF (final test only) and MGH/MF (reserved, failed its validity check, never run).
-
-## Performance on unseen patients: round 5 (SHDB-AF, rhythm-level, run once)
-| | Round 5 (S2) | Round 3 | Round 2 | Target |
-|---|---|---|---|---|
-| Beats in AF falsely called S | **24.7 %** | 26.5 % | 27.5 % | ≤ 20 %: missed |
-| Beats in AF called V | 2.4 % | 2.2 % | 2.3 % | — |
-| Non-AF beats called S | 5.0 % | 4.9 % | 5.0 % | — |
-
-- **Data.** 98 records, 93 subjects, 2.65 M AF beats.
-- **Confidence intervals.** None: they were pre-declared but not computed (disclosed as D-CI).
-- **MGH/MF** (beat-level) is unusable: the detector against its reference beats reached only Se 97.8 %.
-
-## Performance on unseen patients — round 4 benchmark (round-3 model; VitalDB Arrhythmia, 473 surgical patients)
-- One valid run, on reference beats. A first run was invalid (loader timebase bug, disclosed in
-  `experiments/INDEPENDENT_TEST_REPORT_R4.md`).
-- Labels are harmonised to AAMI: AF-conducted beats are N.
-
-| | Round 3/4 model | Round 2 | Target |
-|---|---|---|---|
-| S recall, outside AF [95 % CI] | 47.9 % [35.9, 61.5] | 48.0 % | 75.9 % — missed |
-| S precision, outside AF | 58.1 % | 58.3 % | — |
-| V recall [95 % CI] | **91.2 %** [87.3, 95.0] | 89.9 % | 77.7 % — met |
-| V precision | 67.0 % (81.2 % on good-quality signal) | 66.5 % | — |
-| Beats in AF falsely called S | **36.6 %** | 35.9 % | ≤ 20 % — missed |
-| Review flag: caught / sent | 75.5 % / 22.8 % (S caught 61 %, V 99 %) | 75.9 % / 23.8 % | 90 % — missed |
-| Decided-class calibration error | 0.066 (in AF 0.151) | 0.059 | 0.05 — missed |
-| With the app's detector: S / V recall | 48.4 % / 80.9 % (precision 33.7 % / 31.2 %) | — | — |
-
-- **S beats in an intraoperative setting are mostly missed.**
-  - These include sinus-node dysfunction and multifocal atrial rhythms.
-  - The linear RR + morphology baseline misses them equally.
-- **AF false S calls are the largest known failure across four datasets.**
-
-## Performance on unseen patients — round 3 (two locked benchmarks, each run once)
-Reference beats. CIs resample subjects (edb) or records (ltafdb).
-
-| | European ST-T DB (79 subjects, chest/MLIII leads) — round 3 / round 2 | Long-Term AF DB (84 × ~24 h, AF in 83) — round 3 / round 2 |
+## 11. Performance (S2 unless stated; 95 % intervals resample patients)
+| Set | Mode | Result |
 |---|---|---|
-| S recall | **80.0 %** [70.9, 92.1] / 76.7 % | 88.9 % [83.6, 93.3] / 88.9 % |
-| S precision | 8.7 % / 6.5 % | 7.5 % / 7.5 % (outside AF: 63.6 %) |
-| V recall | 93.0 % [85.3, 97.4] / 95.0 % | **72.2 %** [64.1, 81.1] / 73.0 % |
-| V precision | 56.7 % / 53.4 % | 34.9 % / 32.7 % |
-| F recall | 18.9 % / 19.8 % | no F beats |
-| macro-F1 (N,S,V) | 61.7 % / 59.7 % | 49.4 % / 48.8 % |
-| non-S beats in AF called S | (1 AF record) | **30.3 %** / 30.3 % |
-| Review flag: caught / sent to review | 98.8 % / 7.1 % | 98.8 % / 37.1 % |
-| Calibration error, decided class | **0.016** / 0.056 | 0.083 / 0.064 (worse) |
-| Brier score | 0.007 / 0.051 | 0.093 / 0.351 |
+| Icentia11k, 800 people (round 6) | reference positions | S recall outside AF 85.0 % (75.3–92.6), precision 32.6 %; V recall 80.7 % (73.8–86.6), precision 40.2 %; review capture 98.9 % |
+| Icentia11k (round 6) | end to end | V recall 79.3 %, precision 6.6 %; 480 false V calls per hour against 21 true V |
+| Long-Term ST, 69 people (round 8) | end to end | V recall 88.0 % (82.7–94.0); S recall 90.4 % (80.6–96.3); V precision 30.3 % (12.9–58.7); 95.6 V calls per hour not on a labelled V beat (38.1–175.7), 82 % of them from 8 people |
+| CPSC 2020, 10 people (round 7) | end to end | V recall 91.5 % (58.3–97.2); 216 V calls per hour not on a labelled V beat |
+| nsrdb, 18 healthy (round 7) | end to end | 5.4 V calls per hour of labelled time; 65.6 per hour of all recorded time |
+| CinC 2017, 8,528 recordings (round 8) | end to end | 345 V calls per hour in recordings labelled normal (recordings resampled; people not identified) |
+| AF beats called S | reference positions | SHDB-AF 24.7 %; Icentia11k 25.6 %; CPSC 2021 29.5 %; IRIDIA-AF 25.5 %, 63.3 % within 10 beats of an AF boundary. Target ≤ 20 % missed everywhere |
+| Round-3 model (predecessor) | reference positions | European ST-T S 80.0 %, V 93.0 %; VitalDB S outside AF 47.9 %, V 91.2 %; Long-Term AF V 72.2 % |
 
-- **Round 3 is a modest improvement on new patients and leads, and no improvement in AF.**
-  - V recall on 24-h AF Holter recordings misses the 77.7 % target.
-  - About 30 % of beats inside AF are falsely called S.
-- With the app's own beat detector, precision falls further:
-  - ST-T DB: S 4.4 %, V 28.9 %;
-  - AF DB: the detector adds 9 % false beats.
-- Details: `experiments/INDEPENDENT_TEST_REPORT_R3.md`.
+"Reference positions" scores the classifier at annotated beats; "end to end" runs the app's own detector, as a user would.
+Development cross-validation only: macro-F1 +0.0056 over the round-3 model; DS1 S recall 68.1 %; S recall on
+high-S-prevalence patients 34.2 %.
 
-## Performance on unseen patients — round 2 model (INCART / DS2, used up by round 2)
-| | INCART (fresh, 75 records) | MIT-BIH DS2 (22 patients) |
-|---|---|---|
-| S recall / precision | **95.2 % / 27.7 %** | **23.4 % / 14.3 %** |
-| V recall / precision | 89.3 % / 94.7 % | 95.7 % / 91.1 % |
-| F recall | 43.4 % | 16.5 % |
-| macro-F1 (N,S,V) | 77.5 % | 68.4 % |
-| Review flag: abnormal beats caught / beats sent to review | 98.5 % / 22.9 % | 76.3 % / 28.7 % |
-| Calibration error (ECE) | 0.053 | 0.076 |
+## 12. Calibration
+Vector scaling on development out-of-fold predictions: decision-class calibration error 0.005–0.009 there (per seed) and
+0.020 on Icentia11k. Calibration is worse in atrial fibrillation (predecessor model on VitalDB: 0.151 in AF). The
+confidence is a model score, and the model can be confidently wrong for a whole patient.
 
-95 % CIs are in `results/final_r2_*.json`. They were computed by resampling records, so the INCART
-CIs are too narrow: its 75 records come from 32 patients.
+## 13. Known limitations
+- S beats in sustained ectopic rhythms, non-premature S beats and S beats with wide QRS (often called V).
+- F and Q classes: few examples; F recall 17–43 %.
+- Leads: trained on MLII and one Holter lead; chest leads were tested once (European ST-T, predecessor model) but are not validated.
+- Short recordings (< 30 s): context features are unstable; hand-held recordings produce many V calls on artefact.
 
-- **V (ventricular) beats are found reliably** on both benchmarks.
-- **S (supraventricular) recall depends strongly on the patient.**
-  - On DS2 one patient (record 232, 75 % of S beats) has S beats as the dominant rhythm; only 2.7 %
-    of them are found. The other 21 patients reach 86 %.
-  - Sustained ectopic rhythms (long SVT runs, ectopic atrial rhythm) look like normal rhythm to
-    this model.
-- **False S alarms in atrial fibrillation remain common.** On DS2, 21 % of non-S beats in AF are
-  called S; on the round-3 Long-Term AF benchmark, 30 %. The app shows an irregular-rhythm warning, and an optional toggle can withhold S calls
-  there, which also loses about 1 in 9 real S beats.
-- **Calibration (round 3):** much better on the European ST-T DB (0.016). In long AF recordings the
-  shown confidence of the decided class is off by 0.083 on average.
-- **Beat detection:** sensitivity 99.9 % on both benchmarks; positive predictivity 99.0 % on DS2 and
-  98.0 % on INCART.
+## 14. Patient generalisation
+Results vary widely between people. Long-Term ST: 82 % of false V calls come from 8 of 69 people. CPSC 2020: one
+patient with 3,325 V beats had V recall 42.7 %. MIT-BIH DS2: one patient's S beats (record 232) were almost all missed.
+Small sets give wide intervals (CPSC 2020 V recall lower bound 58 %).
 
-## When it is likely to be wrong
-- **S beats**:
-  - sustained ectopic rhythms;
-  - S beats that are not premature;
-  - S beats with wide (aberrant) QRS, which tend to be called V;
-  - S calls inside atrial fibrillation or very irregular rhythms.
-- **Fusion (F) and Q beats**: few examples; treat as unreliable (F recall 17–43 %).
-- **Leads**: trained on MLII and an unspecified Holter lead, and tested on lead II. Chest leads and
-  inverted placements are not validated. In 12-lead WFDB uploads the app picks lead II.
-- **Paced rhythms**: excluded from all data; results on pacemaker ECGs are meaningless.
-- **Wearables / consumer devices**: different electrodes, sampling and filtering; not tested.
-- **Noise**:
-  - Strong muscle artefact makes the detector invent beats.
-  - The app warns on high noise, flat segments and impulse spikes, but cannot catch every artefact.
-- **Short segments** (< 30 s): rhythm-context and "typical beat" features are unstable.
-- **Populations**: adults from Boston (1970s–80s) and St Petersburg Holter data. No children; rare
-  arrhythmias are not represented.
-- **Confidence is not a probability of disease**, and the model can be confidently wrong for a
-  whole patient (record 232).
+## 15. AF limitations
+About a quarter of beats inside atrial fibrillation are called S, and about two thirds within 10 beats of an AF start
+or end. RR irregularity cannot separate AF from very frequent ectopy. The irregular-rhythm warning and the optional
+"withhold S in AF" toggle (off by default; loses about 1 in 9 real S beats) do not fix this.
 
-## What it cannot do
-- Diagnose rhythms or conditions: AF, VT, heart block, ischaemia, QT prolongation, and so on.
-  The AF signal is only a warning about S-label reliability.
-- Interpret 12-lead ECGs.
-- Measure intervals clinically.
-- Replace a cardiologist reading the full trace.
+## 16. Noise limitations
+Muscle artefact makes the detector add beats, and the classifier often calls them V. The noise warning does not catch
+every artefact. Event filters (round 7) and noise augmentation (round 6) did not pass their selection rules.
+
+## 17. Electrode-off limitations
+**RhythmCheck cannot tell when an electrode has come off.** It finds "beats" in residual signal and often calls them V
+(nsrdb: about 40 % of such events). False events there also lower V recall in the readable rest of the recording
+(development data). The flat-signal warning appears only for truly flat stretches and **does not remove or correct any
+beat**. The round-8 validity gate in `rhythmcheck/validity.py` was rejected and is not used by the app; its accuracy on
+independent data was never measured. Cut such stretches out before upload, and ignore any class shown where the trace
+is flat, noise-like or shows no heartbeats.
+
+## 18. Uncertainty and review behaviour
+A beat is flagged **needs human review** if the decided class is not N or the shown confidence is below τ = 0.95
+(user-adjustable). τ was chosen on development patients so that at least 90 % of abnormal beats are flagged. Review
+load was 7–29 % of beats depending on the population (13.7 % on Long-Term ST). Gap-touching beats are always flagged.
+
+## 19. Hardware and runtime
+CPU only: NumPy, SciPy, LightGBM, Streamlit (`requirements.txt`; torch only for retraining). 30-min recording: 1.5 s
+(round 8); 2.8 s when re-measured on a busier machine at closure. 24-h recording through the library: peak memory
+1.59 GB (re-measured at closure: 1.587 GB). The app itself accepts at most 30 min.
+
+## 20. Reproducibility
+- Same input gives the same output (checked every round; `results/r9/closure_checks.json`).
+- The S2 LightGBM refits to a byte-identical file in a clean environment with lightgbm 4.6.0, and to identical
+  predictions with 4.7.0 (`results/r7/verify_refit.json`). The CNN weights are frozen since round 2; CNN retraining is not
+  bit-identical across torch versions.
+- Tests: `python -m pytest -q`.
+
+## 21. Version and provenance
+Round 1 (DS1 model) → round 2 (LightGBM + CNN, 100 patients) → round 3 (context features, decoupled calibration) →
+round 4 (no change) → **round 5: S2** (ATR + PDEV) → rounds 6–8 (no candidate passed; S2 unchanged). Earlier models are
+archived byte-identical in `models/round1`, `models/round2`, `models/round3`. Selection record: `results/selection_r5.json`.
+
+## 22. Scientific readiness
+RhythmCheck has not shown reliable general-purpose N/S/V classification on unseen patients. V detection is supported
+by several independent sets at reference positions, but intervals are wide on small sets and end-to-end false V rates
+are high. AF false S and sustained S are unresolved. It is an engineered research prototype. It is not ready for
+clinical use, and nothing in this project is evidence of clinical safety or benefit.
 
 ## Data handling
-Uploaded files are processed in memory for the current session and are not stored by the app.
-Your hosting provider may keep standard request logs. Training databases are PhysioNet open data
-(ODC-By 1.0) and are not redistributed, except for 60-s demo excerpts with attribution.
-
-## Ethics & intended use
-Intended for education and research on heartbeat-triage methods. Main risks:
-- false reassurance (missed abnormal beats, above all S beats in sustained ectopic rhythms);
-- alarm fatigue (false S alarms in AF; about a quarter of beats flagged).
-
-Every flag is a request for human review, never a diagnosis.
+Uploads are processed in memory for the session and not stored by the app; the host may keep request logs.

@@ -1,3 +1,6 @@
+> **Closed (2026-12-21).** The programme ended after round 8 and the closure audit; no next round is planned. The list
+> below is kept as the record of what a separately justified future programme could start from.
+
 # Next round priorities (written at the end of round 8, 2026-12-20)
 
 Evidence: `research/RESEARCH_REPORT_R8.md`, `research/ROUND8_CRITICAL_REVIEW.md`.

@@ -71,6 +71,8 @@ def page_analyze():
     st.title("🫀 RhythmCheck")
     st.caption("Heartbeat triage for single-lead ECG: detects beats, classifies each into the five "
                "AAMI classes and flags beats that need a human look.")
+    st.caption("Model: S2 (round 5, unchanged since 2026-12-18). Research prototype, closed after eight research rounds. "
+               "The experimental round-8 signal-validity gate is not used here.")
     src = st.radio("Input", ["Demo record", "Upload CSV", "Upload WFDB"], horizontal=True)
     sig = fs = ref = None
     note = ""
@@ -142,6 +144,9 @@ def page_analyze():
     counts = beats["class"].value_counts().reindex(data.CLASSES, fill_value=0)
     st.markdown(" · ".join(f"<span style='color:{COLORS[c]}'><b>{c}</b> {data.CLASS_NAMES[c]}: "
                            f"{counts[c]}</span>" for c in data.CLASSES), unsafe_allow_html=True)
+    st.caption("AAMI classes: N normal (incl. bundle-branch block), S supraventricular ectopic (early beat from the atria), "
+               "V ventricular ectopic, F fusion, Q unclassifiable. A beat is sent to review when its class is not N or the "
+               "model's confidence is below the triage setting. Confidence is a model score, not a clinical certainty.")
 
     span = st.select_slider("Window (s)", [5, 10, 20, 30, 60], value=10 if dur > 10 else 5)
     flagged = beats[beats.needs_review]
@@ -156,8 +161,9 @@ def page_analyze():
     st.plotly_chart(plot(signal, beats, t0, span), width="stretch",
                     config={"displayModeBar": False, "scrollZoom": False})
     st.caption("Markers: class of each beat; ✕ and shaded band = needs review. Hover for confidence.")
-    st.caption("Known limitation: RhythmCheck cannot tell when an electrode has come off. It may name \"beats\" in "
-               "what is left of the signal. Where you see no heartbeats in the trace, ignore the classes.")
+    st.info("Known limitation: RhythmCheck cannot tell when an electrode has come off. It may name \"beats\" (often V) in "
+            "what is left of the signal, and noise can also be named V. Where the trace is flat, noise-like or shows no "
+            "heartbeats, do not rely on any class shown there. A warning above is not a guarantee that such beats were removed.")
 
     show = beats[["beat", "time_s", "rr_s", "class", "confidence", "needs_review", "reason"]].copy()
     show["confidence"] = (show.confidence * 100).round(0).astype(int).astype(str) + "%"
@@ -257,6 +263,10 @@ def page_results():
         "*development* patients (MIT-BIH DS1 + the MIT-BIH Supraventricular Arrhythmia DB). "
         "The frozen model was then tested once on patients it never saw. Overall accuracy is shown "
         "last on purpose: calling every beat *normal* already scores 87–89 %.")
+    st.info("The research programme is closed (eight rounds plus a final audit). No external test showed reliable "
+            "general-purpose N/S/V classification on unseen patients: V recall is good on several sets but with wide "
+            "patient intervals and many false V calls in noise; S calls inside atrial fibrillation remain a major error. "
+            "Summary: research/FINAL_PROJECT_CLOSURE_REPORT.md.")
     if (res / "r8" / "final_l8.json").exists():
         r8 = json.loads((res / "r8" / "final_l8.json").read_text())
         v, c = r8["V"], r8["C"]
@@ -269,11 +279,28 @@ def page_results():
             {"Long-Term ST DB, 69 people, 138 h": "V recall", "value": cell(v["V_recall"])},
             {"Long-Term ST DB, 69 people, 138 h": "S recall", "value": cell(v["S_recall"])},
             {"Long-Term ST DB, 69 people, 138 h": "V precision", "value": cell(v["V_precision_labelled"])},
-            {"Long-Term ST DB, 69 people, 138 h": "false V calls per hour", "value": cell(v["V_not_on_V_label_per_recorded_h"], 1, "")},
+            {"Long-Term ST DB, 69 people, 138 h": "V calls not on a labelled V beat, per recorded hour", "value": cell(v["V_not_on_V_label_per_recorded_h"], 1, "")},
             {"Long-Term ST DB, 69 people, 138 h": "beats sent to review", "value": cell(v["flagged"])}]).set_index("Long-Term ST DB, 69 people, 138 h"))
         st.warning(f"Short hand-held recordings (CinC 2017): **{c['N']['V_shown']['S2']['est']:.0f} V calls per hour** in {c['N']['recordings']:,} "
                    f"recordings labelled normal, {c['noisy']['V_shown']['S2']['est']:,.0f} in noisy ones. Their timing and size fit touch and motion artefact.")
         st.caption("Full report: experiments/INDEPENDENT_TEST_REPORT_R8.md.")
+    if (res / "r7" / "final_l7.json").exists():
+        r7 = json.loads((res / "r7" / "final_l7.json").read_text())
+        ci = lambda d, k=100, u=" %": f"{k*d['est']:.1f}{u} ({k*d['lo']:.1f}–{k*d['hi']:.1f})"
+        st.header("Round 7: three more new sets, run once; all three targets missed")
+        st.table(pd.DataFrame([
+            {"measure": "CPSC 2020, V recall (8 patients with V; target: lower bound ≥ 80 %)",
+             "value": ci(r7["L7-V"]["summary"]["all"]["V_recall"])},
+            {"measure": "CPSC 2020, V calls not on a labelled V beat, per recorded hour",
+             "value": ci(r7["L7-V"]["summary"]["false_V_per_recorded_h"], 1, "")},
+            {"measure": "IRIDIA-AF, AF beats called S (target: upper bound ≤ 20 %)", "value": ci(r7["L7-AF"]["summary"]["AF_all"])},
+            {"measure": "IRIDIA-AF, AF beats called S within 10 beats of an AF boundary (target ≤ 25 %)",
+             "value": ci(r7["L7-AF"]["summary"]["AF_near10"])},
+            {"measure": "nsrdb (18 healthy people), V calls per hour of labelled time",
+             "value": ci(r7["L7-N"]["summary"]["all"]["false_V_per_h"], 1, "")},
+            {"measure": "nsrdb, V calls not on a labelled V beat, per recorded hour (incl. electrode-off time)",
+             "value": ci(r7["L7-N"]["summary"]["false_V_per_recorded_h"], 1, "")}]).set_index("measure"))
+        st.caption("Intervals: 95 %, patients resampled. Full report: experiments/INDEPENDENT_TEST_REPORT_R7.md.")
     if (res / "r6" / "final_l6.json").exists():
         r6 = json.loads((res / "r6" / "final_l6.json").read_text())
         st.header("Round 6: first beat-level test of the deployed model on a new population")

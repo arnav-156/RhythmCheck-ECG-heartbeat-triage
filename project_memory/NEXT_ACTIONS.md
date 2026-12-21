@@ -1,3 +1,6 @@
+> **Historical snapshot (round 5), kept unchanged below.** Superseded at closure (2026-12-21); the current state is
+> `research/FINAL_PROJECT_CLOSURE_REPORT.md` and `project_memory/PROJECT_STATE.md`.
+
 # Next Actions — 2026-12-18 (after round 5)
 
 1. **Author:**
